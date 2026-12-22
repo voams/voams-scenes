@@ -3,7 +3,7 @@
 // @transparent false
 // @feedback false
 // @zoom false
-// @modes true
+// @modes 3D Glossy Liquid | Silk Ink | Velocity & Curl
 // @audio true
 //
 // @buffer velocity   rg16f   scale=0.35 pingpong

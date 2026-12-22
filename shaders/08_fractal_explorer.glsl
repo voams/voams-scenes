@@ -5,7 +5,7 @@
 // @zoom true
 // @deep_zoom true
 // @pan true
-// @modes true
+// @modes Mandelbrot | Julia | Burning Ship
 // @audio true
 
 vec4 effect(vec2 uv) {
