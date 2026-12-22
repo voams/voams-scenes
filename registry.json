@@ -141,19 +141,6 @@
       "safe_auto_install": false
     },
     {
-      "id": "bad_apple",
-      "kind": "cpp",
-      "title": "Bad Apple!! (Silhouette & Video Player)",
-      "description": "Crisp B&W silhouette, Transparent OBS, ASCII Art & Edge Outline \u2014 plays built-in 138 BPM animation or any local bad_apple.mp4",
-      "file": "native/bad_apple.cpp",
-      "screenshot": "screenshots/15_bad_apple.png",
-      "tags": [
-        "c++",
-        "native"
-      ],
-      "safe_auto_install": false
-    },
-    {
       "id": "cyber_hud",
       "kind": "cpp",
       "title": "Cyber Telemetry HUD",
@@ -199,6 +186,19 @@
       "description": "Clean Speedrun split timer, Pomodoro ring & Countdown via hotkeys or UDP",
       "file": "native/timer_hud.cpp",
       "screenshot": "screenshots/14_timer_hud.png",
+      "tags": [
+        "c++",
+        "native"
+      ],
+      "safe_auto_install": false
+    },
+    {
+      "id": "video_player",
+      "kind": "cpp",
+      "title": "Video Player & FX",
+      "description": "Play any local .mp4/.mkv/.webm/.gif with live Color, 1-Bit B&W, ASCII Art, Edge Outline & OBS Luma-Key",
+      "file": "native/video_player.cpp",
+      "screenshot": "screenshots/15_video_player.png",
       "tags": [
         "c++",
         "native"

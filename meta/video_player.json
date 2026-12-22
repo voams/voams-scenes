@@ -1,0 +1,74 @@
+{
+  "id": "video_player",
+  "needs_audio": false,
+  "recommended_transparent": false,
+  "notes": "Pick any local video (.mp4, .mkv, .webm, .gif). Press M to cycle Color, 1-Bit B&W, ASCII Art & Edge Outline, Space to pause/resume, Backspace to restart.",
+  "settings": [
+    {
+      "key": "video_file",
+      "type": "file",
+      "label": "Video File",
+      "default": ""
+    },
+    {
+      "key": "style",
+      "type": "select",
+      "label": "Visual Style",
+      "options": ["Original Color", "Monochrome B&W", "ASCII Art", "Edge Outline"],
+      "default": "Original Color"
+    },
+    {
+      "key": "luma_key",
+      "type": "toggle",
+      "label": "Key Out Black (OBS Alpha)",
+      "default": false
+    },
+    {
+      "key": "threshold",
+      "type": "slider",
+      "label": "B&W / Key Threshold",
+      "min": 0.05,
+      "max": 0.95,
+      "default": 0.45
+    },
+    {
+      "key": "invert",
+      "type": "toggle",
+      "label": "Invert Colors",
+      "default": false
+    },
+    {
+      "key": "tint_color",
+      "type": "color",
+      "label": "Tint / Edge Color",
+      "default": "#ffffff"
+    },
+    {
+      "key": "play_audio",
+      "type": "toggle",
+      "label": "Play Audio",
+      "default": true
+    },
+    {
+      "key": "btn_pause",
+      "type": "button",
+      "label": "Pause / Resume",
+      "command": "cmd",
+      "arg": "pause"
+    },
+    {
+      "key": "btn_restart",
+      "type": "button",
+      "label": "Restart",
+      "command": "cmd",
+      "arg": "reset"
+    },
+    {
+      "key": "btn_style",
+      "type": "button",
+      "label": "Next Style (M)",
+      "command": "cmd",
+      "arg": "mode"
+    }
+  ]
+}
