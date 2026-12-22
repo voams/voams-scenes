@@ -1,4 +1,4 @@
-# Built-In Scenes Catalog (15 Scenes)
+# Built-In Scenes Catalog (16 Scenes)
 
 Phos lazily discovers all GLSL shader scenes in `scenes/shaders/` and compiled C++ scenes in `build/scenes/` (`scenes/native/*.cpp`). Only the active scene (and any stacked overlay layers) is loaded into GPU/memory.
 
@@ -17,6 +17,7 @@ Run `phos --list` to list all scenes on your machine, or press **`Tab`** / **`K`
 | 7 | `07_lissajous_scope` | GLSL | **CRT Phosphor Oscilloscope** | Vector Lissajous curves with `uPrevFrame` phosphor trails, zoom |
 | 8 | `08_fractal_explorer` | GLSL | **Fractal Explorer** | Deep zoom up to 50,000x, click-drag pan, `G` auto-dive, `M` mode (Mandelbrot / Julia / Burning Ship) |
 | 9 | `09_synthwave_terrain` | GLSL | **Synthwave Outrun Terrain** | 3D neon wireframe mountain valley reacting to bass, click-drag look, zoom |
+| 10 | `10_fluid_sim` | GLSL (Multi-Pass) | **GPU Navier-Stokes Liquid Simulator** | Real 11-pass GPU fluid physics (`RGBA16F`/`RG16F`/`R16F`), 18x Jacobi pressure solver, vorticity, click/touch-drag stirring, 3D glossy liquid shading, `M` physics/silk view, `C` clear |
 | 10 | `attractor` | C++ | **3D Lorenz Strange Attractor** | Real-time RK2 chaotic butterfly with additive trails, click-drag orbit, zoom |
 | 11 | `cyber_hud` | C++ | **Cyber Telemetry HUD** | Live clock, CPU/RAM radial gauges & sparklines, audio radar, UDP data feed |
 | 12 | `input_overlay` | C++ | **Input Overlay** | Global `evdev` keyboard/mouse/gamepad overlay (`configs/input_overlay.conf`), audio idle |
@@ -45,6 +46,9 @@ Run `phos --list` to list all scenes on your machine, or press **`Tab`** / **`K`
 
 ### 3D Synthwave Outrun Terrain (`09_synthwave_terrain`)
 ![Synthwave Outrun Terrain](screenshots/09_synthwave_terrain.png)
+
+### GPU Navier-Stokes Liquid Simulator (`10_fluid_sim`)
+![GPU Navier-Stokes Liquid Simulator](screenshots/10_fluid_sim.png)
 
 ### 3D Lorenz Strange Attractor (`attractor`)
 ![Lorenz Strange Attractor](screenshots/10_attractor.png)

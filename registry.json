@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "Phos Official Scenes",
-  "count": 15,
+  "count": 16,
   "scenes": [
     {
       "id": "01_lock_eclipse",
@@ -124,6 +124,21 @@
         "shader",
         "3d",
         "audio"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "10_fluid_sim",
+      "kind": "glsl",
+      "title": "GPU Navier-Stokes Liquid Simulator",
+      "description": "Real-time incompressible GPU fluid physics (click/touch-drag to stir, M lighting/physics view, C clear)",
+      "file": "shaders/10_fluid_sim.glsl",
+      "screenshot": "screenshots/10_fluid_sim.png",
+      "tags": [
+        "glsl",
+        "shader",
+        "audio",
+        "simulation"
       ],
       "safe_auto_install": true
     },

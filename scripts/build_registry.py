@@ -17,6 +17,7 @@ SCREENSHOT_MAP = {
     "06_blackhole": "screenshots/06_blackhole.png",
     "08_fractal_explorer": "screenshots/08_fractal_explorer.png",
     "09_synthwave_terrain": "screenshots/09_synthwave_terrain.png",
+    "10_fluid_sim": "screenshots/10_fluid_sim.png",
     "attractor": "screenshots/10_attractor.png",
     "cyber_hud": "screenshots/11_cyber_hud.png",
     "input_overlay": "screenshots/12_input_overlay.png",
@@ -63,6 +64,8 @@ def main() -> None:
                 meta["tags"].append("fractal")
             elif rest.startswith("@audio") and "true" in rest:
                 meta["tags"].append("audio")
+            elif rest.startswith("@pass") and "simulation" not in meta["tags"]:
+                meta["tags"].append("simulation")
         scenes.append(meta)
 
     for p in sorted(NATIVE_DIR.glob("*.cpp")):
