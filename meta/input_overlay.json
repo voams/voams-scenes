@@ -1,0 +1,8 @@
+{
+  "id": "input_overlay",
+  "needs_audio": false,
+  "recommended_transparent": true,
+  "services": ["evdev"],
+  "config_file": "input_overlay.conf",
+  "notes": "Monitors keyboard, mouse & gamepad globally via Linux evdev (/dev/input/event*)."
+}

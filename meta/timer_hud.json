@@ -1,0 +1,60 @@
+{
+  "id": "timer_hud",
+  "needs_audio": false,
+  "recommended_transparent": true,
+  "notes": "Supports Speedrun Splits, Pomodoro, and custom Countdowns via hotkeys, Launcher controls, or UDP/HTTP.",
+  "settings": [
+    {
+      "key": "mode",
+      "type": "select",
+      "label": "Timer Mode",
+      "options": ["Speedrun", "Pomodoro", "Countdown"],
+      "default": "Speedrun"
+    },
+    {
+      "key": "focus_minutes",
+      "type": "int",
+      "label": "Pomodoro Focus (min)",
+      "min": 1,
+      "max": 120,
+      "default": 25
+    },
+    {
+      "key": "break_minutes",
+      "type": "int",
+      "label": "Pomodoro Break (min)",
+      "min": 1,
+      "max": 45,
+      "default": 5
+    },
+    {
+      "key": "countdown_seconds",
+      "type": "int",
+      "label": "Countdown Duration (sec)",
+      "min": 5,
+      "max": 86400,
+      "default": 300
+    },
+    {
+      "key": "btn_split",
+      "type": "button",
+      "label": "Start / Split",
+      "command": "cmd",
+      "arg": "split"
+    },
+    {
+      "key": "btn_pause",
+      "type": "button",
+      "label": "Pause / Resume",
+      "command": "cmd",
+      "arg": "pause"
+    },
+    {
+      "key": "btn_reset",
+      "type": "button",
+      "label": "Reset",
+      "command": "cmd",
+      "arg": "reset"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "bad_apple",
+  "needs_audio": true,
+  "recommended_transparent": false,
+  "notes": "Plays the built-in 138 BPM monochrome silhouette animation out of the box, or pick any local bad_apple.mp4 (or any video!) via ffmpeg. Press M to cycle styles.",
+  "settings": [
+    {
+      "key": "video_file",
+      "type": "file",
+      "label": "Local Video (optional)",
+      "default": ""
+    },
+    {
+      "key": "style",
+      "type": "select",
+      "label": "Render Style",
+      "options": ["Classic B&W", "Transparent Silhouette", "ASCII Art", "Neon Edge Outline"],
+      "default": "Classic B&W"
+    },
+    {
+      "key": "threshold",
+      "type": "slider",
+      "label": "B&W Ink Threshold",
+      "min": 0.05,
+      "max": 0.95,
+      "default": 0.50
+    },
+    {
+      "key": "hard_bw",
+      "type": "toggle",
+      "label": "Crisp 1-Bit B&W",
+      "default": true
+    },
+    {
+      "key": "invert",
+      "type": "toggle",
+      "label": "Invert Black / White",
+      "default": false
+    },
+    {
+      "key": "tint_color",
+      "type": "color",
+      "label": "Silhouette / Edge Tint",
+      "default": "#ffffff"
+    },
+    {
+      "key": "play_audio",
+      "type": "toggle",
+      "label": "Play Video Audio (ffplay)",
+      "default": false
+    },
+    {
+      "key": "btn_restart",
+      "type": "button",
+      "label": "Restart",
+      "command": "cmd",
+      "arg": "reset"
+    },
+    {
+      "key": "btn_mode",
+      "type": "button",
+      "label": "Next Style (M)",
+      "command": "cmd",
+      "arg": "mode"
+    }
+  ]
+}

@@ -21,6 +21,7 @@ SCREENSHOT_MAP = {
     "cyber_hud": "screenshots/11_cyber_hud.png",
     "input_overlay": "screenshots/12_input_overlay.png",
     "timer_hud": "screenshots/14_timer_hud.png",
+    "bad_apple": "screenshots/15_bad_apple.png",
 }
 
 

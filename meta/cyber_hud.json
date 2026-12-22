@@ -1,0 +1,7 @@
+{
+  "id": "cyber_hud",
+  "needs_audio": true,
+  "recommended_transparent": true,
+  "services": ["telemetry"],
+  "notes": "Displays live CPU/RAM gauges, audio radar, and any key=value packets sent to UDP :9876."
+}

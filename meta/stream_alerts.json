@@ -1,0 +1,16 @@
+{
+  "id": "stream_alerts",
+  "needs_audio": false,
+  "recommended_transparent": true,
+  "services": ["twitch", "youtube", "webhook"],
+  "notes": "Connect Twitch IRC, YouTube Live Chat, or external webhooks (StreamElements / SAMMI / Streamer.bot) to drive live banners & chat.",
+  "settings": [
+    {
+      "key": "test_alert",
+      "type": "button",
+      "label": "Send Test Alert",
+      "command": "alert",
+      "arg": "FOLLOW|TestViewer|Stream connection check!"
+    }
+  ]
+}

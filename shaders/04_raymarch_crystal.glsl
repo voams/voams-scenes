@@ -5,6 +5,9 @@
 // @zoom true
 // @orbit true
 // @scale 0.85
+// @param uFoldScale float 0.28 0.16 0.42 "Fractal Fold"
+// @param uGlowAmount float 1.0 0.2 2.5 "Crystal Glow"
+// @param uAccentColor color #5094ff "Rim Accent Color"
 
 float sdOctahedron(vec3 p, float s) {
     p = abs(p);
@@ -28,7 +31,7 @@ float mapScene(vec3 p) {
 
     vec3 fp = q;
     for (int i = 0; i < 3; ++i) {
-        fp = abs(fp) - vec3(0.28 + 0.05 * uBass);
+        fp = abs(fp) - vec3(uFoldScale + 0.05 * uBass);
         fp.xz *= rot2(0.55 + 0.12 * sin(uTime * 0.7));
         fp.yz *= rot2(0.42);
     }
@@ -102,15 +105,15 @@ vec4 effect(vec2 uv) {
 
         vec3 irid = palette(dot(n, vec3(0.5, 0.8, 0.3)) * 0.6 + fresnel * 0.8 + uTime * 0.1,
                             vec3(0.5), vec3(0.5), vec3(1.0), vec3(0.05, 0.38, 0.72));
-        col = irid * (0.20 + 0.75 * diff1) + vec3(0.25, 0.55, 1.0) * diff2 * 0.35;
+        col = irid * (0.20 + 0.75 * diff1) + uAccentColor * diff2 * 0.45;
         col += vec3(1.0, 0.96, 1.0) * spec * 1.1;
-        col += irid * fresnel * (1.2 + uBeat * 0.8);
+        col += mix(irid, uAccentColor, 0.35) * fresnel * (1.2 + uBeat * 0.8);
         if (uParams.z < 0.5) {
             col = mix(col, bg, smoothstep(camDist + 3.0, maxT, t));
         }
     }
 
-    col += glowCol * glow * (0.65 + 0.75 * uVolume);
+    col += glowCol * glow * uGlowAmount * (0.65 + 0.75 * uVolume);
     col = col / (1.0 + col * 0.4);
     col = pow(max(col, vec3(0.0)), vec3(0.92)) * uParams.x;
 

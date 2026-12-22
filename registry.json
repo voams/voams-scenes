@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "Phos Official Scenes",
-  "count": 14,
+  "count": 15,
   "scenes": [
     {
       "id": "01_lock_eclipse",
@@ -134,6 +134,19 @@
       "description": "Real-time RK2 3D chaotic strange attractor (click-drag to orbit, scroll to zoom)",
       "file": "native/attractor.cpp",
       "screenshot": "screenshots/10_attractor.png",
+      "tags": [
+        "c++",
+        "native"
+      ],
+      "safe_auto_install": false
+    },
+    {
+      "id": "bad_apple",
+      "kind": "cpp",
+      "title": "Bad Apple!! (Silhouette & Video Player)",
+      "description": "Crisp B&W silhouette, Transparent OBS, ASCII Art & Edge Outline \u2014 plays built-in 138 BPM animation or any local bad_apple.mp4",
+      "file": "native/bad_apple.cpp",
+      "screenshot": "screenshots/15_bad_apple.png",
       "tags": [
         "c++",
         "native"

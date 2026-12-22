@@ -1,4 +1,4 @@
-# Built-In Scenes Catalog (14 Scenes)
+# Built-In Scenes Catalog (15 Scenes)
 
 Phos lazily discovers all GLSL shader scenes in `scenes/shaders/` and compiled C++ scenes in `build/scenes/` (`scenes/native/*.cpp`). Only the active scene (and any stacked overlay layers) is loaded into GPU/memory.
 
@@ -22,6 +22,7 @@ Run `phos --list` to list all scenes on your machine, or press **`Tab`** / **`K`
 | 12 | `input_overlay` | C++ | **Input Overlay** | Global `evdev` keyboard/mouse/gamepad overlay (`configs/input_overlay.conf`), audio idle |
 | 13 | `stream_alerts` | C++ | **Stream Alerts & Chat Ticker** | Animated banners (`FOLLOW`/`SUB`/`DONO`/`RAID`), shockwaves, confetti & live chat via UDP/HTTP |
 | 14 | `timer_hud` | C++ | **Timer HUD** | Speedrun splits, Pomodoro focus/break ring & custom Countdown (`M` mode, `Enter` split, `Bksp` reset) |
+| 15 | `bad_apple` | C++ | **Bad Apple!! (Silhouette & Video Player)** | Built-in 138 BPM monochrome silhouette showcase OR local `bad_apple.mp4` (`ffmpeg`) — Classic B&W, Transparent OBS Silhouette, ASCII Art & Neon Edge Outline (`M` style) |
 
 ---
 
@@ -56,3 +57,6 @@ Run `phos --list` to list all scenes on your machine, or press **`Tab`** / **`K`
 
 ### Speedrun / Pomodoro / Countdown Timer (`timer_hud`)
 ![Timer HUD](screenshots/14_timer_hud.png)
+
+### Bad Apple!! Silhouette & Video Player (`bad_apple`)
+![Bad Apple!!](screenshots/15_bad_apple.png)

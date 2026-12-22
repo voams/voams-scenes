@@ -115,6 +115,29 @@ void timer_command(void* ptr, const char* cmd, const char* arg) {
             st->reset();
             st->running = true;
         }
+    } else if (c == "set") {
+        size_t eq = a.find('=');
+        if (eq != std::string::npos) {
+            std::string k = a.substr(0, eq);
+            std::string v = a.substr(eq + 1);
+            if (k == "mode") {
+                int m = static_cast<int>(std::strtol(v.c_str(), nullptr, 10));
+                if (v == "Speedrun") m = 0;
+                else if (v == "Pomodoro") m = 1;
+                else if (v == "Countdown") m = 2;
+                st->mode = static_cast<TimerMode>(std::clamp(m, 0, 2));
+                st->reset();
+            } else if (k == "focus_minutes") {
+                double mins = std::clamp(std::strtod(v.c_str(), nullptr), 1.0, 180.0);
+                st->pomo_focus_sec = mins * 60.0;
+            } else if (k == "break_minutes") {
+                double mins = std::clamp(std::strtod(v.c_str(), nullptr), 1.0, 60.0);
+                st->pomo_break_sec = mins * 60.0;
+            } else if (k == "countdown_seconds") {
+                double secs = std::clamp(std::strtod(v.c_str(), nullptr), 5.0, 86400.0);
+                st->countdown_total = secs;
+            }
+        }
     }
 }
 
