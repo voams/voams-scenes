@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "name": "Phos Official Scenes",
+  "count": 14,
+  "scenes": [
+    {
+      "id": "01_lock_eclipse",
+      "kind": "glsl",
+      "title": "Eclipse Lock Screen",
+      "description": "Futuristic screen-lock animation with live clock, orbital rings & seamless eclipse corona",
+      "file": "shaders/01_lock_eclipse.glsl",
+      "screenshot": "screenshots/01_lock_eclipse.png",
+      "tags": [
+        "glsl",
+        "shader"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "02_audio_nebula",
+      "kind": "glsl",
+      "title": "Audio Nebula Visualizer",
+      "description": "Radial FFT spectrum, cosmic nebula, waveform ribbon & beat shockwaves",
+      "file": "shaders/02_audio_nebula.glsl",
+      "screenshot": "screenshots/02_audio_nebula.png",
+      "tags": [
+        "glsl",
+        "shader"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "03_obs_neon_frame",
+      "kind": "glsl",
+      "title": "OBS Neon Frame Overlay",
+      "description": "Alpha-transparent stream overlay with animated cyberpunk edges & beat pulses",
+      "file": "shaders/03_obs_neon_frame.glsl",
+      "screenshot": "",
+      "tags": [
+        "glsl",
+        "shader",
+        "transparent"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "04_raymarch_crystal",
+      "kind": "glsl",
+      "title": "3D Raymarched Crystal",
+      "description": "Real-time 3D SDF fractal crystal (click-drag to orbit, scroll to zoom, G auto-spin)",
+      "file": "shaders/04_raymarch_crystal.glsl",
+      "screenshot": "screenshots/04_raymarch_crystal.png",
+      "tags": [
+        "glsl",
+        "shader",
+        "3d"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "05_plasma_waves",
+      "kind": "glsl",
+      "title": "Liquid Aurora Plasma",
+      "description": "Silky domain-warped FBM aurora waves (smooth color shifts, zero audio jitter)",
+      "file": "shaders/05_plasma_waves.glsl",
+      "screenshot": "",
+      "tags": [
+        "glsl",
+        "shader"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "06_blackhole",
+      "kind": "glsl",
+      "title": "Singularity Black Hole",
+      "description": "Centered gravitational lensing black hole (click-drag to orbit, scroll to zoom, G auto-spin)",
+      "file": "shaders/06_blackhole.glsl",
+      "screenshot": "screenshots/06_blackhole.png",
+      "tags": [
+        "glsl",
+        "shader",
+        "3d"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "07_lissajous_scope",
+      "kind": "glsl",
+      "title": "CRT Phosphor Oscilloscope",
+      "description": "Silky vector Lissajous & harmonic spirograph with authentic phosphor persistence",
+      "file": "shaders/07_lissajous_scope.glsl",
+      "screenshot": "",
+      "tags": [
+        "glsl",
+        "shader"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "08_fractal_explorer",
+      "kind": "glsl",
+      "title": "Fractal Explorer (Infinite Deep Zoom)",
+      "description": "Continuous deep-zoom Mandelbrot, Julia & Burning Ship (G: auto-dive, M: mode, drag: pan, scroll: zoom)",
+      "file": "shaders/08_fractal_explorer.glsl",
+      "screenshot": "screenshots/08_fractal_explorer.png",
+      "tags": [
+        "glsl",
+        "shader",
+        "fractal",
+        "audio"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "09_synthwave_terrain",
+      "kind": "glsl",
+      "title": "Synthwave Outrun Terrain",
+      "description": "3D procedural neon wireframe mountain valley & retro sunset reacting to bass",
+      "file": "shaders/09_synthwave_terrain.glsl",
+      "screenshot": "screenshots/09_synthwave_terrain.png",
+      "tags": [
+        "glsl",
+        "shader",
+        "3d",
+        "audio"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "attractor",
+      "kind": "cpp",
+      "title": "3D Lorenz Strange Attractor",
+      "description": "Real-time RK2 3D chaotic strange attractor (click-drag to orbit, scroll to zoom)",
+      "file": "native/attractor.cpp",
+      "screenshot": "screenshots/10_attractor.png",
+      "tags": [
+        "c++",
+        "native"
+      ],
+      "safe_auto_install": false
+    },
+    {
+      "id": "cyber_hud",
+      "kind": "cpp",
+      "title": "Cyber Telemetry HUD",
+      "description": "Real-time system gauges, sparklines, audio radar & UDP live data overlay",
+      "file": "native/cyber_hud.cpp",
+      "screenshot": "screenshots/11_cyber_hud.png",
+      "tags": [
+        "c++",
+        "native"
+      ],
+      "safe_auto_install": false
+    },
+    {
+      "id": "input_overlay",
+      "kind": "cpp",
+      "title": "Input Overlay (Keyboard/Mouse/Gamepad)",
+      "description": "Customizable evdev keyboard, mouse & gamepad stream overlay (configs/input_overlay.conf)",
+      "file": "native/input_overlay.cpp",
+      "screenshot": "screenshots/12_input_overlay.png",
+      "tags": [
+        "c++",
+        "native"
+      ],
+      "safe_auto_install": false
+    },
+    {
+      "id": "stream_alerts",
+      "kind": "cpp",
+      "title": "Stream Alerts & Chat Ticker",
+      "description": "Animated neon alerts, confetti, shockwaves & live chat feed via UDP :9876",
+      "file": "native/stream_alerts.cpp",
+      "screenshot": "",
+      "tags": [
+        "c++",
+        "native"
+      ],
+      "safe_auto_install": false
+    },
+    {
+      "id": "timer_hud",
+      "kind": "cpp",
+      "title": "Timer HUD (Speedrun / Pomodoro / Countdown)",
+      "description": "Clean Speedrun split timer, Pomodoro ring & Countdown via hotkeys or UDP",
+      "file": "native/timer_hud.cpp",
+      "screenshot": "screenshots/14_timer_hud.png",
+      "tags": [
+        "c++",
+        "native"
+      ],
+      "safe_auto_install": false
+    }
+  ]
+}
