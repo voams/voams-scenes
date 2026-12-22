@@ -83,9 +83,11 @@ void attr_render(void* state_ptr, const PhosContext* ctx) {
 
     // Audio-modulated Lorenz rho parameter & integration speed
     float rho = 28.0f + ctx->bass * 6.5f + std::sin(ctx->time * 0.3f) * 2.0f;
-    int substeps = 4 + static_cast<int>(ctx->volume * 8.0f);
-    for (int i = 0; i < substeps; ++i) {
-        st->step(0.0045f * ctx->speed, rho);
+    if (!ctx->paused) {
+        int substeps = 4 + static_cast<int>(ctx->volume * 8.0f);
+        for (int i = 0; i < substeps; ++i) {
+            st->step(0.0045f * ctx->speed, rho);
+        }
     }
 
     // Click-and-drag orbit + toggleable auto-rotate (press G to pause/resume auto-spin)

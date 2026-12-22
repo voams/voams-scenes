@@ -20,6 +20,7 @@ SCREENSHOT_MAP = {
     "10_fluid_sim": "screenshots/10_fluid_sim.png",
     "attractor": "screenshots/10_attractor.png",
     "cyber_hud": "screenshots/11_cyber_hud.png",
+    "gpu_particles": "screenshots/16_gpu_particles.png",
     "input_overlay": "screenshots/12_input_overlay.png",
     "timer_hud": "screenshots/14_timer_hud.png",
     "video_player": "screenshots/15_video_player.png",

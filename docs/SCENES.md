@@ -1,4 +1,4 @@
-# Built-In Scenes Catalog (16 Scenes)
+# Built-In Scenes Catalog (17 Scenes)
 
 Phos lazily discovers all GLSL shader scenes in `scenes/shaders/` and compiled C++ scenes in `build/scenes/` (`scenes/native/*.cpp`). Only the active scene (and any stacked overlay layers) is loaded into GPU/memory.
 
@@ -24,6 +24,7 @@ Run `phos --list` to list all scenes on your machine, or press **`Tab`** / **`K`
 | 13 | `stream_alerts` | C++ | **Stream Alerts & Chat Ticker** | Animated banners (`FOLLOW`/`SUB`/`DONO`/`RAID`), shockwaves, confetti & live chat via UDP/HTTP |
 | 14 | `timer_hud` | C++ | **Timer HUD** | Speedrun splits, Pomodoro focus/break ring & custom Countdown (`M` mode, `Enter` split, `Bksp` reset) |
 | 15 | `video_player` | C++ | **Video Player & FX** | Play any local `.mp4`/`.mkv`/`.webm`/`.gif` with live Color, 1-Bit B&W, ASCII Art, Edge Outline (`M` style) & OBS Luma-Key transparency |
+| 16 | `gpu_particles` | C++ (GL 4.3 Compute) | **GPU Compute Particles (200k–500k SSBO)** | 200k–500k GPU Compute Shader 3D particle simulator (Curl Liquid Swarm, Spiral Galaxy, Aizawa Attractor, Harmonic Sphere) — drag orbit, scroll zoom, `M` mode, `Space` freeze in 3D |
 
 ---
 
@@ -64,3 +65,6 @@ Run `phos --list` to list all scenes on your machine, or press **`Tab`** / **`K`
 
 ### Video Player & Live FX (`video_player`)
 ![Video Player](screenshots/15_video_player.png)
+
+### GPU Compute Particles (`gpu_particles`)
+![GPU Compute Particles](screenshots/16_gpu_particles.png)

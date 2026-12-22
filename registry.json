@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "Phos Official Scenes",
-  "count": 16,
+  "count": 17,
   "scenes": [
     {
       "id": "01_lock_eclipse",
@@ -162,6 +162,19 @@
       "description": "Real-time system gauges, sparklines, audio radar & UDP live data overlay",
       "file": "native/cyber_hud.cpp",
       "screenshot": "screenshots/11_cyber_hud.png",
+      "tags": [
+        "c++",
+        "native"
+      ],
+      "safe_auto_install": false
+    },
+    {
+      "id": "gpu_particles",
+      "kind": "cpp",
+      "title": "GPU Compute Particles (200k-500k SSBO)",
+      "description": "OpenGL 4.3 Compute Shader 3D particle physics (Curl Swarm, Spiral Galaxy, Strange Attractor, Harmonic Sphere) \u2014 drag orbit, scroll zoom, M mode, Space freeze",
+      "file": "native/gpu_particles.cpp",
+      "screenshot": "screenshots/16_gpu_particles.png",
       "tags": [
         "c++",
         "native"

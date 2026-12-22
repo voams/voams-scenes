@@ -1,0 +1,73 @@
+{
+  "id": "gpu_particles",
+  "needs_audio": true,
+  "recommended_transparent": false,
+  "notes": "Simulates up to 500,000 3D particles directly on your GPU via OpenGL 4.3 Compute Shaders & SSBOs. Drag to orbit, Space to freeze in 3D, M to switch physics mode.",
+  "settings": [
+    {
+      "key": "mode",
+      "type": "select",
+      "label": "Physics Mode",
+      "options": ["Curl Liquid Swarm", "Spiral Galaxy", "Strange Attractor", "Harmonic Sphere"],
+      "default": "Curl Liquid Swarm"
+    },
+    {
+      "key": "particle_count",
+      "type": "int",
+      "label": "Particle Count",
+      "min": 10000,
+      "max": 500000,
+      "default": 200000
+    },
+    {
+      "key": "turbulence",
+      "type": "slider",
+      "label": "Curl / Turbulence",
+      "min": 0.0,
+      "max": 3.0,
+      "default": 1.0
+    },
+    {
+      "key": "gravity",
+      "type": "slider",
+      "label": "Center Gravity",
+      "min": 0.0,
+      "max": 4.0,
+      "default": 1.25
+    },
+    {
+      "key": "point_size",
+      "type": "slider",
+      "label": "Particle Size",
+      "min": 1.0,
+      "max": 6.0,
+      "default": 2.0
+    },
+    {
+      "key": "color_a",
+      "type": "color",
+      "label": "Slow Particle Color",
+      "default": "#3b82f6"
+    },
+    {
+      "key": "color_b",
+      "type": "color",
+      "label": "Fast Velocity Color",
+      "default": "#f43f5e"
+    },
+    {
+      "key": "btn_respawn",
+      "type": "button",
+      "label": "Respawn Cloud",
+      "command": "cmd",
+      "arg": "reset"
+    },
+    {
+      "key": "btn_mode",
+      "type": "button",
+      "label": "Next Physics Mode (M)",
+      "command": "cmd",
+      "arg": "mode"
+    }
+  ]
+}
