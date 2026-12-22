@@ -295,7 +295,10 @@ const PhosSceneDescriptor DESC = {
     timer_create,
     timer_destroy,
     timer_render,
-    timer_command
+    timer_command,
+    nullptr,
+    nullptr,
+    "Speedrun | Pomodoro | Countdown"
 };
 
 } // namespace

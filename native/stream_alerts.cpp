@@ -318,7 +318,10 @@ const PhosSceneDescriptor DESC = {
     alert_create,
     alert_destroy,
     alert_render,
-    alert_command
+    alert_command,
+    nullptr,
+    nullptr,
+    "Trigger Demo Alert"
 };
 
 } // namespace

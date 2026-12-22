@@ -11,19 +11,20 @@
 vec4 effect(vec2 uv) {
     vec2 p = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
 
-    // Gentle continuous exponential deep-zoom dive controlled by G (uOrbit.z)
-    // Smoothly zooms 1x -> ~4000x into iconic fractal spirals and glides back out!
-    float autoWave = 0.5 - 0.5 * cos(uOrbit.z * 0.24);
-    float autoZoom = pow(4200.0, autoWave);
-    float totalZoom = clamp(uZoom * autoZoom, 0.35, 80000.0);
+    // Smooth exponential deep-zoom dive controlled by G (uOrbit.z)
+    // Stays inside float32 crispness range (1x -> 1800x) and gently orbits boundary detail
+    float autoWave = 0.5 - 0.5 * cos(uOrbit.z * 0.22);
+    float autoZoom = pow(1800.0, autoWave);
+    float totalZoom = clamp(uZoom * autoZoom, 0.35, 60000.0);
 
     // Subtle slow spiral rotation during auto-dive (pauses cleanly when G is off)
     vec2 pr = p * rot2(uOrbit.z * 0.06);
 
-    // Iconic high-detail dive targets for each fractal mode
-    vec2 target = (uSceneMode == 0) ? vec2(-0.743643887, 0.131825904)  // Mandelbrot Seahorse Spiral
-                : (uSceneMode == 1) ? vec2( 0.000000000, 0.000000000)  // Julia Self-Similar Spiral Core
-                                    : vec2(-1.762015000, -0.028100000); // Burning Ship Armada
+    // High-contrast boundary spiral targets (never zooms into a flat single-color interior!)
+    vec2 drift = vec2(cos(uOrbit.z * 0.14), sin(uOrbit.z * 0.11)) * (0.00018 * (1.0 - autoWave));
+    vec2 target = (uSceneMode == 0) ? vec2(-0.743643887, 0.131825904) + drift  // Mandelbrot Seahorse Spiral
+                : (uSceneMode == 1) ? vec2( 0.118000000, 0.562000000) + drift  // Julia Filament Spiral Boundary
+                                    : vec2(-1.762015000, -0.028100000) + drift; // Burning Ship Armada
 
     float scale = 2.6 / totalZoom;
     vec2 c_coord = target + uPan * 2.6 + pr * scale;

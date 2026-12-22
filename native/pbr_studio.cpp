@@ -283,7 +283,10 @@ const PhosSceneDescriptor DESC = {
     pbr_create,
     pbr_destroy,
     pbr_render,
-    pbr_command
+    pbr_command,
+    nullptr,
+    nullptr,
+    "Torus Knot | Faceted Gem | Smooth Sphere | Torus | Custom .OBJ"
 };
 
 } // namespace

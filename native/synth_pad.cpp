@@ -633,7 +633,8 @@ const PhosSceneDescriptor DESCRIPTOR = {
     synth_render,
     synth_on_command,
     synth_on_key,
-    synth_on_mouse
+    synth_on_mouse,
+    "Sine | Triangle | Sawtooth | Square"
 };
 
 } // namespace

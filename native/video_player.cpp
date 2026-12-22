@@ -544,7 +544,10 @@ const PhosSceneDescriptor DESC = {
     video_create,
     video_destroy,
     video_render,
-    video_command
+    video_command,
+    nullptr,
+    nullptr,
+    "Original Color | Monochrome B&W | ASCII Art | Edge Outline"
 };
 
 } // namespace

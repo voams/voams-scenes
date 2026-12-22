@@ -458,7 +458,10 @@ const PhosSceneDescriptor DESC = {
     gp_create,
     gp_destroy,
     gp_render,
-    gp_command
+    gp_command,
+    nullptr,
+    nullptr,
+    "Curl Liquid Swarm | Spiral Galaxy | Strange Attractor | Harmonic Sphere"
 };
 
 } // namespace
