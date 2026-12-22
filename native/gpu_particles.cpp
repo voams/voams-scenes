@@ -207,7 +207,7 @@ void main() {
 
     float yaw = uOrbit.x + uOrbit.z * 0.24;
     float pitch = clamp(uOrbit.y + 0.22, -1.35, 1.35);
-    p.xz *= rot2(yaw);
+    p.xz *= rot2(-yaw);
     p.yz *= rot2(pitch);
 
     float camDist = 5.6 / clamp(uOrbit.w, 0.30, 3.8);

@@ -26,9 +26,6 @@ float smin(float a, float b, float k) {
 
 float mapScene(vec3 p) {
     vec3 q = p;
-    q.xz *= rot2(uOrbit.z * 0.45);
-    q.xy *= rot2(uOrbit.z * 0.31);
-
     vec3 fp = q;
     for (int i = 0; i < 3; ++i) {
         fp = abs(fp) - vec3(uFoldScale + 0.05 * uBass);
@@ -59,10 +56,10 @@ vec4 effect(vec2 uv) {
     vec3 ro = vec3(0.0, 0.0, camDist);
     vec3 rd = normalize(vec3(p, -1.55));
 
-    float yaw = uOrbit.x;
-    float pitch = clamp(uOrbit.y, -1.35, 1.35);
-    ro.yz *= rot2(pitch);
-    rd.yz *= rot2(pitch);
+    float yaw = uOrbit.x + uOrbit.z * 0.42;
+    float pitch = clamp(0.18 + uOrbit.y, -1.35, 1.35);
+    ro.yz *= rot2(-pitch);
+    rd.yz *= rot2(-pitch);
     ro.xz *= rot2(yaw);
     rd.xz *= rot2(yaw);
 

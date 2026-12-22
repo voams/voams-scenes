@@ -150,12 +150,12 @@ void pbr_render(void* ptr, const PhosContext* ctx) {
     const bool transp = ctx->transparent || ctx->is_overlay;
     g->begin_3d(ud, ctx->width, ctx->height, true);
 
-    // Smooth 3D spherical orbit camera (drag to orbit, scroll to zoom, G toggles auto-spin)
+    // Standard 3D spherical orbit camera (drag right -> front of object turns right, drag down -> looks from above)
     float yaw = ctx->orbit_yaw + ctx->orbit_auto_time * 0.36f;
     float pitch = std::clamp(0.28f + ctx->orbit_pitch, -1.25f, 1.25f);
     float dist = 4.2f / std::clamp(ctx->zoom, 0.30f, 3.5f);
     PhosVec3 eye = phos_vec3(
-        std::sin(yaw) * std::cos(pitch) * dist,
+        -std::sin(yaw) * std::cos(pitch) * dist,
         std::sin(pitch) * dist + 0.15f,
         std::cos(yaw) * std::cos(pitch) * dist
     );
@@ -237,7 +237,7 @@ void pbr_render(void* ptr, const PhosContext* ctx) {
             sc = phos_vec3(1.10f * pulse, 1.10f * pulse, 1.10f * pulse);
         }
         g->draw_mesh(ud, mesh, phos_vec3(0.0f, 0.05f + bob, 0.0f),
-                     phos_vec3(spin * 0.55f, spin, spin * 0.25f), sc, hero_mat);
+                     phos_vec3(0.0f, 0.0f, 0.0f), sc, hero_mat);
     }
 
     // Physical glowing 3D light orbs orbiting in world space!

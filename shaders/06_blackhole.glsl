@@ -24,9 +24,6 @@ float fastFbm(vec2 p) {
 vec4 effect(vec2 uv) {
     vec2 p = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
 
-    // Roll in 2D screen space BEFORE constructing ray so the singularity is ALWAYS dead-center!
-    p *= rot2(0.16);
-
     float yaw = uOrbit.x + uOrbit.z * 0.14;
     float pitch = clamp(0.24 + uOrbit.y, -1.25, 1.25);
 
@@ -34,9 +31,9 @@ vec4 effect(vec2 uv) {
     vec3 ro = vec3(0.0, 0.0, camDist);
     vec3 rd = normalize(vec3(p, -1.35));
 
-    // Orbit camera cleanly around origin (0,0,0)
-    ro.yz *= rot2(pitch);
-    rd.yz *= rot2(pitch);
+    // Standard camera orbit around origin (drag right -> front turns right, drag down -> looks from above)
+    ro.yz *= rot2(-pitch);
+    rd.yz *= rot2(-pitch);
     ro.xz *= rot2(yaw);
     rd.xz *= rot2(yaw);
 

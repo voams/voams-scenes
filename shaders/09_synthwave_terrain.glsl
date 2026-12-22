@@ -29,8 +29,8 @@ vec4 effect(vec2 uv) {
 
     vec3 ro = vec3(sin(uOrbit.z * 0.22) * 0.35, 1.35 + 0.10 * uBeat, -scrollZ);
     vec3 rd = normalize(vec3(p, -1.45 * clamp(uZoom, 0.45, 2.5)));
-    rd.yz *= rot2(camPitch);
-    rd.xz *= rot2(camYaw);
+    rd.yz *= rot2(-camPitch);
+    rd.xz *= rot2(-camYaw);
 
     // Retro synthwave twilight sky gradient + starfield + striped sunset sun
     vec3 skyTop = vec3(0.03, 0.015, 0.11);

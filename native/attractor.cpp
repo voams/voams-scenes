@@ -105,9 +105,9 @@ void attr_render(void* state_ptr, const PhosContext* ctx) {
         float x = p.x;
         float y = p.y;
         float z = p.z - 25.0f;
-        // Rotate Y then X
-        float x1 = x * cy_r - z * sy_r;
-        float z1 = x * sy_r + z * cy_r;
+        // Rotate Y then X (standard orbit: drag right -> front moves right, drag down -> front tilts down)
+        float x1 = x * cy_r + z * sy_r;
+        float z1 = -x * sy_r + z * cy_r;
         float y2 = y * cx_r - z1 * sx_r;
         float z2 = y * sx_r + z1 * cx_r;
         float persp = 68.0f / (68.0f - z2 * 0.65f);
