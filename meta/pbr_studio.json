@@ -1,0 +1,68 @@
+{
+  "id": "pbr_studio",
+  "needs_audio": true,
+  "recommended_transparent": false,
+  "notes": "Real hardware 3D Cook-Torrance PBR renderer with Z-buffer, dynamic lights & Wavefront .obj loader. Drag to orbit, scroll to zoom, M to switch mesh, Enter for wireframe.",
+  "settings": [
+    {
+      "key": "obj_file",
+      "type": "file",
+      "label": "Load .OBJ 3D Model",
+      "default": ""
+    },
+    {
+      "key": "mesh",
+      "type": "select",
+      "label": "Centerpiece Mesh",
+      "options": ["Torus Knot", "Faceted Gem", "Torus", "PBR Material Row", "Custom .OBJ"],
+      "default": "Torus Knot"
+    },
+    {
+      "key": "metallic",
+      "type": "slider",
+      "label": "Metallic",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.88
+    },
+    {
+      "key": "roughness",
+      "type": "slider",
+      "label": "Roughness",
+      "min": 0.04,
+      "max": 1.0,
+      "default": 0.16
+    },
+    {
+      "key": "albedo",
+      "type": "color",
+      "label": "Material Base Color",
+      "default": "#e0a958"
+    },
+    {
+      "key": "accent_light",
+      "type": "color",
+      "label": "Accent Light Color",
+      "default": "#3b82f6"
+    },
+    {
+      "key": "wireframe",
+      "type": "toggle",
+      "label": "Wireframe Topology",
+      "default": false
+    },
+    {
+      "key": "show_stage",
+      "type": "toggle",
+      "label": "Studio Floor & Pedestal",
+      "default": true
+    },
+    {
+      "key": "btn_mesh",
+      "type": "button",
+      "label": "Next Mesh (M)",
+      "command": "cmd",
+      "arg": "mode"
+    }
+  ]
+}

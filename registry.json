@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "Phos Official Scenes",
-  "count": 17,
+  "count": 18,
   "scenes": [
     {
       "id": "01_lock_eclipse",
@@ -188,6 +188,19 @@
       "description": "Customizable evdev keyboard, mouse & gamepad stream overlay (configs/input_overlay.conf)",
       "file": "native/input_overlay.cpp",
       "screenshot": "screenshots/12_input_overlay.png",
+      "tags": [
+        "c++",
+        "native"
+      ],
+      "safe_auto_install": false
+    },
+    {
+      "id": "pbr_studio",
+      "kind": "cpp",
+      "title": "3D PBR Studio & .OBJ Viewer",
+      "description": "Hardware 3D Cook-Torrance PBR renderer with dynamic lights, studio IBL & Wavefront .obj model loader (drag orbit, scroll zoom, M mesh, Enter wireframe)",
+      "file": "native/pbr_studio.cpp",
+      "screenshot": "screenshots/17_pbr_studio.png",
       "tags": [
         "c++",
         "native"
