@@ -193,7 +193,15 @@ std::string code_to_short_name(int code) {
 
 std::string resolve_config_path() {
     std::error_code ec;
-    for (const char* p : {"configs/input_overlay.conf", "../phos-engine/configs/input_overlay.conf"}) {
+    if (std::filesystem::exists("configs/input_overlay.conf", ec)) {
+        return "configs/input_overlay.conf";
+    }
+    auto exe = std::filesystem::read_symlink("/proc/self/exe", ec);
+    if (!ec) {
+        auto exe_p = exe.parent_path() / "configs/input_overlay.conf";
+        if (std::filesystem::exists(exe_p, ec)) return exe_p.string();
+    }
+    for (const char* p : {"phos-engine/configs/input_overlay.conf", "../phos-engine/configs/input_overlay.conf"}) {
         if (std::filesystem::exists(p, ec)) return p;
     }
     if (const char* home = std::getenv("HOME")) {
