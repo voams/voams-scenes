@@ -16,3 +16,7 @@ make registry   # Regenerates registry.json from shader & C++ metadata
 ## Documentation
 - [Full Scene Catalog & Screenshots](docs/SCENES.md)
 - [Input Overlay Configuration Guide](docs/INPUT_OVERLAY.md)
+
+---
+
+*Transparency note: Initial scenes and tooling were designed and tested locally in collaboration with an AI coding assistant.*
