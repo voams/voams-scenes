@@ -23,6 +23,7 @@ SCREENSHOT_MAP = {
     "gpu_particles": "screenshots/16_gpu_particles.png",
     "input_overlay": "screenshots/12_input_overlay.png",
     "pbr_studio": "screenshots/17_pbr_studio.png",
+    "synth_pad": "screenshots/18_synth_pad.png",
     "timer_hud": "screenshots/14_timer_hud.png",
     "video_player": "screenshots/15_video_player.png",
 }

@@ -1,0 +1,65 @@
+{
+  "id": "synth_pad",
+  "name": "Neon Synth Pad (Polyphonic Audio)",
+  "description": "Playable 16-voice SDL3 polyphonic synth keyboard & clickable pads with zero-latency audio-to-FFT visuals and optional WAV loop",
+  "services": [],
+  "params": [
+    {
+      "name": "waveform",
+      "label": "Oscillator Waveform",
+      "type": "select",
+      "default": 2,
+      "options": [
+        {"label": "Sine (Pure)", "value": 0},
+        {"label": "Triangle (Warm)", "value": 1},
+        {"label": "Sawtooth (Synthwave)", "value": 2},
+        {"label": "Square (Chiptune)", "value": 3}
+      ]
+    },
+    {
+      "name": "octave",
+      "label": "Base Octave",
+      "type": "int",
+      "min": 2,
+      "max": 6,
+      "default": 4
+    },
+    {
+      "name": "volume",
+      "label": "Master Volume",
+      "type": "float",
+      "min": 0.0,
+      "max": 1.2,
+      "step": 0.05,
+      "default": 0.72
+    },
+    {
+      "name": "arpeggiator",
+      "label": "Auto Arpeggiator",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "name": "bpm",
+      "label": "Arp Tempo (BPM)",
+      "type": "float",
+      "min": 60.0,
+      "max": 200.0,
+      "step": 2.0,
+      "default": 122.0
+    },
+    {
+      "name": "accent_color",
+      "label": "Accent Glow",
+      "type": "color",
+      "default": "#42C7FF"
+    },
+    {
+      "name": "wav_file",
+      "label": "Optional Backing WAV Loop",
+      "type": "file",
+      "filter": "WAV Audio (*.wav);;All Files (*)",
+      "default": ""
+    }
+  ]
+}

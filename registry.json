@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "Phos Official Scenes",
-  "count": 18,
+  "count": 19,
   "scenes": [
     {
       "id": "01_lock_eclipse",
@@ -214,6 +214,19 @@
       "description": "Animated neon alerts, confetti, shockwaves & live chat feed via UDP :9876",
       "file": "native/stream_alerts.cpp",
       "screenshot": "",
+      "tags": [
+        "c++",
+        "native"
+      ],
+      "safe_auto_install": false
+    },
+    {
+      "id": "synth_pad",
+      "kind": "cpp",
+      "title": "Neon Synth Pad (SDL3 Polyphonic Audio)",
+      "description": "Interactive 16-voice polyphonic synthesizer keyboard & clickable pads with direct audio-to-FFT loopback",
+      "file": "native/synth_pad.cpp",
+      "screenshot": "screenshots/18_synth_pad.png",
       "tags": [
         "c++",
         "native"
