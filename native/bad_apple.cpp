@@ -112,7 +112,7 @@ struct BadAppleState {
     float threshold = 0.50f;
     bool hard_bw = true;
     bool invert = false;
-    bool play_audio = false;
+    bool play_audio = true;
     uint8_t tint[3] = {255, 255, 255};
 
     std::string video_path;
@@ -121,10 +121,11 @@ struct BadAppleState {
 
     double anim_time = 0.0;
     std::atomic<float> speed_atomic{1.0f};
+    std::atomic<bool> paused_atomic{false};
     std::atomic<bool> stop_flag{false};
 
     pid_t ffmpeg_pid = -1;
-    pid_t ffplay_pid = -1;
+    std::atomic<pid_t> ffplay_pid{-1};
     int pipe_fd = -1;
     std::thread reader_thread;
 
@@ -143,25 +144,33 @@ struct BadAppleState {
 
     void stop_video() {
         stop_flag.store(true);
+        paused_atomic.store(false);
         if (pipe_fd >= 0) {
             ::close(pipe_fd);
             pipe_fd = -1;
         }
         if (ffmpeg_pid > 0) {
+            ::kill(ffmpeg_pid, SIGCONT);
             ::kill(ffmpeg_pid, SIGTERM);
             ::waitpid(ffmpeg_pid, nullptr, 0);
             ffmpeg_pid = -1;
         }
-        if (ffplay_pid > 0) {
-            ::kill(ffplay_pid, SIGTERM);
-            ::waitpid(ffplay_pid, nullptr, 0);
-            ffplay_pid = -1;
-        }
         if (reader_thread.joinable()) {
             reader_thread.join();
         }
+        pid_t apid = ffplay_pid.exchange(-1);
+        if (apid > 0) {
+            ::kill(apid, SIGCONT);
+            ::kill(apid, SIGTERM);
+            ::waitpid(apid, nullptr, 0);
+        }
         video_active = false;
         has_video_frame = false;
+    }
+
+    static bool is_offscreen() {
+        const char* drv = std::getenv("SDL_VIDEODRIVER");
+        return drv && std::strcmp(drv, "offscreen") == 0;
     }
 
     bool start_video(const std::string& path) {
@@ -210,17 +219,21 @@ struct BadAppleState {
         video_path = path;
         video_active = true;
         stop_flag.store(false);
+        paused_atomic.store(false);
 
-        if (play_audio) {
-            start_audio_proc(path);
-        }
-
-        reader_thread = std::thread([this]() {
+        const bool want_audio = play_audio && !is_offscreen();
+        reader_thread = std::thread([this, path, want_audio]() {
             std::vector<uint8_t> tmp(FRAME_BYTES);
             using clock = std::chrono::steady_clock;
+            bool started = false;
             auto next_tick = clock::now();
 
             while (!stop_flag.load()) {
+                if (paused_atomic.load()) {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(20));
+                    next_tick = clock::now();
+                    continue;
+                }
                 size_t got = 0;
                 while (got < FRAME_BYTES && !stop_flag.load()) {
                     ssize_t n = ::read(pipe_fd, tmp.data() + got, FRAME_BYTES - got);
@@ -231,6 +244,13 @@ struct BadAppleState {
                     got += static_cast<size_t>(n);
                 }
                 if (got == FRAME_BYTES) {
+                    if (!started) {
+                        started = true;
+                        next_tick = clock::now();
+                        if (want_audio) {
+                            start_audio_proc(path);
+                        }
+                    }
                     std::lock_guard<std::mutex> lk(frame_mtx);
                     video_gray.swap(tmp);
                     has_video_frame = true;
@@ -250,10 +270,12 @@ struct BadAppleState {
     }
 
     void start_audio_proc(const std::string& path) {
-        if (ffplay_pid > 0) {
-            ::kill(ffplay_pid, SIGTERM);
-            ::waitpid(ffplay_pid, nullptr, 0);
-            ffplay_pid = -1;
+        if (is_offscreen()) return;
+        pid_t old = ffplay_pid.exchange(-1);
+        if (old > 0) {
+            ::kill(old, SIGCONT);
+            ::kill(old, SIGTERM);
+            ::waitpid(old, nullptr, 0);
         }
         if (path.empty()) return;
         pid_t pid = ::fork();
@@ -264,7 +286,16 @@ struct BadAppleState {
             ::execvp("ffplay", const_cast<char* const*>(argv));
             _exit(127);
         }
-        if (pid > 0) ffplay_pid = pid;
+        if (pid > 0) ffplay_pid.store(pid);
+    }
+
+    void toggle_pause() {
+        bool p = !paused_atomic.load();
+        paused_atomic.store(p);
+        pid_t apid = ffplay_pid.load();
+        if (apid > 0) {
+            ::kill(apid, p ? SIGSTOP : SIGCONT);
+        }
     }
 
     void try_auto_discover_video() {
@@ -476,6 +507,8 @@ void bad_apple_command(void* ptr, const char* cmd, const char* arg) {
 
     if (c == "mode") {
         st->style = static_cast<RenderStyle>((static_cast<int>(st->style) + 1) % 4);
+    } else if (c == "pause") {
+        st->toggle_pause();
     } else if (c == "reset" || c == "action") {
         st->anim_time = 0.0;
         if (!st->video_path.empty()) {
@@ -515,10 +548,13 @@ void bad_apple_command(void* ptr, const char* cmd, const char* arg) {
                 st->play_audio = want;
                 if (want && st->video_active) {
                     st->start_audio_proc(st->video_path);
-                } else if (!want && st->ffplay_pid > 0) {
-                    ::kill(st->ffplay_pid, SIGTERM);
-                    ::waitpid(st->ffplay_pid, nullptr, 0);
-                    st->ffplay_pid = -1;
+                } else if (!want) {
+                    pid_t apid = st->ffplay_pid.exchange(-1);
+                    if (apid > 0) {
+                        ::kill(apid, SIGCONT);
+                        ::kill(apid, SIGTERM);
+                        ::waitpid(apid, nullptr, 0);
+                    }
                 }
             }
         }

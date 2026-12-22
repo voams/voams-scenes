@@ -47,7 +47,7 @@
       "key": "play_audio",
       "type": "toggle",
       "label": "Play Video Audio (ffplay)",
-      "default": false
+      "default": true
     },
     {
       "key": "btn_restart",
