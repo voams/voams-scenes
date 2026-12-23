@@ -194,7 +194,7 @@ struct VideoPlayerState {
                              std::to_string(FRAME_W) + ":" + std::to_string(FRAME_H) +
                              ":(ow-iw)/2:(oh-ih)/2:black,fps=30";
             const char* argv[] = {
-                "ffmpeg", "-nostdin", "-loglevel", "error",
+                "ffmpeg", "-nostdin", "-loglevel", "quiet",
                 "-stream_loop", "-1",
                 "-i", path.c_str(),
                 "-vf", vf.c_str(),
