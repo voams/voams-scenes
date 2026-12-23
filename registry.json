@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "Phos Official Scenes",
-  "count": 20,
+  "count": 21,
   "scenes": [
     {
       "id": "01_lock_eclipse",
@@ -177,6 +177,19 @@
       "description": "Real-time system gauges, sparklines, audio radar & UDP live data overlay",
       "file": "native/cyber_hud.cpp",
       "screenshot": "screenshots/11_cyber_hud.png",
+      "tags": [
+        "c++",
+        "native"
+      ],
+      "safe_auto_install": false
+    },
+    {
+      "id": "fractal_gpu",
+      "kind": "cpp",
+      "title": "Fractal GPU (Perturbation SSBO)",
+      "description": "Real-time GPU-accelerated perturbation Mandelbrot deep zoom (~1e12x) at full native res with 1:1 drag & cursor zoom",
+      "file": "native/fractal_gpu.cpp",
+      "screenshot": "",
       "tags": [
         "c++",
         "native"
