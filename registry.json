@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "Phos Official Scenes",
-  "count": 19,
+  "count": 21,
   "scenes": [
     {
       "id": "01_lock_eclipse",
@@ -88,20 +88,21 @@
       "id": "07_lissajous_scope",
       "kind": "glsl",
       "title": "CRT Phosphor Oscilloscope",
-      "description": "Silky vector Lissajous & harmonic spirograph with authentic phosphor persistence",
+      "description": "Crisp analog dual-trace oscilloscope & closed 3:2 Lissajous figure with silky phosphor glow",
       "file": "shaders/07_lissajous_scope.glsl",
-      "screenshot": "",
+      "screenshot": "screenshots/07_lissajous_scope.png",
       "tags": [
         "glsl",
-        "shader"
+        "shader",
+        "audio"
       ],
       "safe_auto_install": true
     },
     {
       "id": "08_fractal_explorer",
       "kind": "glsl",
-      "title": "Fractal Explorer (Infinite Deep Zoom)",
-      "description": "Continuous deep-zoom Mandelbrot, Julia & Burning Ship (G: auto-dive, M: mode, drag: pan, scroll: zoom)",
+      "title": "Fractal Explorer (Native FP64 dvec2)",
+      "description": "Native GLSL 4.0 double-precision Mandelbrot/Julia/Burning Ship (1:1 drag, scroll zoom, G auto-dive, 0 reset, M mode)",
       "file": "shaders/08_fractal_explorer.glsl",
       "screenshot": "screenshots/08_fractal_explorer.png",
       "tags": [
@@ -116,13 +117,12 @@
       "id": "09_synthwave_terrain",
       "kind": "glsl",
       "title": "Synthwave Outrun Terrain",
-      "description": "3D procedural neon wireframe mountain valley & retro sunset reacting to bass",
+      "description": "Fixed-camera neon wireframe mountain valley & retro sunset reacting to bass",
       "file": "shaders/09_synthwave_terrain.glsl",
       "screenshot": "screenshots/09_synthwave_terrain.png",
       "tags": [
         "glsl",
         "shader",
-        "3d",
         "audio"
       ],
       "safe_auto_install": true
@@ -139,6 +139,21 @@
         "shader",
         "audio",
         "simulation"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "11_fractal_3d",
+      "kind": "glsl",
+      "title": "Fractal 3D (Mandelbulb / Mandelbox / Apollonian)",
+      "description": "Cinematic 3D raymarched fractals with AO, soft shadows & orbit camera (drag: orbit, scroll: zoom, G: auto-spin, M: mode)",
+      "file": "shaders/11_fractal_3d.glsl",
+      "screenshot": "screenshots/11_fractal_3d.png",
+      "tags": [
+        "glsl",
+        "shader",
+        "3d",
+        "audio"
       ],
       "safe_auto_install": true
     },
@@ -162,6 +177,19 @@
       "description": "Real-time system gauges, sparklines, audio radar & UDP live data overlay",
       "file": "native/cyber_hud.cpp",
       "screenshot": "screenshots/11_cyber_hud.png",
+      "tags": [
+        "c++",
+        "native"
+      ],
+      "safe_auto_install": false
+    },
+    {
+      "id": "fractal_infinite",
+      "kind": "cpp",
+      "title": "Fractal Infinite (Perturbation Theory C++)",
+      "description": "Multi-threaded CPU Perturbation Theory Mandelbrot deep zoom up to ~1e16x with 1:1 mouse drag & cursor-centered scroll zoom",
+      "file": "native/fractal_infinite.cpp",
+      "screenshot": "screenshots/19_fractal_infinite.png",
       "tags": [
         "c++",
         "native"
