@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "Phos Official Scenes",
-  "count": 21,
+  "count": 22,
   "scenes": [
     {
       "id": "audio_nebula",
@@ -48,8 +48,8 @@
     {
       "id": "fractal_3d",
       "kind": "glsl",
-      "title": "Fractal 3D (Mandelbulb / Mandelbox / Apollonian)",
-      "description": "Cinematic 3D raymarched fractals with AO, soft shadows & orbit camera (drag: orbit, scroll: zoom, G: auto-spin, M: mode)",
+      "title": "Fractal 3D (Mandelbulb)",
+      "description": "Sculpted 3D Mandelbulb object viewer with AO, studio lighting & intuitive orbit (drag: rotate, scroll: zoom, G: auto-spin)",
       "file": "shaders/fractal_3d.glsl",
       "screenshot": "screenshots/11_fractal_3d.png",
       "tags": [
@@ -177,6 +177,19 @@
       "description": "Real-time system gauges, sparklines, audio radar & UDP live data overlay",
       "file": "native/cyber_hud.cpp",
       "screenshot": "screenshots/11_cyber_hud.png",
+      "tags": [
+        "c++",
+        "native"
+      ],
+      "safe_auto_install": false
+    },
+    {
+      "id": "fractal_drone",
+      "kind": "cpp",
+      "title": "Fractal Drone (Apollonian / Mandelbox)",
+      "description": "First-person 3D fractal drone fly-through \u2014 drag to look, W/S thrust, scroll speed, G cruise, M switch world",
+      "file": "native/fractal_drone.cpp",
+      "screenshot": "screenshots/20_fractal_drone.png",
       "tags": [
         "c++",
         "native"

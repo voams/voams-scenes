@@ -27,9 +27,9 @@ struct Target {
 };
 
 constexpr Target TARGETS[3] = {
-    {"Seahorse Valley",  -0.7436438870371587048L,  0.1318259042053119705L, 28.0}, // ~1.4e12x
-    {"Double Spiral",    -0.7435669000000000000L,  0.1314023000000000000L, 26.0}, // ~2.0e11x
-    {"Elephant Valley",   0.2817179219307750000L,  0.0085199999999999990L, 24.0}, // ~2.6e10x
+    {"Scepter Spiral",       -1.2506600000000000000L,  0.0201200000000000000L, 18.0}, // verified 9/9 rich detail!
+    {"Double Spiral",        -0.7454280000000000000L,  0.1130090000000000000L, 17.0}, // verified 8/9 rich detail!
+    {"Elephant Mini-Spiral",  0.2817179219307750000L,  0.5771052841488505000L, 17.0}, // verified 9/9 rich detail!
 };
 
 constexpr const char* FULLSCREEN_VS = R"GLSL(
@@ -370,7 +370,7 @@ const PhosSceneDescriptor DESC = {
     fg_command,
     fg_on_key,
     fg_on_mouse,
-    "Seahorse Valley | Double Spiral | Elephant Valley"
+    "Scepter Spiral | Double Spiral | Elephant Mini-Spiral"
 };
 
 } // namespace

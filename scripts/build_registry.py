@@ -21,6 +21,7 @@ SCREENSHOT_MAP = {
     "fractal_3d": "screenshots/11_fractal_3d.png",
     "attractor": "screenshots/10_attractor.png",
     "cyber_hud": "screenshots/11_cyber_hud.png",
+    "fractal_drone": "screenshots/20_fractal_drone.png",
     "fractal_gpu": "screenshots/19_fractal_gpu.png",
     "gpu_particles": "screenshots/16_gpu_particles.png",
     "input_overlay": "screenshots/12_input_overlay.png",
