@@ -114,29 +114,34 @@ vec4 effect(vec2 uv) {
     vec3 ro;
     vec3 fwd;
     float fly = uOrbit.z;
+    float fov = 1.55;
     if (uSceneMode == 1) {
-        // Mode 2 (Mandelbox): smooth drone fly-through corridor!
-        ro = vec3(
-            sin(fly * 0.34) * 0.18,
-            cos(fly * 0.27) * 0.14,
-            -fly * 0.52
-        );
-        float lookYaw = -uOrbit.x * 0.65 + sin(fly * 0.22) * 0.18;
-        float lookPitch = clamp(-uOrbit.y * 0.55 + cos(fly * 0.19) * 0.10, -0.85, 0.85);
-        fwd = normalize(vec3(sin(lookYaw) * cos(lookPitch), sin(lookPitch), -cos(lookYaw) * cos(lookPitch)));
+        // Mode 2 (Mandelbox): slow graceful swooping orbit — glides close & pulls back, never clips inside walls!
+        float yaw = uOrbit.x + fly * 0.14;
+        float pitch = clamp(uOrbit.y + 0.22 + 0.20 * sin(fly * 0.19), -1.20, 1.20);
+        float dist = (2.85 + 0.55 * sin(fly * 0.21)) / clamp(uZoom, 0.45, 3.0);
+        ro = vec3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch)) * dist;
+        fwd = normalize(-ro);
     } else if (uSceneMode == 2) {
-        // Mode 3 (Apollonian Sponge): smooth drone gliding through glowing fractal arches!
+        // Mode 3 (Apollonian Sponge): slow drone gliding through open arches with collision push-out!
         ro = vec3(
-            sin(fly * 0.26) * 0.28,
-            0.22 + cos(fly * 0.22) * 0.12,
-            fly * 0.42
+            sin(fly * 0.18) * 0.16,
+            0.26 + cos(fly * 0.15) * 0.08,
+            fly * 0.14
         );
-        float lookYaw = -uOrbit.x * 0.65 + sin(fly * 0.20) * 0.16;
-        float lookPitch = clamp(-uOrbit.y * 0.55, -0.85, 0.85);
+        // Prevent camera from ever clipping inside a sphere/wall
+        float dummyTrap = 0.0;
+        float camD = mapDE(ro, dummyTrap);
+        if (camD < 0.22) {
+            ro += calcNormal(ro) * (0.22 - camD);
+        }
+        float lookYaw = uOrbit.x * 0.65 + sin(fly * 0.16) * 0.14;
+        float lookPitch = clamp(uOrbit.y * 0.55, -0.85, 0.85);
         fwd = normalize(vec3(sin(lookYaw) * cos(lookPitch), sin(lookPitch), cos(lookYaw) * cos(lookPitch)));
+        fov = 1.50 * clamp(uZoom, 0.55, 3.0);
     } else {
-        // Mode 1 (Mandelbulb): centered orbit camera (drag right -> turns front face right!)
-        float yaw = -uOrbit.x + uOrbit.z * 0.28;
+        // Mode 1 (Mandelbulb): centered orbit camera (matches standard drag direction)
+        float yaw = uOrbit.x + uOrbit.z * 0.24;
         float pitch = clamp(uOrbit.y + 0.20, -1.25, 1.25);
         float dist = 2.65 / clamp(uZoom, 0.4, 3.5);
         ro = vec3(
@@ -148,10 +153,10 @@ vec4 effect(vec2 uv) {
     }
     vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));
     vec3 up = cross(right, fwd);
-    vec3 rd = normalize(fwd * 1.55 + right * p.x + up * p.y);
+    vec3 rd = normalize(fwd * fov + right * p.x + up * p.y);
 
-    // Rich dark studio gradient backdrop
-    vec3 bg = mix(vec3(0.015, 0.022, 0.040), vec3(0.055, 0.075, 0.135), clamp(rd.y * 0.5 + 0.5, 0.0, 1.0));
+    // True dark linear midnight backdrop (prevents pastel washed-out blue after gamma!)
+    vec3 bg = mix(vec3(0.004, 0.006, 0.014), vec3(0.012, 0.020, 0.044), clamp(rd.y * 0.5 + 0.5, 0.0, 1.0));
     vec3 col = uParams.z > 0.5 ? vec3(0.0) : bg;
     float alpha = uParams.z > 0.5 ? 0.0 : 1.0;
 
