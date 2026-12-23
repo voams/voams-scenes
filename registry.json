@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "Phos Official Scenes",
-  "count": 22,
+  "count": 23,
   "scenes": [
     {
       "id": "audio_nebula",
@@ -294,6 +294,19 @@
       "description": "Play any local .mp4/.mkv/.webm/.gif with live Color, 1-Bit B&W, ASCII Art, Edge Outline & OBS Luma-Key",
       "file": "native/video_player.cpp",
       "screenshot": "screenshots/15_video_player.png",
+      "tags": [
+        "c++",
+        "native"
+      ],
+      "safe_auto_install": false
+    },
+    {
+      "id": "voxel_world",
+      "kind": "cpp",
+      "title": "Voxel World (3D Sandbox)",
+      "description": "Walkable chunk-meshed 3D voxel world with gravity, AABB collision, jumping & block place/break (phos_game.h demo)",
+      "file": "native/voxel_world.cpp",
+      "screenshot": "",
       "tags": [
         "c++",
         "native"

@@ -29,6 +29,7 @@ SCREENSHOT_MAP = {
     "synth_pad": "screenshots/18_synth_pad.png",
     "timer_hud": "screenshots/14_timer_hud.png",
     "video_player": "screenshots/15_video_player.png",
+    "voxel_world": "screenshots/21_voxel_world.png",
 }
 
 
