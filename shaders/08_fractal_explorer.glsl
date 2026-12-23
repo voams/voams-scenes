@@ -11,9 +11,10 @@
 vec4 effect(vec2 uv) {
     vec2 p = (gl_FragCoord.xy - 0.5 * uResolution) / max(1.0, uResolution.y);
 
-    // Native FP32 stays silky 120 FPS on integrated GPUs (no 2 FPS FP64 stall!)
-    float totalZoom = clamp(uZoom, 0.30, 45000.0);
-    float scale = 2.6 / totalZoom;
+    // Native FP32 stays silky 120 FPS on integrated GPUs!
+    // Larger base view (scale = 2.0) fills the frame cleanly & reaches 90,000x crisp detail.
+    float totalZoom = clamp(uZoom, 0.85, 90000.0);
+    float scale = 2.0 / totalZoom;
 
     vec2 target = (uSceneMode == 0) ? vec2(-0.743643887,  0.131825904)
                 : (uSceneMode == 1) ? vec2( 0.118000000,  0.562000000)
@@ -30,12 +31,12 @@ vec4 effect(vec2 uv) {
         c = c_coord;
     }
 
-    int maxIter = int(clamp(100.0 + log2(max(totalZoom, 1.0)) * 18.0, 100.0, 260.0));
+    int maxIter = int(clamp(100.0 + log2(max(totalZoom, 1.0)) * 20.0, 100.0, 290.0));
     float iter = 0.0;
     float trap = 1e5;
     bool escaped = false;
 
-    for (int i = 0; i < 260; ++i) {
+    for (int i = 0; i < 290; ++i) {
         if (i >= maxIter) break;
         if (uSceneMode == 2) z = abs(z);
         float x2 = z.x * z.x;

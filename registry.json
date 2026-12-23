@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "Phos Official Scenes",
-  "count": 21,
+  "count": 20,
   "scenes": [
     {
       "id": "01_lock_eclipse",
@@ -101,8 +101,8 @@
     {
       "id": "08_fractal_explorer",
       "kind": "glsl",
-      "title": "Fractal Explorer (Native FP64 dvec2)",
-      "description": "Native GLSL 4.0 double-precision Mandelbrot/Julia/Burning Ship (1:1 drag, scroll zoom, G auto-dive, 0 reset, M mode)",
+      "title": "Fractal Explorer (Fast GPU)",
+      "description": "Ultra-fast 120 FPS Mandelbrot, Julia & Burning Ship (1:1 drag, scroll zoom, G auto-dive, 0 reset, M mode)",
       "file": "shaders/08_fractal_explorer.glsl",
       "screenshot": "screenshots/08_fractal_explorer.png",
       "tags": [
@@ -177,19 +177,6 @@
       "description": "Real-time system gauges, sparklines, audio radar & UDP live data overlay",
       "file": "native/cyber_hud.cpp",
       "screenshot": "screenshots/11_cyber_hud.png",
-      "tags": [
-        "c++",
-        "native"
-      ],
-      "safe_auto_install": false
-    },
-    {
-      "id": "fractal_infinite",
-      "kind": "cpp",
-      "title": "Fractal Infinite (Perturbation Theory C++)",
-      "description": "Multi-threaded CPU Perturbation Theory Mandelbrot deep zoom up to ~1e16x with 1:1 mouse drag & cursor-centered scroll zoom",
-      "file": "native/fractal_infinite.cpp",
-      "screenshot": "screenshots/19_fractal_infinite.png",
       "tags": [
         "c++",
         "native"

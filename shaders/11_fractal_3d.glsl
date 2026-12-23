@@ -111,16 +111,41 @@ float calcAO(vec3 p, vec3 n) {
 vec4 effect(vec2 uv) {
     vec2 p = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
 
-    float yaw = uOrbit.x + uOrbit.z * 0.28;
-    float pitch = clamp(uOrbit.y + 0.20, -1.25, 1.25);
-    float dist = (uSceneMode == 1 ? 3.2 : (uSceneMode == 2 ? 2.1 : 2.65)) / clamp(uZoom, 0.4, 3.5);
-
-    vec3 ro = vec3(
-        sin(yaw) * cos(pitch),
-        sin(pitch),
-        cos(yaw) * cos(pitch)
-    ) * dist;
-    vec3 fwd = normalize(-ro);
+    vec3 ro;
+    vec3 fwd;
+    float fly = uOrbit.z;
+    if (uSceneMode == 1) {
+        // Mode 2 (Mandelbox): smooth drone fly-through corridor!
+        ro = vec3(
+            sin(fly * 0.34) * 0.18,
+            cos(fly * 0.27) * 0.14,
+            -fly * 0.52
+        );
+        float lookYaw = -uOrbit.x * 0.65 + sin(fly * 0.22) * 0.18;
+        float lookPitch = clamp(-uOrbit.y * 0.55 + cos(fly * 0.19) * 0.10, -0.85, 0.85);
+        fwd = normalize(vec3(sin(lookYaw) * cos(lookPitch), sin(lookPitch), -cos(lookYaw) * cos(lookPitch)));
+    } else if (uSceneMode == 2) {
+        // Mode 3 (Apollonian Sponge): smooth drone gliding through glowing fractal arches!
+        ro = vec3(
+            sin(fly * 0.26) * 0.28,
+            0.22 + cos(fly * 0.22) * 0.12,
+            fly * 0.42
+        );
+        float lookYaw = -uOrbit.x * 0.65 + sin(fly * 0.20) * 0.16;
+        float lookPitch = clamp(-uOrbit.y * 0.55, -0.85, 0.85);
+        fwd = normalize(vec3(sin(lookYaw) * cos(lookPitch), sin(lookPitch), cos(lookYaw) * cos(lookPitch)));
+    } else {
+        // Mode 1 (Mandelbulb): centered orbit camera (drag right -> turns front face right!)
+        float yaw = -uOrbit.x + uOrbit.z * 0.28;
+        float pitch = clamp(uOrbit.y + 0.20, -1.25, 1.25);
+        float dist = 2.65 / clamp(uZoom, 0.4, 3.5);
+        ro = vec3(
+            sin(yaw) * cos(pitch),
+            sin(pitch),
+            cos(yaw) * cos(pitch)
+        ) * dist;
+        fwd = normalize(-ro);
+    }
     vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));
     vec3 up = cross(right, fwd);
     vec3 rd = normalize(fwd * 1.55 + right * p.x + up * p.y);
