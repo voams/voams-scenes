@@ -342,7 +342,8 @@ void vw_render(void* state, const PhosContext* ctx) {
         s->grab_applied = false;
     }
     if (ctx->mouse_grabbed) {
-        s->yaw += ctx->mouse_dx * 0.0032f;
+        // First-person camera: fwd=(sin,0,cos), right=(-cos,0,sin), d(fwd)/dyaw = -right -> subtract dx!
+        s->yaw -= ctx->mouse_dx * 0.0032f;
         s->pitch = std::clamp(s->pitch - ctx->mouse_dy * 0.0032f, -1.45f, 1.45f);
     }
 

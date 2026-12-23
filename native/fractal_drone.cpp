@@ -167,9 +167,8 @@ struct DroneState {
     bool w_held = false;
     bool s_held = false;
 
-    bool dragging = false;
-    float last_mx = 0.0f;
-    float last_my = 0.0f;
+    bool grab_requested = false;
+    bool grab_applied = false;
 };
 
 void reset_drone(DroneState* s) {
@@ -233,17 +232,20 @@ bool fd_on_key(void* state, int keycode, bool pressed, bool repeat, uint32_t /*m
     return false;
 }
 
-bool fd_on_mouse(void* state, int button, bool pressed, float x, float y, float wheel_y) {
+bool fd_on_mouse(void* state, int button, bool pressed, float /*x*/, float /*y*/, float wheel_y) {
     auto* s = static_cast<DroneState*>(state);
     if (!s) return false;
     if (button == 0 && std::fabs(wheel_y) > 0.001f) {
         s->thrust = std::clamp(s->thrust + wheel_y * 0.12f, -1.2f, 2.2f);
         return true;
     }
+    if (!pressed) return false;
     if (button == 1) {
-        s->dragging = pressed;
-        s->last_mx = x;
-        s->last_my = y;
+        s->grab_requested = true;
+        return true;
+    }
+    if (button == 3) {
+        s->grab_requested = false;
         return true;
     }
     return false;
@@ -270,14 +272,17 @@ void fd_render(void* state, const PhosContext* ctx) {
     }
     if (s->failed) return;
 
-    // First-person mouse look (drag right -> turn head right, drag up -> pitch up!)
-    if (s->dragging && ctx->mouse_pressed) {
-        float dx = ctx->mouse_x - s->last_mx;
-        float dy = ctx->mouse_y - s->last_my;
-        s->yaw += dx * 0.0055f;
-        s->pitch = std::clamp(s->pitch - dy * 0.0055f, -1.35f, 1.35f);
-        s->last_mx = ctx->mouse_x;
-        s->last_my = ctx->mouse_y;
+    // First-person drone mouse grab & look (d(fwd)/dyaw = -right -> subtract dx!)
+    if (ctx->set_mouse_grab && s->grab_requested != s->grab_applied) {
+        ctx->set_mouse_grab(ctx->engine_ud, s->grab_requested);
+        s->grab_applied = s->grab_requested;
+    } else if (!ctx->mouse_grabbed && s->grab_applied) {
+        s->grab_requested = false;
+        s->grab_applied = false;
+    }
+    if (ctx->mouse_grabbed) {
+        s->yaw -= ctx->mouse_dx * 0.0035f;
+        s->pitch = std::clamp(s->pitch - ctx->mouse_dy * 0.0035f, -1.35f, 1.35f);
     }
 
     float dt = std::clamp(ctx->dt, 0.0001f, 0.05f);
@@ -319,9 +324,10 @@ void fd_render(void* state, const PhosContext* ctx) {
     c->draw_fullscreen(c->userdata);
 
     // Subtle thrust readout in bottom-right corner
-    char buf[64];
-    std::snprintf(buf, sizeof(buf), "THRUST %+.2f  (W/S)  |  %s",
-                  s->thrust, s->mode == 1 ? "Mandelbox" : "Apollonian");
+    char buf[96];
+    const char* look_hint = ctx->mouse_grabbed ? "Esc Unlock" : "Click Lock";
+    std::snprintf(buf, sizeof(buf), "THRUST %+.2f (W/S)  |  %s  |  %s",
+                  s->thrust, look_hint, s->mode == 1 ? "Mandelbox" : "Apollonian");
     float tw = static_cast<float>(std::strlen(buf)) * 8.0f * 1.1f;
     ctx->canvas->rect(static_cast<float>(ctx->width) - tw - 28.0f, static_cast<float>(ctx->height) - 34.0f,
                       tw + 16.0f, 22.0f, phos_rgba(0.02f, 0.03f, 0.06f, 0.72f));
