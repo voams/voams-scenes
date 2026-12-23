@@ -17,9 +17,9 @@
 
 namespace {
 
-constexpr int RW = 480;
-constexpr int RH = 270;
-constexpr int MAX_REF_ITERS = 640;
+constexpr int RW = 400;
+constexpr int RH = 225;
+constexpr int MAX_REF_ITERS = 300;
 
 struct ComplexLD {
     long double r, i;
@@ -118,72 +118,59 @@ inline void shade_pixel(uint8_t* px, bool escaped, float iter, int pal_mode, flo
 
 void render_perturbation_frame(FractalInfState* s, float intensity) {
     const double zoom = std::exp(s->log_zoom);
-    const int max_iter = std::clamp(static_cast<int>(140.0 + s->log_zoom * 14.0), 140, MAX_REF_ITERS);
+    const int max_iter = std::clamp(static_cast<int>(110.0 + s->log_zoom * 11.0), 110, MAX_REF_ITERS);
     compute_reference_orbit(s, max_iter);
 
     const double scale = 2.6 / (zoom * static_cast<double>(RH));
     const double half_w = RW * 0.5;
     const double half_h = RH * 0.5;
 
-    // 4-thread strip rendering (zero contention, ~3-5 ms per frame!)
-    constexpr int NUM_THREADS = 4;
-    std::array<std::thread, NUM_THREADS> threads;
-    for (int th = 0; th < NUM_THREADS; ++th) {
-        int y0 = (RH * th) / NUM_THREADS;
-        int y1 = (RH * (th + 1)) / NUM_THREADS;
-        threads[th] = std::thread([=]() {
-            for (int y = y0; y < y1; ++y) {
-                double dcy = (static_cast<double>(y) - half_h) * scale;
-                uint8_t* row = s->rgba.data() + static_cast<size_t>(y) * RW * 4;
-                for (int x = 0; x < RW; ++x) {
-                    double dcx = (static_cast<double>(x) - half_w) * scale;
+    for (int y = 0; y < RH; ++y) {
+        double dcy = (static_cast<double>(y) - half_h) * scale;
+        uint8_t* row = s->rgba.data() + static_cast<size_t>(y) * RW * 4;
+        for (int x = 0; x < RW; ++x) {
+            double dcx = (static_cast<double>(x) - half_w) * scale;
 
-                    // Perturbation loop around the high-precision CPU reference orbit:
-                    //   dz_{n+1} = 2 * Z_n * dz_n + dz_n^2 + dc
-                    double dzr = 0.0, dzi = 0.0;
-                    int ref_i = 0;
-                    bool escaped = false;
-                    float smooth_iter = 0.0f;
+            // Perturbation loop around the high-precision CPU reference orbit
+            double dzr = 0.0, dzi = 0.0;
+            int ref_i = 0;
+            bool escaped = false;
+            float smooth_iter = 0.0f;
 
-                    for (int n = 0; n < max_iter; ++n) {
-                        const auto& Z = s->ref_z[ref_i];
-                        double Zr = static_cast<double>(Z.r);
-                        double Zi = static_cast<double>(Z.i);
+            for (int n = 0; n < max_iter; ++n) {
+                const auto& Z = s->ref_z[ref_i];
+                double Zr = static_cast<double>(Z.r);
+                double Zi = static_cast<double>(Z.i);
 
-                        double tr = Zr + dzr;
-                        double ti = Zi + dzi;
-                        double r2 = tr * tr + ti * ti;
-                        if (r2 > 256.0) {
-                            double log_zn = std::log(r2) * 0.5;
-                            double nu = std::log(log_zn / std::log(2.0)) / std::log(2.0);
-                            smooth_iter = static_cast<float>(n + 1.0 - nu);
-                            escaped = true;
-                            break;
-                        }
-
-                        // Glitch rebasing (Pauldelbrot / Zhuoran rule):
-                        // Rebase in place WITHOUT skipping the iteration step so smooth_iter stays exact!
-                        if (r2 < (dzr * dzr + dzi * dzi) || ref_i >= s->ref_len - 1) {
-                            dzr = tr;
-                            dzi = ti;
-                            ref_i = 0;
-                            Zr = 0.0;
-                            Zi = 0.0;
-                        }
-
-                        double ndzr = 2.0 * (Zr * dzr - Zi * dzi) + (dzr * dzr - dzi * dzi) + dcx;
-                        double ndzi = 2.0 * (Zr * dzi + Zi * dzr) + (2.0 * dzr * dzi) + dcy;
-                        dzr = ndzr;
-                        dzi = ndzi;
-                        ++ref_i;
-                    }
-
-                    shade_pixel(row + x * 4, escaped, smooth_iter, s->palette_mode, intensity);
+                double tr = Zr + dzr;
+                double ti = Zi + dzi;
+                double r2 = tr * tr + ti * ti;
+                if (r2 > 256.0) {
+                    double log_zn = std::log(r2) * 0.5;
+                    double nu = std::log(log_zn / std::log(2.0)) / std::log(2.0);
+                    smooth_iter = static_cast<float>(n + 1.0 - nu);
+                    escaped = true;
+                    break;
                 }
+
+                if (r2 < (dzr * dzr + dzi * dzi) || ref_i >= s->ref_len - 1) {
+                    dzr = tr;
+                    dzi = ti;
+                    ref_i = 0;
+                    Zr = 0.0;
+                    Zi = 0.0;
+                }
+
+                double ndzr = 2.0 * (Zr * dzr - Zi * dzi) + (dzr * dzr - dzi * dzi) + dcx;
+                double ndzi = 2.0 * (Zr * dzi + Zi * dzr) + (2.0 * dzr * dzi) + dcy;
+                dzr = ndzr;
+                dzi = ndzi;
+                ++ref_i;
             }
-        });
+
+            shade_pixel(row + x * 4, escaped, smooth_iter, s->palette_mode, intensity);
+        }
     }
-    for (auto& t : threads) t.join();
 }
 
 void reset_view(FractalInfState* s) {
@@ -294,10 +281,10 @@ void fi_render(void* state, const PhosContext* ctx) {
         s->dragging = false;
     }
 
-    // Smooth auto-dive (pauses while dragging!)
+    // Smooth auto-dive capped cleanly before the black minibrot interior (~10^6x, zero solid black screen!)
     if (s->auto_dive && !s->dragging && !ctx->paused) {
-        s->log_zoom += static_cast<double>(ctx->dt) * 0.42 * static_cast<double>(ctx->speed);
-        if (s->log_zoom > 35.5) {
+        s->log_zoom += static_cast<double>(ctx->dt) * 0.36 * static_cast<double>(ctx->speed);
+        if (s->log_zoom > 13.8) {
             reset_view(s);
         }
         s->dirty = true;
