@@ -11,14 +11,14 @@ NATIVE_DIR = ROOT / "native"
 SCREENSHOTS_DIR = ROOT / "screenshots"
 
 SCREENSHOT_MAP = {
-    "01_lock_eclipse": "screenshots/01_lock_eclipse.png",
-    "02_audio_nebula": "screenshots/02_audio_nebula.png",
-    "04_raymarch_crystal": "screenshots/04_raymarch_crystal.png",
-    "06_blackhole": "screenshots/06_blackhole.png",
-    "08_fractal_explorer": "screenshots/08_fractal_explorer.png",
-    "09_synthwave_terrain": "screenshots/09_synthwave_terrain.png",
-    "10_fluid_sim": "screenshots/10_fluid_sim.png",
-    "11_fractal_3d": "screenshots/11_fractal_3d.png",
+    "lock_eclipse": "screenshots/01_lock_eclipse.png",
+    "audio_nebula": "screenshots/02_audio_nebula.png",
+    "raymarch_crystal": "screenshots/04_raymarch_crystal.png",
+    "blackhole": "screenshots/06_blackhole.png",
+    "fractal_explorer": "screenshots/08_fractal_explorer.png",
+    "synthwave_terrain": "screenshots/09_synthwave_terrain.png",
+    "fluid_sim": "screenshots/10_fluid_sim.png",
+    "fractal_3d": "screenshots/11_fractal_3d.png",
     "attractor": "screenshots/10_attractor.png",
     "cyber_hud": "screenshots/11_cyber_hud.png",
     "fractal_gpu": "screenshots/19_fractal_gpu.png",

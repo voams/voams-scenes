@@ -8,16 +8,16 @@ Run `phos --list` to list all scenes on your machine, or press **`Tab`** / **`K`
 
 | # | ID | Type | Title | Capabilities |
 |---|---|---|---|---|
-| 1 | `01_lock_eclipse` | GLSL | **Eclipse Lock Screen** | Live GPU `HH:MM:SS` clock, orbital rings, audio corona |
-| 2 | `02_audio_nebula` | GLSL | **Audio Nebula Visualizer** | 256-band radial FFT, waveform ribbon, beat shockwaves, zoom |
-| 3 | `03_obs_neon_frame` | GLSL | **OBS Neon Frame Overlay** | Transparent stream border, corner brackets, top edge EQ |
-| 4 | `04_raymarch_crystal` | GLSL | **3D Raymarched Crystal** | Real-time 3D SDF fractal, click-drag orbit, `G` auto-spin, zoom |
-| 5 | `05_plasma_waves` | GLSL | **Liquid Aurora Plasma** | Silky domain-warped FBM aurora waves, smooth color drift, zoom |
-| 6 | `06_blackhole` | GLSL | **Singularity Black Hole** | Centered gravitational lensing, accretion disk, click-drag orbit, zoom |
-| 7 | `07_lissajous_scope` | GLSL | **CRT Phosphor Oscilloscope** | Vector Lissajous curves with `uPrevFrame` phosphor trails, zoom |
-| 8 | `08_fractal_explorer` | GLSL | **Fractal Explorer** | Deep zoom up to 50,000x, click-drag pan, `G` auto-dive, `M` mode (Mandelbrot / Julia / Burning Ship) |
-| 9 | `09_synthwave_terrain` | GLSL | **Synthwave Outrun Terrain** | 3D neon wireframe mountain valley reacting to bass, click-drag look, zoom |
-| 10 | `10_fluid_sim` | GLSL (Multi-Pass) | **GPU Navier-Stokes Liquid Simulator** | Real 11-pass GPU fluid physics (`RGBA16F`/`RG16F`/`R16F`), 18x Jacobi pressure solver, vorticity, click/touch-drag stirring, 3D glossy liquid shading, `M` physics/silk view, `C` clear |
+| 1 | `lock_eclipse` | GLSL | **Eclipse Lock Screen** | Live GPU `HH:MM:SS` clock, orbital rings, audio corona |
+| 2 | `audio_nebula` | GLSL | **Audio Nebula Visualizer** | 256-band radial FFT, waveform ribbon, beat shockwaves, zoom |
+| 3 | `obs_neon_frame` | GLSL | **OBS Neon Frame Overlay** | Transparent stream border, corner brackets, top edge EQ |
+| 4 | `raymarch_crystal` | GLSL | **3D Raymarched Crystal** | Real-time 3D SDF fractal, click-drag orbit, `G` auto-spin, zoom |
+| 5 | `plasma_waves` | GLSL | **Liquid Aurora Plasma** | Silky domain-warped FBM aurora waves, smooth color drift, zoom |
+| 6 | `blackhole` | GLSL | **Singularity Black Hole** | Centered gravitational lensing, accretion disk, click-drag orbit, zoom |
+| 7 | `lissajous_scope` | GLSL | **CRT Phosphor Oscilloscope** | Vector Lissajous curves with `uPrevFrame` phosphor trails, zoom |
+| 8 | `fractal_explorer` | GLSL | **Fractal Explorer** | Deep zoom up to 50,000x, click-drag pan, `G` auto-dive, `M` mode (Mandelbrot / Julia / Burning Ship) |
+| 9 | `synthwave_terrain` | GLSL | **Synthwave Outrun Terrain** | 3D neon wireframe mountain valley reacting to bass, click-drag look, zoom |
+| 10 | `fluid_sim` | GLSL (Multi-Pass) | **GPU Navier-Stokes Liquid Simulator** | Real 11-pass GPU fluid physics (`RGBA16F`/`RG16F`/`R16F`), 18x Jacobi pressure solver, vorticity, click/touch-drag stirring, 3D glossy liquid shading, `M` physics/silk view, `C` clear |
 | 11 | `attractor` | C++ | **3D Lorenz Strange Attractor** | Real-time RK2 chaotic butterfly with additive trails, click-drag orbit, zoom |
 | 12 | `cyber_hud` | C++ | **Cyber Telemetry HUD** | Live clock, CPU/RAM radial gauges & sparklines, audio radar, UDP data feed |
 | 13 | `input_overlay` | C++ | **Input Overlay** | Global `evdev` keyboard/mouse/gamepad overlay (`configs/input_overlay.conf`), audio idle |
@@ -32,25 +32,25 @@ Run `phos --list` to list all scenes on your machine, or press **`Tab`** / **`K`
 
 ## Visual Showcase
 
-### Eclipse Lock Screen (`01_lock_eclipse`)
+### Eclipse Lock Screen (`lock_eclipse`)
 ![Eclipse Lock Screen](screenshots/01_lock_eclipse.png)
 
-### Singularity Black Hole + Minimal HUD (`06_blackhole`)
+### Singularity Black Hole + Minimal HUD (`blackhole`)
 ![Black Hole with Minimal HUD](screenshots/minimal_hud.png)
 
-### Audio Nebula Visualizer (`02_audio_nebula`)
+### Audio Nebula Visualizer (`audio_nebula`)
 ![Audio Nebula Visualizer](screenshots/02_audio_nebula.png)
 
-### 3D Raymarched Crystal (`04_raymarch_crystal`)
+### 3D Raymarched Crystal (`raymarch_crystal`)
 ![3D Raymarched Crystal](screenshots/04_raymarch_crystal.png)
 
-### Infinite Deep-Zoom Fractal Explorer (`08_fractal_explorer`)
+### Infinite Deep-Zoom Fractal Explorer (`fractal_explorer`)
 ![Fractal Explorer](screenshots/08_fractal_explorer.png)
 
-### 3D Synthwave Outrun Terrain (`09_synthwave_terrain`)
+### 3D Synthwave Outrun Terrain (`synthwave_terrain`)
 ![Synthwave Outrun Terrain](screenshots/09_synthwave_terrain.png)
 
-### GPU Navier-Stokes Liquid Simulator (`10_fluid_sim`)
+### GPU Navier-Stokes Liquid Simulator (`fluid_sim`)
 ![GPU Navier-Stokes Liquid Simulator](screenshots/10_fluid_sim.png)
 
 ### 3D Lorenz Strange Attractor (`attractor`)

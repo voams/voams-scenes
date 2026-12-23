@@ -4,24 +4,11 @@
   "count": 21,
   "scenes": [
     {
-      "id": "01_lock_eclipse",
-      "kind": "glsl",
-      "title": "Eclipse Lock Screen",
-      "description": "Futuristic screen-lock animation with live clock, orbital rings & seamless eclipse corona",
-      "file": "shaders/01_lock_eclipse.glsl",
-      "screenshot": "screenshots/01_lock_eclipse.png",
-      "tags": [
-        "glsl",
-        "shader"
-      ],
-      "safe_auto_install": true
-    },
-    {
-      "id": "02_audio_nebula",
+      "id": "audio_nebula",
       "kind": "glsl",
       "title": "Audio Nebula Visualizer",
       "description": "Radial FFT spectrum, cosmic nebula, waveform ribbon & beat shockwaves",
-      "file": "shaders/02_audio_nebula.glsl",
+      "file": "shaders/audio_nebula.glsl",
       "screenshot": "screenshots/02_audio_nebula.png",
       "tags": [
         "glsl",
@@ -30,52 +17,11 @@
       "safe_auto_install": true
     },
     {
-      "id": "03_obs_neon_frame",
-      "kind": "glsl",
-      "title": "OBS Neon Frame Overlay",
-      "description": "Alpha-transparent stream overlay with animated cyberpunk edges & beat pulses",
-      "file": "shaders/03_obs_neon_frame.glsl",
-      "screenshot": "",
-      "tags": [
-        "glsl",
-        "shader",
-        "transparent"
-      ],
-      "safe_auto_install": true
-    },
-    {
-      "id": "04_raymarch_crystal",
-      "kind": "glsl",
-      "title": "3D Raymarched Crystal",
-      "description": "Real-time 3D SDF fractal crystal (click-drag to orbit, scroll to zoom, G auto-spin)",
-      "file": "shaders/04_raymarch_crystal.glsl",
-      "screenshot": "screenshots/04_raymarch_crystal.png",
-      "tags": [
-        "glsl",
-        "shader",
-        "3d"
-      ],
-      "safe_auto_install": true
-    },
-    {
-      "id": "05_plasma_waves",
-      "kind": "glsl",
-      "title": "Liquid Aurora Plasma",
-      "description": "Silky domain-warped FBM aurora waves (smooth color shifts, zero audio jitter)",
-      "file": "shaders/05_plasma_waves.glsl",
-      "screenshot": "",
-      "tags": [
-        "glsl",
-        "shader"
-      ],
-      "safe_auto_install": true
-    },
-    {
-      "id": "06_blackhole",
+      "id": "blackhole",
       "kind": "glsl",
       "title": "Singularity Black Hole",
       "description": "Centered gravitational lensing black hole (click-drag to orbit, scroll to zoom, G auto-spin)",
-      "file": "shaders/06_blackhole.glsl",
+      "file": "shaders/blackhole.glsl",
       "screenshot": "screenshots/06_blackhole.png",
       "tags": [
         "glsl",
@@ -85,54 +31,11 @@
       "safe_auto_install": true
     },
     {
-      "id": "07_lissajous_scope",
-      "kind": "glsl",
-      "title": "CRT Phosphor Oscilloscope",
-      "description": "Crisp analog dual-trace oscilloscope & closed 3:2 Lissajous figure with silky phosphor glow",
-      "file": "shaders/07_lissajous_scope.glsl",
-      "screenshot": "screenshots/07_lissajous_scope.png",
-      "tags": [
-        "glsl",
-        "shader",
-        "audio"
-      ],
-      "safe_auto_install": true
-    },
-    {
-      "id": "08_fractal_explorer",
-      "kind": "glsl",
-      "title": "Fractal Explorer (Fast GPU)",
-      "description": "Ultra-fast 120 FPS Mandelbrot, Julia & Burning Ship (1:1 drag, scroll zoom, G auto-dive, 0 reset, M mode)",
-      "file": "shaders/08_fractal_explorer.glsl",
-      "screenshot": "screenshots/08_fractal_explorer.png",
-      "tags": [
-        "glsl",
-        "shader",
-        "fractal",
-        "audio"
-      ],
-      "safe_auto_install": true
-    },
-    {
-      "id": "09_synthwave_terrain",
-      "kind": "glsl",
-      "title": "Synthwave Outrun Terrain",
-      "description": "Fixed-camera neon wireframe mountain valley & retro sunset reacting to bass",
-      "file": "shaders/09_synthwave_terrain.glsl",
-      "screenshot": "screenshots/09_synthwave_terrain.png",
-      "tags": [
-        "glsl",
-        "shader",
-        "audio"
-      ],
-      "safe_auto_install": true
-    },
-    {
-      "id": "10_fluid_sim",
+      "id": "fluid_sim",
       "kind": "glsl",
       "title": "GPU Navier-Stokes Liquid Simulator",
       "description": "Real-time incompressible GPU fluid physics (click/touch-drag to stir, M lighting/physics view, C clear)",
-      "file": "shaders/10_fluid_sim.glsl",
+      "file": "shaders/fluid_sim.glsl",
       "screenshot": "screenshots/10_fluid_sim.png",
       "tags": [
         "glsl",
@@ -143,16 +46,113 @@
       "safe_auto_install": true
     },
     {
-      "id": "11_fractal_3d",
+      "id": "fractal_3d",
       "kind": "glsl",
       "title": "Fractal 3D (Mandelbulb / Mandelbox / Apollonian)",
       "description": "Cinematic 3D raymarched fractals with AO, soft shadows & orbit camera (drag: orbit, scroll: zoom, G: auto-spin, M: mode)",
-      "file": "shaders/11_fractal_3d.glsl",
+      "file": "shaders/fractal_3d.glsl",
       "screenshot": "screenshots/11_fractal_3d.png",
       "tags": [
         "glsl",
         "shader",
         "3d",
+        "audio"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "fractal_explorer",
+      "kind": "glsl",
+      "title": "Fractal Explorer (Fast GPU)",
+      "description": "Ultra-fast 120 FPS Mandelbrot, Julia & Burning Ship (1:1 drag, scroll zoom, G auto-dive, 0 reset, M mode)",
+      "file": "shaders/fractal_explorer.glsl",
+      "screenshot": "screenshots/08_fractal_explorer.png",
+      "tags": [
+        "glsl",
+        "shader",
+        "fractal",
+        "audio"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "lissajous_scope",
+      "kind": "glsl",
+      "title": "CRT Phosphor Oscilloscope",
+      "description": "Crisp analog dual-trace oscilloscope & closed 3:2 Lissajous figure with silky phosphor glow",
+      "file": "shaders/lissajous_scope.glsl",
+      "screenshot": "",
+      "tags": [
+        "glsl",
+        "shader",
+        "audio"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "lock_eclipse",
+      "kind": "glsl",
+      "title": "Eclipse Lock Screen",
+      "description": "Futuristic screen-lock animation with live clock, orbital rings & seamless eclipse corona",
+      "file": "shaders/lock_eclipse.glsl",
+      "screenshot": "screenshots/01_lock_eclipse.png",
+      "tags": [
+        "glsl",
+        "shader"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "obs_neon_frame",
+      "kind": "glsl",
+      "title": "OBS Neon Frame Overlay",
+      "description": "Alpha-transparent stream overlay with animated cyberpunk edges & beat pulses",
+      "file": "shaders/obs_neon_frame.glsl",
+      "screenshot": "",
+      "tags": [
+        "glsl",
+        "shader",
+        "transparent"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "plasma_waves",
+      "kind": "glsl",
+      "title": "Liquid Aurora Plasma",
+      "description": "Silky domain-warped FBM aurora waves (smooth color shifts, zero audio jitter)",
+      "file": "shaders/plasma_waves.glsl",
+      "screenshot": "",
+      "tags": [
+        "glsl",
+        "shader"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "raymarch_crystal",
+      "kind": "glsl",
+      "title": "3D Raymarched Crystal",
+      "description": "Real-time 3D SDF fractal crystal (click-drag to orbit, scroll to zoom, G auto-spin)",
+      "file": "shaders/raymarch_crystal.glsl",
+      "screenshot": "screenshots/04_raymarch_crystal.png",
+      "tags": [
+        "glsl",
+        "shader",
+        "3d"
+      ],
+      "safe_auto_install": true
+    },
+    {
+      "id": "synthwave_terrain",
+      "kind": "glsl",
+      "title": "Synthwave Outrun Terrain",
+      "description": "Fixed-camera neon wireframe mountain valley & retro sunset reacting to bass",
+      "file": "shaders/synthwave_terrain.glsl",
+      "screenshot": "screenshots/09_synthwave_terrain.png",
+      "tags": [
+        "glsl",
+        "shader",
         "audio"
       ],
       "safe_auto_install": true
@@ -189,7 +189,7 @@
       "title": "Fractal GPU (Perturbation SSBO)",
       "description": "Real-time GPU-accelerated perturbation Mandelbrot deep zoom (~1e12x) at full native res with 1:1 drag & cursor zoom",
       "file": "native/fractal_gpu.cpp",
-      "screenshot": "",
+      "screenshot": "screenshots/19_fractal_gpu.png",
       "tags": [
         "c++",
         "native"
