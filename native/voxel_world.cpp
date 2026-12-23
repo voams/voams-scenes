@@ -1,4 +1,4 @@
-#include "phos_game.h"
+#include "phos_world.h"
 #include "phos_scene.h"
 
 #include <algorithm>
@@ -79,8 +79,8 @@ struct VoxelState {
 
     // Input state
     bool k_w = false, k_s = false, k_a = false, k_d = false;
-    bool dragging = false;
-    float last_mx = 0.0f, last_my = 0.0f;
+    bool grab_requested = false;
+    bool grab_applied = false;
     int blocks_placed = 0;
     int blocks_broken = 0;
 
@@ -306,13 +306,17 @@ bool vw_on_key(void* state, int keycode, bool pressed, bool repeat, uint32_t /*m
     return false;
 }
 
-bool vw_on_mouse(void* state, int button, bool pressed, float x, float y, float /*wheel_y*/) {
+bool vw_on_mouse(void* state, int button, bool pressed, float /*x*/, float /*y*/, float /*wheel_y*/) {
     auto* s = static_cast<VoxelState*>(state);
-    if (!s) return false;
+    if (!s || !pressed) return false;
     if (button == 1) {
-        s->dragging = pressed;
-        s->last_mx = x;
-        s->last_my = y;
+        // Left-click locks & hides the cursor for true first-person camera look!
+        s->grab_requested = true;
+        return true;
+    }
+    if (button == 3) {
+        // Right-click releases the cursor cleanly
+        s->grab_requested = false;
         return true;
     }
     return false;
@@ -328,14 +332,18 @@ void vw_render(void* state, const PhosContext* ctx) {
         rebuild_chunk_meshes(s);
     }
 
-    // Mouse-drag look
-    if (s->dragging && ctx->mouse_pressed) {
-        float dx = ctx->mouse_x - s->last_mx;
-        float dy = ctx->mouse_y - s->last_my;
-        s->yaw += dx * 0.0055f;
-        s->pitch = std::clamp(s->pitch - dy * 0.0055f, -1.45f, 1.45f);
-        s->last_mx = ctx->mouse_x;
-        s->last_my = ctx->mouse_y;
+    // First-person mouse grab & free look (hides cursor like any 3D walkthrough/app!)
+    if (ctx->set_mouse_grab && s->grab_requested != s->grab_applied) {
+        ctx->set_mouse_grab(ctx->engine_ud, s->grab_requested);
+        s->grab_applied = s->grab_requested;
+    } else if (!ctx->mouse_grabbed && s->grab_applied) {
+        // Released externally (e.g. Esc / Tab)
+        s->grab_requested = false;
+        s->grab_applied = false;
+    }
+    if (ctx->mouse_grabbed) {
+        s->yaw += ctx->mouse_dx * 0.0032f;
+        s->pitch = std::clamp(s->pitch - ctx->mouse_dy * 0.0032f, -1.45f, 1.45f);
     }
 
     // Physics step via PhosRigidBody (gravity + axis-separated AABB voxel collision)
@@ -401,8 +409,9 @@ void vw_render(void* state, const PhosContext* ctx) {
     c->draw_line(cx, cy - 7.0f, cx, cy + 7.0f, 1.5f, phos_rgba(1.0f, 1.0f, 1.0f, 0.72f));
 
     char buf[128];
-    std::snprintf(buf, sizeof(buf), "Block [%d]: %s  |  WASD Move  Space Jump  F Break  E Place  0 Respawn",
-                  s->selected_block, BLOCK_PALETTE[s->selected_block - 1].name);
+    const char* look_hint = ctx->mouse_grabbed ? "Esc: Unlock Mouse" : "Click: Lock Mouse";
+    std::snprintf(buf, sizeof(buf), "[%d] %s  |  %s  |  WASD Move  Space Jump  F Break  E Place  0 Respawn",
+                  s->selected_block, BLOCK_PALETTE[s->selected_block - 1].name, look_hint);
     float tw = static_cast<float>(std::strlen(buf)) * 8.0f * 1.05f;
     float bx = (ctx->width - tw) * 0.5f - 10.0f;
     float by = static_cast<float>(ctx->height) - 34.0f;
