@@ -9,7 +9,7 @@
 #include <vector>
 
 // ============================================================================
-// Voxel World — Playable Chunk-Meshed 3D Sandbox using phos_game.h
+// Voxel World — Playable Chunk-Meshed 3D Sandbox using phos_world.h
 // Controls:
 //   WASD / Arrows : Move
 //   Space         : Jump (real gravity + AABB voxel collision!)
@@ -69,7 +69,7 @@ struct VoxelState {
     const Phos3DAPI* r3d = nullptr;
     const PhosAudioOutAPI* audio = nullptr;
 
-    // Player physics powered by phos_game.h
+    // Player physics powered by phos_world.h
     PhosVec3 feet_pos{WX * 0.5f, 10.0f, WZ * 0.5f};
     PhosRigidBody body{};
     float yaw = 0.65f;
@@ -423,7 +423,7 @@ void vw_render(void* state, const PhosContext* ctx) {
 const PhosSceneDescriptor DESC = {
     PHOS_SCENE_API_VERSION,
     "Voxel World (3D Sandbox)",
-    "Walkable chunk-meshed 3D voxel world with gravity, AABB collision, jumping & block place/break (phos_game.h demo)",
+    "Walkable chunk-meshed 3D voxel world with gravity, AABB collision, jumping & block place/break (phos_world.h demo)",
     false,
     false,
     false,

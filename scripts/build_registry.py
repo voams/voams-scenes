@@ -15,6 +15,7 @@ SCREENSHOT_MAP = {
     "audio_nebula": "screenshots/02_audio_nebula.png",
     "raymarch_crystal": "screenshots/04_raymarch_crystal.png",
     "blackhole": "screenshots/06_blackhole.png",
+    "lissajous_scope": "screenshots/07_lissajous_scope.png",
     "fractal_explorer": "screenshots/08_fractal_explorer.png",
     "synthwave_terrain": "screenshots/09_synthwave_terrain.png",
     "fluid_sim": "screenshots/10_fluid_sim.png",

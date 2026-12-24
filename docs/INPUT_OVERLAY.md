@@ -2,7 +2,7 @@
 
 The `input_overlay` scene displays live keystrokes, mouse buttons, mouse movement radar, analog sticks, triggers, D-pad, press counters, KPS (keys-per-second), and recent input history.
 
-![Input Overlay](screenshots/12_input_overlay.png)
+![Input Overlay](../screenshots/12_input_overlay.png)
 
 ## Quick Launch
 ```bash
@@ -23,7 +23,7 @@ sudo usermod -aG input $USER
 Then **log out and log back in**. You'll see `evdev: N devices` in the bottom-right status strip, and hot-plugged gamepads are auto-detected every ~2.5 seconds.
 
 ## Customizing Your Layout (`configs/input_overlay.conf`)
-Edit [configs/input_overlay.conf](../configs/input_overlay.conf) and save — the overlay **hot-reloads live**!
+Edit `configs/input_overlay.conf` (in `phos-engine/`, or `~/.config/phos/input_overlay.conf`) and save — the overlay **hot-reloads live**!
 
 > **Interactive Drag Tip:** Click and drag any key, stick, trigger, or D-pad directly inside the `phos` window to visually arrange it and read its exact `x` and `y` coordinates from the yellow preview badge at the bottom!
 

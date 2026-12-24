@@ -81,7 +81,7 @@
       "title": "CRT Phosphor Oscilloscope",
       "description": "Crisp analog dual-trace oscilloscope & closed 3:2 Lissajous figure with silky phosphor glow",
       "file": "shaders/lissajous_scope.glsl",
-      "screenshot": "",
+      "screenshot": "screenshots/07_lissajous_scope.png",
       "tags": [
         "glsl",
         "shader",
@@ -304,9 +304,9 @@
       "id": "voxel_world",
       "kind": "cpp",
       "title": "Voxel World (3D Sandbox)",
-      "description": "Walkable chunk-meshed 3D voxel world with gravity, AABB collision, jumping & block place/break (phos_game.h demo)",
+      "description": "Walkable chunk-meshed 3D voxel world with gravity, AABB collision, jumping & block place/break (phos_world.h demo)",
       "file": "native/voxel_world.cpp",
-      "screenshot": "",
+      "screenshot": "screenshots/21_voxel_world.png",
       "tags": [
         "c++",
         "native"
