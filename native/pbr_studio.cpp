@@ -1,4 +1,4 @@
-#include "phos_scene.h"
+#include "voams_scene.h"
 
 #include <algorithm>
 #include <cmath>
@@ -24,7 +24,7 @@ void parse_hex_rgb(const std::string& raw, float out[3]) {
 }
 
 struct PbrStudioState {
-    const Phos3DAPI* api = nullptr;
+    const Voams3DAPI* api = nullptr;
     bool initialized = false;
 
     uint32_t m_knot = 0;
@@ -59,18 +59,18 @@ struct PbrStudioState {
         }
     }
 
-    bool ensure_init(const Phos3DAPI* r3d) {
+    bool ensure_init(const Voams3DAPI* r3d) {
         if (initialized) return true;
         if (!r3d) return false;
         api = r3d;
         void* ud = api->userdata;
 
-        m_knot   = api->create_primitive(ud, PHOS_PRIM_TORUS_KNOT, 180, 32);
-        m_gem    = api->create_primitive(ud, PHOS_PRIM_GEM, 0, 0);
-        m_torus  = api->create_primitive(ud, PHOS_PRIM_TORUS, 72, 32);
-        m_sphere = api->create_primitive(ud, PHOS_PRIM_SPHERE, 48, 32);
-        m_cube   = api->create_primitive(ud, PHOS_PRIM_CUBE, 0, 0);
-        m_plane  = api->create_primitive(ud, PHOS_PRIM_PLANE, 4, 4);
+        m_knot   = api->create_primitive(ud, VOAMS_PRIM_TORUS_KNOT, 180, 32);
+        m_gem    = api->create_primitive(ud, VOAMS_PRIM_GEM, 0, 0);
+        m_torus  = api->create_primitive(ud, VOAMS_PRIM_TORUS, 72, 32);
+        m_sphere = api->create_primitive(ud, VOAMS_PRIM_SPHERE, 48, 32);
+        m_cube   = api->create_primitive(ud, VOAMS_PRIM_CUBE, 0, 0);
+        m_plane  = api->create_primitive(ud, VOAMS_PRIM_PLANE, 4, 4);
         initialized = true;
         return true;
     }
@@ -128,9 +128,9 @@ void pbr_command(void* ptr, const char* cmd, const char* arg) {
     }
 }
 
-void pbr_render(void* ptr, const PhosContext* ctx) {
+void pbr_render(void* ptr, const VoamsContext* ctx) {
     auto* st = static_cast<PbrStudioState*>(ptr);
-    const Phos3DAPI* g = ctx->r3d;
+    const Voams3DAPI* g = ctx->r3d;
     if (!st->ensure_init(g)) return;
 
     void* ud = g->userdata;
@@ -154,58 +154,58 @@ void pbr_render(void* ptr, const PhosContext* ctx) {
     float yaw = ctx->orbit_yaw + ctx->orbit_auto_time * 0.36f;
     float pitch = std::clamp(0.28f + ctx->orbit_pitch, -1.25f, 1.25f);
     float dist = 4.2f / std::clamp(ctx->zoom, 0.30f, 3.5f);
-    PhosVec3 eye = phos_vec3(
+    VoamsVec3 eye = voams_vec3(
         -std::sin(yaw) * std::cos(pitch) * dist,
         std::sin(pitch) * dist + 0.15f,
         std::cos(yaw) * std::cos(pitch) * dist
     );
-    g->set_camera(ud, eye, phos_vec3(0.0f, 0.0f, 0.0f), phos_vec3(0.0f, 1.0f, 0.0f), 45.0f, 0.1f, 60.0f);
+    g->set_camera(ud, eye, voams_vec3(0.0f, 0.0f, 0.0f), voams_vec3(0.0f, 1.0f, 0.0f), 45.0f, 0.1f, 60.0f);
 
     // Deep linear studio sky & IBL reflections (skybox hidden automatically in transparent/OBS mode!)
     g->set_sky(ud,
-               phos_rgba(0.008f, 0.012f, 0.028f, 1.0f),
-               phos_rgba(0.022f, 0.028f, 0.052f, 1.0f),
-               phos_rgba(0.005f, 0.006f, 0.010f, 1.0f),
+               voams_rgba(0.008f, 0.012f, 0.028f, 1.0f),
+               voams_rgba(0.022f, 0.028f, 0.052f, 1.0f),
+               voams_rgba(0.005f, 0.006f, 0.010f, 1.0f),
                !transp);
 
     // 3 real-time dynamic lights: studio key sun + 2 orbiting audio-reactive point lights
     float lt = ctx->time * 0.75f;
     float beat_boost = 1.0f + ctx->beat * 0.85f + ctx->bass * 0.45f;
-    PhosVec3 p1 = phos_vec3(std::cos(lt) * 2.65f, 0.75f + 0.35f * std::sin(lt * 1.4f), std::sin(lt) * 2.65f);
-    PhosVec3 p2 = phos_vec3(std::cos(lt + TAU_F * 0.5f) * 2.45f, 0.55f + 0.40f * std::cos(lt * 1.1f), std::sin(lt + TAU_F * 0.5f) * 2.45f);
+    VoamsVec3 p1 = voams_vec3(std::cos(lt) * 2.65f, 0.75f + 0.35f * std::sin(lt * 1.4f), std::sin(lt) * 2.65f);
+    VoamsVec3 p2 = voams_vec3(std::cos(lt + TAU_F * 0.5f) * 2.45f, 0.55f + 0.40f * std::cos(lt * 1.1f), std::sin(lt + TAU_F * 0.5f) * 2.45f);
 
-    PhosLight3D lights[3] = {
-        {phos_vec3(0.55f, 0.85f, 0.65f), phos_rgba(1.00f, 0.96f, 0.90f, 3.6f * ctx->intensity), true},
-        {p1, phos_rgba(st->accent_light[0], st->accent_light[1], st->accent_light[2], 9.5f * beat_boost * ctx->intensity), false},
-        {p2, phos_rgba(0.96f, 0.30f, 0.56f, 8.0f * beat_boost * ctx->intensity), false},
+    VoamsLight3D lights[3] = {
+        {voams_vec3(0.55f, 0.85f, 0.65f), voams_rgba(1.00f, 0.96f, 0.90f, 3.6f * ctx->intensity), true},
+        {p1, voams_rgba(st->accent_light[0], st->accent_light[1], st->accent_light[2], 9.5f * beat_boost * ctx->intensity), false},
+        {p2, voams_rgba(0.96f, 0.30f, 0.56f, 8.0f * beat_boost * ctx->intensity), false},
     };
     g->set_lights(ud, lights, 3);
 
     // Studio floor & subtle ring pedestal (hidden in transparent OBS mode!)
     if (st->show_stage && !transp) {
-        PhosMaterial3D floor_mat{
-            phos_rgba(0.11f, 0.12f, 0.15f, 1.0f),
+        VoamsMaterial3D floor_mat{
+            voams_rgba(0.11f, 0.12f, 0.15f, 1.0f),
             0.22f, 0.36f,
-            phos_rgba(0, 0, 0, 0),
+            voams_rgba(0, 0, 0, 0),
             false
         };
-        g->draw_mesh(ud, st->m_plane, phos_vec3(0.0f, -1.22f, 0.0f), phos_vec3(0, 0, 0), phos_vec3(28.0f, 1.0f, 28.0f), floor_mat);
+        g->draw_mesh(ud, st->m_plane, voams_vec3(0.0f, -1.22f, 0.0f), voams_vec3(0, 0, 0), voams_vec3(28.0f, 1.0f, 28.0f), floor_mat);
 
-        PhosMaterial3D ped_mat{
-            phos_rgba(0.14f, 0.155f, 0.19f, 1.0f),
+        VoamsMaterial3D ped_mat{
+            voams_rgba(0.14f, 0.155f, 0.19f, 1.0f),
             0.75f, 0.24f,
-            phos_rgba(0, 0, 0, 0),
+            voams_rgba(0, 0, 0, 0),
             st->wireframe
         };
-        g->draw_mesh(ud, st->m_torus, phos_vec3(0.0f, -1.16f, 0.0f), phos_vec3(0, 0, 0), phos_vec3(1.55f, 0.18f, 1.55f), ped_mat);
+        g->draw_mesh(ud, st->m_torus, voams_vec3(0.0f, -1.16f, 0.0f), voams_vec3(0, 0, 0), voams_vec3(1.55f, 0.18f, 1.55f), ped_mat);
     }
 
     // Centerpiece PBR Hero Material
-    PhosMaterial3D hero_mat{
-        phos_rgba(st->albedo[0], st->albedo[1], st->albedo[2], 1.0f),
+    VoamsMaterial3D hero_mat{
+        voams_rgba(st->albedo[0], st->albedo[1], st->albedo[2], 1.0f),
         st->metallic,
         st->roughness,
-        phos_rgba(st->accent_light[0], st->accent_light[1], st->accent_light[2], 0.05f + 0.12f * ctx->beat),
+        voams_rgba(st->accent_light[0], st->accent_light[1], st->accent_light[2], 0.05f + 0.12f * ctx->beat),
         st->wireframe
     };
 
@@ -218,62 +218,62 @@ void pbr_render(void* ptr, const PhosContext* ctx) {
         for (int i = 0; i < 5; ++i) {
             float f = static_cast<float>(i) / 4.0f;
             float x = (f - 0.5f) * 3.6f;
-            PhosMaterial3D m = hero_mat;
+            VoamsMaterial3D m = hero_mat;
             m.roughness = 0.06f + f * 0.84f;
-            g->draw_mesh(ud, st->m_sphere, phos_vec3(x, bob * std::cos(f * 3.14f), 0.0f),
-                         phos_vec3(0, spin, 0), phos_vec3(0.38f, 0.38f, 0.38f), m);
+            g->draw_mesh(ud, st->m_sphere, voams_vec3(x, bob * std::cos(f * 3.14f), 0.0f),
+                         voams_vec3(0, spin, 0), voams_vec3(0.38f, 0.38f, 0.38f), m);
         }
     } else {
         uint32_t mesh = st->m_knot;
-        PhosVec3 sc = phos_vec3(1.15f * pulse, 1.15f * pulse, 1.15f * pulse);
+        VoamsVec3 sc = voams_vec3(1.15f * pulse, 1.15f * pulse, 1.15f * pulse);
         if (st->mesh_mode == 1) {
             mesh = st->m_gem;
-            sc = phos_vec3(1.05f * pulse, 1.05f * pulse, 1.05f * pulse);
+            sc = voams_vec3(1.05f * pulse, 1.05f * pulse, 1.05f * pulse);
         } else if (st->mesh_mode == 2) {
             mesh = st->m_torus;
-            sc = phos_vec3(1.18f * pulse, 1.18f * pulse, 1.18f * pulse);
+            sc = voams_vec3(1.18f * pulse, 1.18f * pulse, 1.18f * pulse);
         } else if (st->mesh_mode == 4 && st->m_custom_obj) {
             mesh = st->m_custom_obj;
-            sc = phos_vec3(1.10f * pulse, 1.10f * pulse, 1.10f * pulse);
+            sc = voams_vec3(1.10f * pulse, 1.10f * pulse, 1.10f * pulse);
         }
-        g->draw_mesh(ud, mesh, phos_vec3(0.0f, 0.05f + bob, 0.0f),
-                     phos_vec3(0.0f, 0.0f, 0.0f), sc, hero_mat);
+        g->draw_mesh(ud, mesh, voams_vec3(0.0f, 0.05f + bob, 0.0f),
+                     voams_vec3(0.0f, 0.0f, 0.0f), sc, hero_mat);
     }
 
     // Physical glowing 3D light orbs orbiting in world space!
-    PhosMaterial3D orb1{
-        phos_rgba(st->accent_light[0], st->accent_light[1], st->accent_light[2], 1.0f),
+    VoamsMaterial3D orb1{
+        voams_rgba(st->accent_light[0], st->accent_light[1], st->accent_light[2], 1.0f),
         0.1f, 0.2f,
-        phos_rgba(st->accent_light[0], st->accent_light[1], st->accent_light[2], 2.8f * beat_boost),
+        voams_rgba(st->accent_light[0], st->accent_light[1], st->accent_light[2], 2.8f * beat_boost),
         false
     };
-    PhosMaterial3D orb2{
-        phos_rgba(0.96f, 0.30f, 0.56f, 1.0f),
+    VoamsMaterial3D orb2{
+        voams_rgba(0.96f, 0.30f, 0.56f, 1.0f),
         0.1f, 0.2f,
-        phos_rgba(0.96f, 0.30f, 0.56f, 2.5f * beat_boost),
+        voams_rgba(0.96f, 0.30f, 0.56f, 2.5f * beat_boost),
         false
     };
-    g->draw_mesh(ud, st->m_sphere, p1, phos_vec3(0, 0, 0), phos_vec3(0.095f, 0.095f, 0.095f), orb1);
-    g->draw_mesh(ud, st->m_sphere, p2, phos_vec3(0, 0, 0), phos_vec3(0.085f, 0.085f, 0.085f), orb2);
+    g->draw_mesh(ud, st->m_sphere, p1, voams_vec3(0, 0, 0), voams_vec3(0.095f, 0.095f, 0.095f), orb1);
+    g->draw_mesh(ud, st->m_sphere, p2, voams_vec3(0, 0, 0), voams_vec3(0.085f, 0.085f, 0.085f), orb2);
 
     // Subtle orbiting brushed-chrome satellite cubes
-    PhosMaterial3D chrome{
-        phos_rgba(0.90f, 0.92f, 0.96f, 1.0f),
+    VoamsMaterial3D chrome{
+        voams_rgba(0.90f, 0.92f, 0.96f, 1.0f),
         0.96f, 0.09f,
-        phos_rgba(0, 0, 0, 0),
+        voams_rgba(0, 0, 0, 0),
         st->wireframe
     };
     for (int k = 0; k < 3; ++k) {
         float ka = -ctx->time * 0.55f + k * (TAU_F / 3.0f);
-        PhosVec3 sp = phos_vec3(std::cos(ka) * 1.95f, -0.35f + 0.28f * std::sin(ka * 2.0f), std::sin(ka) * 1.95f);
-        g->draw_mesh(ud, st->m_cube, sp, phos_vec3(ka, ka * 1.3f, 0.0f), phos_vec3(0.11f, 0.11f, 0.11f), chrome);
+        VoamsVec3 sp = voams_vec3(std::cos(ka) * 1.95f, -0.35f + 0.28f * std::sin(ka * 2.0f), std::sin(ka) * 1.95f);
+        g->draw_mesh(ud, st->m_cube, sp, voams_vec3(ka, ka * 1.3f, 0.0f), voams_vec3(0.11f, 0.11f, 0.11f), chrome);
     }
 
     g->end_3d(ud);
 }
 
-const PhosSceneDescriptor DESC = {
-    PHOS_SCENE_API_VERSION,
+const VoamsSceneDescriptor DESC = {
+    VOAMS_SCENE_API_VERSION,
     "3D PBR Studio & .OBJ Viewer",
     "Hardware 3D Cook-Torrance PBR renderer with dynamic lights, studio IBL & Wavefront .obj model loader (drag orbit, scroll zoom, M mesh, Enter wireframe)",
     false, // prefers_transparent
@@ -291,6 +291,6 @@ const PhosSceneDescriptor DESC = {
 
 } // namespace
 
-extern "C" const PhosSceneDescriptor* phos_get_scene() {
+extern "C" const VoamsSceneDescriptor* voams_get_scene() {
     return &DESC;
 }

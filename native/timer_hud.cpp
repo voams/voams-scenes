@@ -1,4 +1,4 @@
-#include "phos_scene.h"
+#include "voams_scene.h"
 
 #include <algorithm>
 #include <cmath>
@@ -141,14 +141,14 @@ void timer_command(void* ptr, const char* cmd, const char* arg) {
     }
 }
 
-void timer_render(void* ptr, const PhosContext* ctx) {
+void timer_render(void* ptr, const VoamsContext* ctx) {
     auto* st = static_cast<TimerState*>(ptr);
-    const PhosCanvasAPI* c = ctx->canvas;
+    const VoamsCanvasAPI* c = ctx->canvas;
     const float W = static_cast<float>(ctx->width);
     const float H = static_cast<float>(ctx->height);
 
     if (!ctx->transparent && !ctx->is_overlay) {
-        c->rect(0, 0, W, H, phos_rgba(0.055f, 0.058f, 0.072f, 1.0f));
+        c->rect(0, 0, W, H, voams_rgba(0.055f, 0.058f, 0.072f, 1.0f));
     }
 
     if (st->running) {
@@ -156,14 +156,14 @@ void timer_render(void* ptr, const PhosContext* ctx) {
     }
 
     const float bg_a = (ctx->transparent || ctx->is_overlay) ? 0.80f : 0.94f;
-    const PhosColor card_bg = phos_rgba(0.082f, 0.088f, 0.106f, bg_a);
-    const PhosColor border  = phos_rgba(0.20f, 0.22f, 0.26f, 0.95f);
-    const PhosColor text    = phos_rgba(0.93f, 0.94f, 0.96f, 1.0f);
-    const PhosColor muted   = phos_rgba(0.56f, 0.60f, 0.66f, 1.0f);
-    const PhosColor blue    = phos_rgba(0.30f, 0.56f, 0.96f, 1.0f);
-    const PhosColor green   = phos_rgba(0.26f, 0.84f, 0.56f, 1.0f);
-    const PhosColor coral   = phos_rgba(0.94f, 0.36f, 0.44f, 1.0f);
-    const PhosColor amber   = phos_rgba(0.95f, 0.72f, 0.24f, 1.0f);
+    const VoamsColor card_bg = voams_rgba(0.082f, 0.088f, 0.106f, bg_a);
+    const VoamsColor border  = voams_rgba(0.20f, 0.22f, 0.26f, 0.95f);
+    const VoamsColor text    = voams_rgba(0.93f, 0.94f, 0.96f, 1.0f);
+    const VoamsColor muted   = voams_rgba(0.56f, 0.60f, 0.66f, 1.0f);
+    const VoamsColor blue    = voams_rgba(0.30f, 0.56f, 0.96f, 1.0f);
+    const VoamsColor green   = voams_rgba(0.26f, 0.84f, 0.56f, 1.0f);
+    const VoamsColor coral   = voams_rgba(0.94f, 0.36f, 0.44f, 1.0f);
+    const VoamsColor amber   = voams_rgba(0.95f, 0.72f, 0.24f, 1.0f);
 
     if (st->mode == TimerMode::Speedrun) {
         const char* hdr = st->running ? "SPEEDRUN   RUNNING" : "SPEEDRUN   READY";
@@ -187,7 +187,7 @@ void timer_render(void* ptr, const PhosContext* ctx) {
         float px = (W - pw) * 0.5f;
         float py = (H - ph) * 0.5f;
 
-        PhosColor accent = st->running ? green : blue;
+        VoamsColor accent = st->running ? green : blue;
         c->rect(px, py, pw, ph, card_bg);
         c->rect(px, py, pw, 3.0f, accent);
         c->rect_outline(px, py, pw, ph, 1.0f, border);
@@ -239,7 +239,7 @@ void timer_render(void* ptr, const PhosContext* ctx) {
         if (finished) remaining = 0.0;
         float progress = static_cast<float>(std::clamp(remaining / std::max(1.0, target), 0.0, 1.0));
 
-        PhosColor accent = (st->mode == TimerMode::Pomodoro)
+        VoamsColor accent = (st->mode == TimerMode::Pomodoro)
             ? (st->pomo_break ? green : coral)
             : (finished ? coral : amber);
 
@@ -249,12 +249,12 @@ void timer_render(void* ptr, const PhosContext* ctx) {
 
         c->circle(cx, cy, radius + 22.0f, card_bg, 72);
         c->arc(cx, cy, radius + 22.0f, 1.5f, 0.0f, TAU_F, border, 72);
-        c->arc(cx, cy, radius, 10.0f, 0.0f, TAU_F, phos_rgba(0.18f, 0.20f, 0.25f, 0.70f), 72);
+        c->arc(cx, cy, radius, 10.0f, 0.0f, TAU_F, voams_rgba(0.18f, 0.20f, 0.25f, 0.70f), 72);
 
         float start_a = -PI_F * 0.5f;
         float pulse = finished ? (0.45f + 0.55f * std::sin(ctx->time * 8.0f)) : 1.0f;
         c->arc(cx, cy, radius, 10.0f, start_a, start_a + TAU_F * progress,
-               phos_rgba(accent.r, accent.g, accent.b, 0.95f * pulse), 72);
+               voams_rgba(accent.r, accent.g, accent.b, 0.95f * pulse), 72);
 
         const char* header = (st->mode == TimerMode::Pomodoro)
             ? (st->pomo_break ? "POMODORO  BREAK" : "POMODORO  FOCUS")
@@ -284,8 +284,8 @@ void timer_render(void* ptr, const PhosContext* ctx) {
     }
 }
 
-const PhosSceneDescriptor DESC = {
-    PHOS_SCENE_API_VERSION,
+const VoamsSceneDescriptor DESC = {
+    VOAMS_SCENE_API_VERSION,
     "Timer HUD (Speedrun / Pomodoro / Countdown)",
     "Clean Speedrun split timer, Pomodoro ring & Countdown via hotkeys or UDP",
     true,  // prefers_transparent
@@ -303,6 +303,6 @@ const PhosSceneDescriptor DESC = {
 
 } // namespace
 
-extern "C" const PhosSceneDescriptor* phos_get_scene() {
+extern "C" const VoamsSceneDescriptor* voams_get_scene() {
     return &DESC;
 }

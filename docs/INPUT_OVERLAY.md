@@ -7,10 +7,10 @@ The `input_overlay` scene displays live keystrokes, mouse buttons, mouse movemen
 ## Quick Launch
 ```bash
 # Windowed transparent overlay
-phos --transparent --single input_overlay
+voams --transparent --single input_overlay
 
 # Headless OBS Browser Source (zero window on your desktop!)
-phos --headless --obs-port 8080 --transparent --single input_overlay
+voams --headless --obs-port 8080 --transparent --single input_overlay
 ```
 
 ## Global Input Capture on Linux Wayland (`evdev`)
@@ -23,9 +23,9 @@ sudo usermod -aG input $USER
 Then **log out and log back in**. You'll see `evdev: N devices` in the bottom-right status strip, and hot-plugged gamepads are auto-detected every ~2.5 seconds.
 
 ## Customizing Your Layout (`configs/input_overlay.conf`)
-Edit `configs/input_overlay.conf` (in `phos-engine/`, or `~/.config/phos/input_overlay.conf`) and save — the overlay **hot-reloads live**!
+Edit `configs/input_overlay.conf` (in `voams-engine/`, or `~/.config/voams/input_overlay.conf`) and save — the overlay **hot-reloads live**!
 
-> **Interactive Drag Tip:** Click and drag any key, stick, trigger, or D-pad directly inside the `phos` window to visually arrange it and read its exact `x` and `y` coordinates from the yellow preview badge at the bottom!
+> **Interactive Drag Tip:** Click and drag any key, stick, trigger, or D-pad directly inside the `voams` window to visually arrange it and read its exact `x` and `y` coordinates from the yellow preview badge at the bottom!
 
 ### Widget Syntax
 ```text

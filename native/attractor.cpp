@@ -1,4 +1,4 @@
-#include "phos_scene.h"
+#include "voams_scene.h"
 
 #include <algorithm>
 #include <array>
@@ -55,12 +55,12 @@ struct AttractorState {
     }
 };
 
-PhosColor palette_col(float t, float a) {
+VoamsColor palette_col(float t, float a) {
     constexpr float TAU = 6.28318530718f;
     float r = 0.5f + 0.5f * std::cos(TAU * (t + 0.00f));
     float g = 0.5f + 0.5f * std::cos(TAU * (t + 0.33f));
     float b = 0.5f + 0.5f * std::cos(TAU * (t + 0.67f));
-    return phos_rgba(r, g, b, a);
+    return voams_rgba(r, g, b, a);
 }
 
 void* attr_create() {
@@ -71,14 +71,14 @@ void attr_destroy(void* state) {
     delete static_cast<AttractorState*>(state);
 }
 
-void attr_render(void* state_ptr, const PhosContext* ctx) {
+void attr_render(void* state_ptr, const VoamsContext* ctx) {
     auto* st = static_cast<AttractorState*>(state_ptr);
-    const PhosCanvasAPI* c = ctx->canvas;
+    const VoamsCanvasAPI* c = ctx->canvas;
     const float W = static_cast<float>(ctx->width);
     const float H = static_cast<float>(ctx->height);
 
     if (!ctx->transparent && !ctx->is_overlay) {
-        c->rect(0, 0, W, H, phos_rgba(0.010f, 0.012f, 0.024f, 1.0f));
+        c->rect(0, 0, W, H, voams_rgba(0.010f, 0.012f, 0.024f, 1.0f));
     }
 
     // Audio-modulated Lorenz rho parameter & integration speed
@@ -124,25 +124,25 @@ void attr_render(void* state_ptr, const PhosContext* ctx) {
             float age = static_cast<float>(i) / static_cast<float>(n);
             float alpha = age * age * 0.85f;
             float thick = 1.2f + age * (2.4f + ctx->beat * 1.8f);
-            PhosColor col = palette_col(age * 0.85f + ctx->time * 0.07f, alpha);
+            VoamsColor col = palette_col(age * 0.85f + ctx->time * 0.07f, alpha);
             c->draw_line(px, py, nx, ny, thick, col);
             px = nx;
             py = ny;
         }
         // Bright glowing particle head
-        c->circle(px, py, 6.0f + ctx->beat * 6.0f, phos_rgba(0.85f, 0.98f, 1.0f, 0.95f), 20);
-        c->circle(px, py, 16.0f + ctx->beat * 12.0f, phos_rgba(0.35f, 0.85f, 1.0f, 0.25f), 24);
+        c->circle(px, py, 6.0f + ctx->beat * 6.0f, voams_rgba(0.85f, 0.98f, 1.0f, 0.95f), 20);
+        c->circle(px, py, 16.0f + ctx->beat * 12.0f, voams_rgba(0.35f, 0.85f, 1.0f, 0.25f), 24);
     }
     c->additive(false);
 
     // Minimal math equation tag in top-left corner
     char eq[128];
     std::snprintf(eq, sizeof(eq), "LORENZ ATTRACTOR   sigma=10.0  rho=%.1f  beta=2.67", rho);
-    c->draw_text(22, 22, 1.35f, phos_rgba(0.55f, 0.88f, 1.0f, 0.85f), eq);
+    c->draw_text(22, 22, 1.35f, voams_rgba(0.55f, 0.88f, 1.0f, 0.85f), eq);
 }
 
-const PhosSceneDescriptor DESC = {
-    PHOS_SCENE_API_VERSION,
+const VoamsSceneDescriptor DESC = {
+    VOAMS_SCENE_API_VERSION,
     "3D Lorenz Strange Attractor",
     "Real-time RK2 3D chaotic strange attractor (click-drag to orbit, scroll to zoom)",
     false,
@@ -157,6 +157,6 @@ const PhosSceneDescriptor DESC = {
 
 } // namespace
 
-extern "C" const PhosSceneDescriptor* phos_get_scene() {
+extern "C" const VoamsSceneDescriptor* voams_get_scene() {
     return &DESC;
 }

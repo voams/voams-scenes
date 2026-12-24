@@ -1,4 +1,4 @@
-#include "phos_scene.h"
+#include "voams_scene.h"
 
 #include <algorithm>
 #include <atomic>
@@ -356,12 +356,12 @@ void video_command(void* ptr, const char* cmd, const char* arg) {
     }
 }
 
-void draw_empty_state(const PhosCanvasAPI* c, float W, float H, bool transp, const std::string& msg) {
+void draw_empty_state(const VoamsCanvasAPI* c, float W, float H, bool transp, const std::string& msg) {
     if (!transp) {
-        c->rect(0, 0, W, H, phos_rgba(0.058f, 0.062f, 0.076f, 1.0f));
+        c->rect(0, 0, W, H, voams_rgba(0.058f, 0.062f, 0.076f, 1.0f));
     }
     const char* line1 = msg.empty() ? "No video file selected yet." : msg.c_str();
-    const char* line2 = "Select any .mp4 / .mkv / .webm / .gif in Phos Launcher -> Video File";
+    const char* line2 = "Select any .mp4 / .mkv / .webm / .gif in Voams Launcher -> Video File";
     const char* line3 = "M: Style (Color / B&W / ASCII / Edge)  |  Space: Pause  |  Bksp: Restart";
 
     auto tw = [](const char* s, float sc) { return static_cast<float>(std::strlen(s)) * 8.0f * sc; };
@@ -370,19 +370,19 @@ void draw_empty_state(const PhosCanvasAPI* c, float W, float H, bool transp, con
     float bh = 156.0f;
     float bx = (W - bw) * 0.5f;
     float by = (H - bh) * 0.5f;
-    c->rect(bx, by, bw, bh, phos_rgba(0.088f, 0.095f, 0.115f, transp ? 0.85f : 0.96f));
-    c->rect(bx, by, bw, 3.0f, phos_rgba(0.298f, 0.545f, 0.961f, 1.0f));
-    c->rect_outline(bx, by, bw, bh, 1.0f, phos_rgba(0.20f, 0.22f, 0.27f, 0.95f));
+    c->rect(bx, by, bw, bh, voams_rgba(0.088f, 0.095f, 0.115f, transp ? 0.85f : 0.96f));
+    c->rect(bx, by, bw, 3.0f, voams_rgba(0.298f, 0.545f, 0.961f, 1.0f));
+    c->rect_outline(bx, by, bw, bh, 1.0f, voams_rgba(0.20f, 0.22f, 0.27f, 0.95f));
 
-    c->draw_text_centered(W * 0.5f, by + 26.0f, 2.0f, phos_rgba(0.93f, 0.94f, 0.96f, 1.0f), "VIDEO PLAYER");
-    c->draw_text_centered(W * 0.5f, by + 68.0f, 1.25f, phos_rgba(0.65f, 0.70f, 0.78f, 1.0f), line1);
-    c->draw_text_centered(W * 0.5f, by + 98.0f, 1.15f, phos_rgba(0.50f, 0.55f, 0.63f, 1.0f), line2);
-    c->draw_text_centered(W * 0.5f, by + 122.0f, 1.10f, phos_rgba(0.45f, 0.50f, 0.58f, 1.0f), line3);
+    c->draw_text_centered(W * 0.5f, by + 26.0f, 2.0f, voams_rgba(0.93f, 0.94f, 0.96f, 1.0f), "VIDEO PLAYER");
+    c->draw_text_centered(W * 0.5f, by + 68.0f, 1.25f, voams_rgba(0.65f, 0.70f, 0.78f, 1.0f), line1);
+    c->draw_text_centered(W * 0.5f, by + 98.0f, 1.15f, voams_rgba(0.50f, 0.55f, 0.63f, 1.0f), line2);
+    c->draw_text_centered(W * 0.5f, by + 122.0f, 1.10f, voams_rgba(0.45f, 0.50f, 0.58f, 1.0f), line3);
 }
 
-void video_render(void* ptr, const PhosContext* ctx) {
+void video_render(void* ptr, const VoamsContext* ctx) {
     auto* st = static_cast<VideoPlayerState*>(ptr);
-    const PhosCanvasAPI* c = ctx->canvas;
+    const VoamsCanvasAPI* c = ctx->canvas;
     const float W = static_cast<float>(ctx->width);
     const float H = static_cast<float>(ctx->height);
     const bool transp = ctx->transparent || ctx->is_overlay;
@@ -416,7 +416,7 @@ void video_render(void* ptr, const PhosContext* ctx) {
 
     if (!transp) {
         uint8_t bgv = (st->style == VideoStyle::MonochromeBW && st->invert) ? 255 : 0;
-        c->rect(0, 0, W, H, phos_rgba(bgv / 255.0f, bgv / 255.0f, bgv / 255.0f, 1.0f));
+        c->rect(0, 0, W, H, voams_rgba(bgv / 255.0f, bgv / 255.0f, bgv / 255.0f, 1.0f));
     }
 
     const uint8_t thresh = static_cast<uint8_t>(std::clamp(st->threshold * 255.0f, 1.0f, 254.0f));
@@ -468,7 +468,7 @@ void video_render(void* ptr, const PhosContext* ctx) {
         float step_x = static_cast<float>(FRAME_W) / static_cast<float>(cols);
         float step_y = static_cast<float>(FRAME_H) / static_cast<float>(rows);
 
-        PhosColor fg = phos_rgba(tr * inten, tg * inten, tb * inten, 1.0f);
+        VoamsColor fg = voams_rgba(tr * inten, tg * inten, tb * inten, 1.0f);
         char line[cols + 1];
         line[cols] = '\0';
 
@@ -533,8 +533,8 @@ void video_render(void* ptr, const PhosContext* ctx) {
     c->draw_rgba(dx, dy, dw, dh, st->rgba.data(), FRAME_W, FRAME_H, true);
 }
 
-const PhosSceneDescriptor DESC = {
-    PHOS_SCENE_API_VERSION,
+const VoamsSceneDescriptor DESC = {
+    VOAMS_SCENE_API_VERSION,
     "Video Player & FX",
     "Play any local .mp4/.mkv/.webm/.gif with live Color, 1-Bit B&W, ASCII Art, Edge Outline & OBS Luma-Key",
     false, // prefers_transparent
@@ -552,6 +552,6 @@ const PhosSceneDescriptor DESC = {
 
 } // namespace
 
-extern "C" const PhosSceneDescriptor* phos_get_scene() {
+extern "C" const VoamsSceneDescriptor* voams_get_scene() {
     return &DESC;
 }

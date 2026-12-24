@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scan shaders/*.glsl and native/*.cpp and generate registry.json for Phos Launcher & GitHub Pages."""
+"""Scan shaders/*.glsl and native/*.cpp and generate registry.json for Voams Launcher & GitHub Pages."""
 
 import json
 import re
@@ -80,7 +80,7 @@ def main() -> None:
         txt = p.read_text(encoding="utf-8", errors="ignore")
         title = p.stem.replace("_", " ").title()
         desc = "Native C++ scene (requires local compile)"
-        m = re.search(r"PHOS_SCENE_API_VERSION,\s*\n\s*\"([^\"]+)\",\s*\n\s*\"([^\"]+)\"", txt)
+        m = re.search(r"VOAMS_SCENE_API_VERSION,\s*\n\s*\"([^\"]+)\",\s*\n\s*\"([^\"]+)\"", txt)
         if m:
             title, desc = m.group(1), m.group(2)
         scenes.append({
@@ -96,7 +96,7 @@ def main() -> None:
 
     registry = {
         "schema_version": 1,
-        "name": "Phos Official Scenes",
+        "name": "Voams Official Scenes",
         "count": len(scenes),
         "scenes": scenes,
     }

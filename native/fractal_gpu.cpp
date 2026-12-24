@@ -1,4 +1,4 @@
-#include "phos_scene.h"
+#include "voams_scene.h"
 
 #include <algorithm>
 #include <array>
@@ -135,7 +135,7 @@ struct FractalGpuState {
     bool failed = false;
     uint32_t prog = 0;
     uint32_t ssbo = 0;
-    const PhosComputeAPI* compute = nullptr;
+    const VoamsComputeAPI* compute = nullptr;
 
     int target_idx = 0;
     int palette = 0;
@@ -258,7 +258,7 @@ bool fg_on_mouse(void* state, int button, bool pressed, float x, float y, float 
     return false;
 }
 
-void fg_render(void* state, const PhosContext* ctx) {
+void fg_render(void* state, const VoamsContext* ctx) {
     auto* s = static_cast<FractalGpuState*>(state);
     if (!s || !ctx || !ctx->canvas || !ctx->compute) return;
     s->last_w = std::max(1, ctx->width);
@@ -288,7 +288,7 @@ void fg_render(void* state, const PhosContext* ctx) {
 
     if (s->failed) {
         ctx->canvas->draw_text_centered(ctx->width * 0.5f, ctx->height * 0.5f, 1.3f,
-                                        phos_rgba(0.95f, 0.45f, 0.45f, 1.0f),
+                                        voams_rgba(0.95f, 0.45f, 0.45f, 1.0f),
                                         "OpenGL 4.3 SSBO required for GPU Perturbation Fractal");
         return;
     }
@@ -351,13 +351,13 @@ void fg_render(void* state, const PhosContext* ctx) {
     else std::snprintf(zbuf, sizeof(zbuf), "%.1f x  |  %s", zoom, TARGETS[s->target_idx].name);
     float tw = static_cast<float>(std::strlen(zbuf)) * 8.0f * 1.1f;
     ctx->canvas->rect(static_cast<float>(ctx->width) - tw - 28.0f, static_cast<float>(ctx->height) - 34.0f,
-                      tw + 16.0f, 22.0f, phos_rgba(0.02f, 0.03f, 0.06f, 0.72f));
+                      tw + 16.0f, 22.0f, voams_rgba(0.02f, 0.03f, 0.06f, 0.72f));
     ctx->canvas->draw_text(static_cast<float>(ctx->width) - tw - 20.0f, static_cast<float>(ctx->height) - 27.0f,
-                           1.1f, phos_rgba(0.84f, 0.92f, 1.0f, 0.92f), zbuf);
+                           1.1f, voams_rgba(0.84f, 0.92f, 1.0f, 0.92f), zbuf);
 }
 
-const PhosSceneDescriptor DESC = {
-    PHOS_SCENE_API_VERSION,
+const VoamsSceneDescriptor DESC = {
+    VOAMS_SCENE_API_VERSION,
     "Fractal GPU (Perturbation SSBO)",
     "Real-time GPU-accelerated perturbation Mandelbrot deep zoom (~1e12x) at full native res with 1:1 drag & cursor zoom",
     false, // prefers_transparent
@@ -375,6 +375,6 @@ const PhosSceneDescriptor DESC = {
 
 } // namespace
 
-extern "C" const PhosSceneDescriptor* phos_get_scene() {
+extern "C" const VoamsSceneDescriptor* voams_get_scene() {
     return &DESC;
 }

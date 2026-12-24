@@ -1,4 +1,4 @@
-#include "phos_scene.h"
+#include "voams_scene.h"
 
 #include <algorithm>
 #include <cmath>
@@ -19,20 +19,20 @@ struct Confetti {
     float size;
     float life;
     float max_life;
-    PhosColor color;
+    VoamsColor color;
 };
 
 struct AlertEvent {
     std::string kind;   // FOLLOW, SUB, DONO, RAID, ALERT
     std::string title;
     std::string message;
-    PhosColor accent;
+    VoamsColor accent;
 };
 
 struct ChatMessage {
     std::string user;
     std::string text;
-    PhosColor user_col;
+    VoamsColor user_col;
     float age = 0.0f;
 };
 
@@ -55,20 +55,20 @@ struct StreamAlertState {
         return static_cast<float>(rng & 0xFFFFu) / 65535.0f;
     }
 
-    PhosColor color_for_kind(const std::string& k) {
-        if (k == "SUB")    return phos_rgba(0.68f, 0.35f, 1.0f, 1.0f);
-        if (k == "DONO")   return phos_rgba(1.0f, 0.78f, 0.22f, 1.0f);
-        if (k == "RAID")   return phos_rgba(1.0f, 0.30f, 0.55f, 1.0f);
-        if (k == "FOLLOW") return phos_rgba(0.22f, 0.92f, 1.0f, 1.0f);
-        return phos_rgba(0.28f, 1.0f, 0.68f, 1.0f);
+    VoamsColor color_for_kind(const std::string& k) {
+        if (k == "SUB")    return voams_rgba(0.68f, 0.35f, 1.0f, 1.0f);
+        if (k == "DONO")   return voams_rgba(1.0f, 0.78f, 0.22f, 1.0f);
+        if (k == "RAID")   return voams_rgba(1.0f, 0.30f, 0.55f, 1.0f);
+        if (k == "FOLLOW") return voams_rgba(0.22f, 0.92f, 1.0f, 1.0f);
+        return voams_rgba(0.28f, 1.0f, 0.68f, 1.0f);
     }
 
-    void spawn_confetti(float cx, float cy, PhosColor primary) {
-        PhosColor palette[4] = {
+    void spawn_confetti(float cx, float cy, VoamsColor primary) {
+        VoamsColor palette[4] = {
             primary,
-            phos_rgba(0.25f, 0.92f, 1.0f, 1.0f),
-            phos_rgba(1.0f, 0.35f, 0.75f, 1.0f),
-            phos_rgba(1.0f, 0.85f, 0.25f, 1.0f)
+            voams_rgba(0.25f, 0.92f, 1.0f, 1.0f),
+            voams_rgba(1.0f, 0.35f, 0.75f, 1.0f),
+            voams_rgba(1.0f, 0.85f, 0.25f, 1.0f)
         };
         for (int i = 0; i < 90; ++i) {
             float ang = rand01() * TAU_F;
@@ -121,12 +121,12 @@ struct StreamAlertState {
             m.user = "STREAM";
             m.text = raw;
         }
-        static const PhosColor cols[5] = {
-            phos_rgba(0.30f, 0.92f, 1.0f, 1.0f),
-            phos_rgba(1.0f, 0.42f, 0.78f, 1.0f),
-            phos_rgba(0.35f, 1.0f, 0.65f, 1.0f),
-            phos_rgba(1.0f, 0.80f, 0.28f, 1.0f),
-            phos_rgba(0.75f, 0.55f, 1.0f, 1.0f)
+        static const VoamsColor cols[5] = {
+            voams_rgba(0.30f, 0.92f, 1.0f, 1.0f),
+            voams_rgba(1.0f, 0.42f, 0.78f, 1.0f),
+            voams_rgba(0.35f, 1.0f, 0.65f, 1.0f),
+            voams_rgba(1.0f, 0.80f, 0.28f, 1.0f),
+            voams_rgba(0.75f, 0.55f, 1.0f, 1.0f)
         };
         m.user_col = cols[(chat.size() + m.user.size()) % 5];
         chat.push_back(std::move(m));
@@ -154,7 +154,7 @@ struct StreamAlertState {
 
 void* alert_create() {
     auto* st = new StreamAlertState();
-    st->push_chat("PHOS: Ready on UDP :9876 — press Enter for a demo alert or run ./scripts/send_alert.sh");
+    st->push_chat("VOAMS: Ready on UDP :9876 — press Enter for a demo alert or run ./scripts/send_alert.sh");
     return st;
 }
 
@@ -180,15 +180,15 @@ void alert_command(void* ptr, const char* cmd, const char* arg) {
     }
 }
 
-void alert_render(void* ptr, const PhosContext* ctx) {
+void alert_render(void* ptr, const VoamsContext* ctx) {
     auto* st = static_cast<StreamAlertState*>(ptr);
-    const PhosCanvasAPI* c = ctx->canvas;
+    const VoamsCanvasAPI* c = ctx->canvas;
     const float W = static_cast<float>(ctx->width);
     const float H = static_cast<float>(ctx->height);
     const float dt = ctx->dt;
 
     if (!ctx->transparent && !ctx->is_overlay) {
-        c->rect(0, 0, W, H, phos_rgba(0.015f, 0.020f, 0.034f, 1.0f));
+        c->rect(0, 0, W, H, voams_rgba(0.015f, 0.020f, 0.034f, 1.0f));
     }
 
     // Pop next queued alert
@@ -218,7 +218,7 @@ void alert_render(void* ptr, const PhosContext* ctx) {
             float bh = 114.0f;
             float bx = (W - bw) * 0.5f;
             float by = 48.0f - (1.0f - ease_in) * 65.0f;
-            PhosColor acc = st->current.accent;
+            VoamsColor acc = st->current.accent;
 
             // Shockwave ring on arrival
             if (t < 1.1f) {
@@ -226,34 +226,34 @@ void alert_render(void* ptr, const PhosContext* ctx) {
                 float rr = 40.0f + p * 340.0f;
                 c->additive(true);
                 c->arc(W * 0.5f, by + bh * 0.5f, rr, 6.0f * (1.0f - p), 0.0f, TAU_F,
-                       phos_rgba(acc.r, acc.g, acc.b, (1.0f - p) * 0.75f), 64);
+                       voams_rgba(acc.r, acc.g, acc.b, (1.0f - p) * 0.75f), 64);
                 c->additive(false);
             }
 
             // Neon banner body
-            c->rect(bx, by, bw, bh, phos_rgba(0.03f, 0.045f, 0.085f, 0.88f * vis));
-            c->rect_outline(bx, by, bw, bh, 2.5f, phos_rgba(acc.r, acc.g, acc.b, 0.95f * vis));
+            c->rect(bx, by, bw, bh, voams_rgba(0.03f, 0.045f, 0.085f, 0.88f * vis));
+            c->rect_outline(bx, by, bw, bh, 2.5f, voams_rgba(acc.r, acc.g, acc.b, 0.95f * vis));
 
             // Glowing kind pill badge at top center
             std::string badge = " " + st->current.kind + " ";
             float pill_w = static_cast<float>(badge.size()) * 8.0f * 1.4f + 16.0f;
             c->rect(W * 0.5f - pill_w * 0.5f, by - 14.0f, pill_w, 26.0f,
-                    phos_rgba(acc.r, acc.g, acc.b, 0.95f * vis));
-            c->draw_text_centered(W * 0.5f, by - 7.0f, 1.4f, phos_rgba(0.02f, 0.03f, 0.06f, vis), badge.c_str());
+                    voams_rgba(acc.r, acc.g, acc.b, 0.95f * vis));
+            c->draw_text_centered(W * 0.5f, by - 7.0f, 1.4f, voams_rgba(0.02f, 0.03f, 0.06f, vis), badge.c_str());
 
             // Main alert title & sub-message
-            c->draw_text_centered(W * 0.5f, by + 26.0f, 2.6f, phos_rgba(0.96f, 0.99f, 1.0f, vis),
+            c->draw_text_centered(W * 0.5f, by + 26.0f, 2.6f, voams_rgba(0.96f, 0.99f, 1.0f, vis),
                                   st->current.title.c_str());
             if (!st->current.message.empty()) {
                 c->draw_text_centered(W * 0.5f, by + 68.0f, 1.45f,
-                                      phos_rgba(acc.r * 0.6f + 0.4f, acc.g * 0.6f + 0.4f, acc.b * 0.6f + 0.4f, vis),
+                                      voams_rgba(acc.r * 0.6f + 0.4f, acc.g * 0.6f + 0.4f, acc.b * 0.6f + 0.4f, vis),
                                       st->current.message.c_str());
             }
 
             // Bottom countdown progress strip
             float prog = 1.0f - (t / dur);
             c->rect(bx + 3, by + bh - 6.0f, (bw - 6.0f) * prog, 4.0f,
-                    phos_rgba(acc.r, acc.g, acc.b, 0.9f * vis));
+                    voams_rgba(acc.r, acc.g, acc.b, 0.9f * vis));
         }
     }
 
@@ -273,7 +273,7 @@ void alert_render(void* ptr, const PhosContext* ctx) {
             p.y += p.vy * dt;
             float a = std::clamp(p.life / p.max_life, 0.0f, 1.0f);
             c->rect(p.x - p.size * 0.5f, p.y - p.size * 0.5f, p.size, p.size * 0.65f,
-                    phos_rgba(p.color.r, p.color.g, p.color.b, a));
+                    voams_rgba(p.color.r, p.color.g, p.color.b, a));
             ++i;
         }
         c->additive(false);
@@ -287,9 +287,9 @@ void alert_render(void* ptr, const PhosContext* ctx) {
         float cy = H - ch - 20.0f;
         float bg_a = (ctx->transparent || ctx->is_overlay) ? 0.65f : 0.84f;
 
-        c->rect(cx, cy, cw, ch, phos_rgba(0.03f, 0.045f, 0.085f, bg_a));
-        c->rect_outline(cx, cy, cw, ch, 1.5f, phos_rgba(0.28f, 0.85f, 1.0f, 0.55f));
-        c->draw_text(cx + 12, cy + 8, 1.2f, phos_rgba(0.35f, 0.92f, 1.0f, 0.95f),
+        c->rect(cx, cy, cw, ch, voams_rgba(0.03f, 0.045f, 0.085f, bg_a));
+        c->rect_outline(cx, cy, cw, ch, 1.5f, voams_rgba(0.28f, 0.85f, 1.0f, 0.55f));
+        c->draw_text(cx + 12, cy + 8, 1.2f, voams_rgba(0.35f, 0.92f, 1.0f, 0.95f),
                      "LIVE CHAT / EVENTS  (Enter: Demo Alert)");
 
         float ly = cy + 28.0f;
@@ -301,14 +301,14 @@ void alert_render(void* ptr, const PhosContext* ctx) {
             std::string body = msg.text;
             size_t max_chars = static_cast<size_t>(std::max(8.0f, (cw - 24.0f - uw) / (8.0f * 1.25f)));
             if (body.size() > max_chars) body = body.substr(0, max_chars - 2) + "..";
-            c->draw_text(cx + 12 + uw, ly, 1.25f, phos_rgba(0.92f, 0.95f, 0.98f, 0.95f), body.c_str());
+            c->draw_text(cx + 12 + uw, ly, 1.25f, voams_rgba(0.92f, 0.95f, 0.98f, 0.95f), body.c_str());
             ly += 24.0f;
         }
     }
 }
 
-const PhosSceneDescriptor DESC = {
-    PHOS_SCENE_API_VERSION,
+const VoamsSceneDescriptor DESC = {
+    VOAMS_SCENE_API_VERSION,
     "Stream Alerts & Chat Ticker",
     "Animated neon alerts, confetti, shockwaves & live chat feed via UDP :9876",
     true,  // prefers_transparent
@@ -326,6 +326,6 @@ const PhosSceneDescriptor DESC = {
 
 } // namespace
 
-extern "C" const PhosSceneDescriptor* phos_get_scene() {
+extern "C" const VoamsSceneDescriptor* voams_get_scene() {
     return &DESC;
 }

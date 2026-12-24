@@ -1,5 +1,5 @@
-#include "phos_world.h"
-#include "phos_scene.h"
+#include "voams_world.h"
+#include "voams_scene.h"
 
 #include <algorithm>
 #include <array>
@@ -9,7 +9,7 @@
 #include <vector>
 
 // ============================================================================
-// Voxel World — Playable Chunk-Meshed 3D Sandbox using phos_world.h
+// Voxel World — Playable Chunk-Meshed 3D Sandbox using voams_world.h
 // Controls:
 //   WASD / Arrows : Move
 //   Space         : Jump (real gravity + AABB voxel collision!)
@@ -36,14 +36,14 @@ enum BlockType : uint8_t {
 
 struct BlockMeta {
     const char* name;
-    PhosMaterial3D mat;
+    VoamsMaterial3D mat;
 };
 
 const BlockMeta BLOCK_PALETTE[NUM_TYPES] = {
-    {"Grass",   {phos_rgba(0.24f, 0.62f, 0.30f, 1.0f), 0.02f, 0.86f, phos_rgba(0,0,0,0), false}},
-    {"Stone",   {phos_rgba(0.46f, 0.49f, 0.54f, 1.0f), 0.06f, 0.78f, phos_rgba(0,0,0,0), false}},
-    {"Sand",    {phos_rgba(0.82f, 0.74f, 0.52f, 1.0f), 0.00f, 0.92f, phos_rgba(0,0,0,0), false}},
-    {"Crystal", {phos_rgba(0.24f, 0.82f, 1.00f, 1.0f), 0.25f, 0.16f, phos_rgba(0.18f, 0.75f, 1.0f, 1.15f), false}},
+    {"Grass",   {voams_rgba(0.24f, 0.62f, 0.30f, 1.0f), 0.02f, 0.86f, voams_rgba(0,0,0,0), false}},
+    {"Stone",   {voams_rgba(0.46f, 0.49f, 0.54f, 1.0f), 0.06f, 0.78f, voams_rgba(0,0,0,0), false}},
+    {"Sand",    {voams_rgba(0.82f, 0.74f, 0.52f, 1.0f), 0.00f, 0.92f, voams_rgba(0,0,0,0), false}},
+    {"Crystal", {voams_rgba(0.24f, 0.82f, 1.00f, 1.0f), 0.25f, 0.16f, voams_rgba(0.18f, 0.75f, 1.0f, 1.15f), false}},
 };
 
 // 6 cube faces with outward normals and CCW winding
@@ -66,16 +66,16 @@ struct VoxelState {
     std::array<uint8_t, WX * WY * WZ> grid{};
     std::array<uint32_t, NUM_TYPES> chunk_meshes{};
     bool mesh_dirty = true;
-    const Phos3DAPI* r3d = nullptr;
-    const PhosAudioOutAPI* audio = nullptr;
+    const Voams3DAPI* r3d = nullptr;
+    const VoamsAudioOutAPI* audio = nullptr;
 
-    // Player physics powered by phos_world.h
-    PhosVec3 feet_pos{WX * 0.5f, 10.0f, WZ * 0.5f};
-    PhosRigidBody body{};
+    // Player physics powered by voams_world.h
+    VoamsVec3 feet_pos{WX * 0.5f, 10.0f, WZ * 0.5f};
+    VoamsRigidBody body{};
     float yaw = 0.65f;
     float pitch = -0.18f;
     int selected_block = BLOCK_CRYSTAL;
-    PhosGlobalState globals{};
+    VoamsGlobalState globals{};
 
     // Input state
     bool k_w = false, k_s = false, k_a = false, k_d = false;
@@ -150,7 +150,7 @@ void rebuild_chunk_meshes(VoxelState* s) {
             s->r3d->destroy_mesh(s->r3d->userdata, s->chunk_meshes[t]);
             s->chunk_meshes[t] = 0;
         }
-        std::vector<PhosVertex3D> verts;
+        std::vector<VoamsVertex3D> verts;
         std::vector<uint32_t> indices;
         verts.reserve(8192);
         indices.reserve(12288);
@@ -195,7 +195,7 @@ void rebuild_chunk_meshes(VoxelState* s) {
     s->mesh_dirty = false;
 }
 
-bool raycast_voxel(const VoxelState* s, PhosVec3 origin, PhosVec3 dir,
+bool raycast_voxel(const VoxelState* s, VoamsVec3 origin, VoamsVec3 dir,
                    int& hit_x, int& hit_y, int& hit_z,
                    int& prev_x, int& prev_y, int& prev_z) {
     constexpr float MAX_DIST = 7.5f;
@@ -217,7 +217,7 @@ bool raycast_voxel(const VoxelState* s, PhosVec3 origin, PhosVec3 dir,
     return false;
 }
 
-void get_look_dir(const VoxelState* s, PhosVec3& fwd, PhosVec3& right) {
+void get_look_dir(const VoxelState* s, VoamsVec3& fwd, VoamsVec3& right) {
     float cy = std::cos(s->yaw), sy = std::sin(s->yaw);
     float cp = std::cos(s->pitch), sp = std::sin(s->pitch);
     fwd = {sy * cp, sp, cy * cp};
@@ -225,18 +225,18 @@ void get_look_dir(const VoxelState* s, PhosVec3& fwd, PhosVec3& right) {
 }
 
 void try_modify_voxel(VoxelState* s, bool place) {
-    PhosVec3 eye = {s->feet_pos.x, s->feet_pos.y + 1.55f, s->feet_pos.z};
-    PhosVec3 fwd, right;
+    VoamsVec3 eye = {s->feet_pos.x, s->feet_pos.y + 1.55f, s->feet_pos.z};
+    VoamsVec3 fwd, right;
     get_look_dir(s, fwd, right);
     int hx, hy, hz, px, py, pz;
     if (!raycast_voxel(s, eye, fwd, hx, hy, hz, px, py, pz)) return;
     if (place) {
         if (!s->in_bounds(px, py, pz)) return;
         // Avoid placing block inside the player collider
-        PhosAABB player = PhosAABB::from_center_half(
+        VoamsAABB player = VoamsAABB::from_center_half(
             {s->feet_pos.x, s->feet_pos.y + 0.85f, s->feet_pos.z},
             {0.32f, 0.85f, 0.32f});
-        PhosAABB block = {
+        VoamsAABB block = {
             {static_cast<float>(px), static_cast<float>(py), static_cast<float>(pz)},
             {static_cast<float>(px + 1), static_cast<float>(py + 1), static_cast<float>(pz + 1)}
         };
@@ -244,12 +244,12 @@ void try_modify_voxel(VoxelState* s, bool place) {
         s->set(px, py, pz, static_cast<uint8_t>(s->selected_block));
         ++s->blocks_placed;
         s->globals.set_int("placed", s->blocks_placed);
-        if (s->audio) s->audio->play_tone(s->audio->userdata, PHOS_WAVE_TRIANGLE, 420.0f, 0.07f, 0.20f, 0.0f);
+        if (s->audio) s->audio->play_tone(s->audio->userdata, VOAMS_WAVE_TRIANGLE, 420.0f, 0.07f, 0.20f, 0.0f);
     } else {
         s->set(hx, hy, hz, BLOCK_AIR);
         ++s->blocks_broken;
         s->globals.set_int("broken", s->blocks_broken);
-        if (s->audio) s->audio->play_tone(s->audio->userdata, PHOS_WAVE_NOISE, 180.0f, 0.06f, 0.16f, 0.0f);
+        if (s->audio) s->audio->play_tone(s->audio->userdata, VOAMS_WAVE_NOISE, 180.0f, 0.06f, 0.16f, 0.0f);
     }
 }
 
@@ -291,7 +291,7 @@ bool vw_on_key(void* state, int keycode, bool pressed, bool repeat, uint32_t /*m
     if (keycode == 'd' || keycode == 0x4000004F) { s->k_d = pressed; return true; }
     if (keycode == ' ') {
         if (pressed && !repeat && s->body.try_jump(8.6f) && s->audio) {
-            s->audio->play_tone(s->audio->userdata, PHOS_WAVE_SINE, 260.0f, 0.09f, 0.16f, 0.0f);
+            s->audio->play_tone(s->audio->userdata, VOAMS_WAVE_SINE, 260.0f, 0.09f, 0.16f, 0.0f);
         }
         return true;
     }
@@ -322,7 +322,7 @@ bool vw_on_mouse(void* state, int button, bool pressed, float /*x*/, float /*y*/
     return false;
 }
 
-void vw_render(void* state, const PhosContext* ctx) {
+void vw_render(void* state, const VoamsContext* ctx) {
     auto* s = static_cast<VoxelState*>(state);
     if (!s || !ctx || !ctx->r3d || !ctx->canvas) return;
     s->r3d = ctx->r3d;
@@ -347,7 +347,7 @@ void vw_render(void* state, const PhosContext* ctx) {
         s->pitch = std::clamp(s->pitch - ctx->mouse_dy * 0.0032f, -1.45f, 1.45f);
     }
 
-    // Physics step via PhosRigidBody (gravity + axis-separated AABB voxel collision)
+    // Physics step via VoamsRigidBody (gravity + axis-separated AABB voxel collision)
     float dt = std::clamp(ctx->dt, 0.0001f, 0.05f);
     if (!ctx->paused) {
         float sy = std::sin(s->yaw), cy = std::cos(s->yaw);
@@ -375,23 +375,23 @@ void vw_render(void* state, const PhosContext* ctx) {
         if (s->feet_pos.y < -12.0f) respawn_player(s);
     }
 
-    PhosVec3 eye = {s->feet_pos.x, s->feet_pos.y + 1.55f, s->feet_pos.z};
-    PhosVec3 fwd, right;
+    VoamsVec3 eye = {s->feet_pos.x, s->feet_pos.y + 1.55f, s->feet_pos.z};
+    VoamsVec3 fwd, right;
     get_look_dir(s, fwd, right);
-    PhosVec3 target = {eye.x + fwd.x, eye.y + fwd.y, eye.z + fwd.z};
+    VoamsVec3 target = {eye.x + fwd.x, eye.y + fwd.y, eye.z + fwd.z};
 
     auto* g = ctx->r3d;
     g->begin_3d(g->userdata, ctx->width, ctx->height, true);
     g->set_sky(g->userdata,
-               phos_rgba(0.08f, 0.16f, 0.34f, 1.0f),
-               phos_rgba(0.32f, 0.46f, 0.64f, 1.0f),
-               phos_rgba(0.06f, 0.08f, 0.11f, 1.0f),
+               voams_rgba(0.08f, 0.16f, 0.34f, 1.0f),
+               voams_rgba(0.32f, 0.46f, 0.64f, 1.0f),
+               voams_rgba(0.06f, 0.08f, 0.11f, 1.0f),
                !ctx->transparent);
     g->set_camera(g->userdata, eye, target, {0.0f, 1.0f, 0.0f}, 68.0f, 0.1f, 120.0f);
 
-    PhosLight3D lights[2] = {
-        {{0.65f, 0.90f, 0.42f}, phos_rgba(1.0f, 0.96f, 0.88f, 2.2f), true},
-        {{-0.55f, 0.40f, -0.60f}, phos_rgba(0.45f, 0.65f, 0.95f, 0.9f), true},
+    VoamsLight3D lights[2] = {
+        {{0.65f, 0.90f, 0.42f}, voams_rgba(1.0f, 0.96f, 0.88f, 2.2f), true},
+        {{-0.55f, 0.40f, -0.60f}, voams_rgba(0.45f, 0.65f, 0.95f, 0.9f), true},
     };
     g->set_lights(g->userdata, lights, 2);
 
@@ -406,8 +406,8 @@ void vw_render(void* state, const PhosContext* ctx) {
     // Subtle crosshair & compact bottom bar
     const auto* c = ctx->canvas;
     float cx = ctx->width * 0.5f, cy = ctx->height * 0.5f;
-    c->draw_line(cx - 7.0f, cy, cx + 7.0f, cy, 1.5f, phos_rgba(1.0f, 1.0f, 1.0f, 0.72f));
-    c->draw_line(cx, cy - 7.0f, cx, cy + 7.0f, 1.5f, phos_rgba(1.0f, 1.0f, 1.0f, 0.72f));
+    c->draw_line(cx - 7.0f, cy, cx + 7.0f, cy, 1.5f, voams_rgba(1.0f, 1.0f, 1.0f, 0.72f));
+    c->draw_line(cx, cy - 7.0f, cx, cy + 7.0f, 1.5f, voams_rgba(1.0f, 1.0f, 1.0f, 0.72f));
 
     char buf[128];
     const char* look_hint = ctx->mouse_grabbed ? "Esc: Unlock Mouse" : "Click: Lock Mouse";
@@ -416,14 +416,14 @@ void vw_render(void* state, const PhosContext* ctx) {
     float tw = static_cast<float>(std::strlen(buf)) * 8.0f * 1.05f;
     float bx = (ctx->width - tw) * 0.5f - 10.0f;
     float by = static_cast<float>(ctx->height) - 34.0f;
-    c->rect(bx, by, tw + 20.0f, 22.0f, phos_rgba(0.03f, 0.04f, 0.07f, 0.72f));
-    c->draw_text(bx + 10.0f, by + 7.0f, 1.05f, phos_rgba(0.88f, 0.94f, 1.0f, 0.92f), buf);
+    c->rect(bx, by, tw + 20.0f, 22.0f, voams_rgba(0.03f, 0.04f, 0.07f, 0.72f));
+    c->draw_text(bx + 10.0f, by + 7.0f, 1.05f, voams_rgba(0.88f, 0.94f, 1.0f, 0.92f), buf);
 }
 
-const PhosSceneDescriptor DESC = {
-    PHOS_SCENE_API_VERSION,
+const VoamsSceneDescriptor DESC = {
+    VOAMS_SCENE_API_VERSION,
     "Voxel World (3D Sandbox)",
-    "Walkable chunk-meshed 3D voxel world with gravity, AABB collision, jumping & block place/break (phos_world.h demo)",
+    "Walkable chunk-meshed 3D voxel world with gravity, AABB collision, jumping & block place/break (voams_world.h demo)",
     false,
     false,
     false,
@@ -439,6 +439,6 @@ const PhosSceneDescriptor DESC = {
 
 } // namespace
 
-extern "C" const PhosSceneDescriptor* phos_get_scene() {
+extern "C" const VoamsSceneDescriptor* voams_get_scene() {
     return &DESC;
 }

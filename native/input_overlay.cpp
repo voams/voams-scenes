@@ -1,4 +1,4 @@
-#include "phos_scene.h"
+#include "voams_scene.h"
 
 #include <dirent.h>
 #include <fcntl.h>
@@ -52,7 +52,7 @@ struct Widget {
     std::string label;
     float x = 0, y = 0, w = 60, h = 60;
     float scale = 1.5f;
-    PhosColor accent = phos_rgba(0.22f, 0.90f, 1.0f, 1.0f);
+    VoamsColor accent = voams_rgba(0.22f, 0.90f, 1.0f, 1.0f);
     float glow = 0.0f;
     uint32_t press_count = 0;
 };
@@ -86,14 +86,14 @@ struct InputState {
     bool prev_mouse_down = false;
 };
 
-PhosColor parse_hex(const std::string& s, PhosColor fallback) {
+VoamsColor parse_hex(const std::string& s, VoamsColor fallback) {
     std::string h = s;
     if (!h.empty() && h[0] == '#') h = h.substr(1);
     if (h.size() != 6) return fallback;
     char* end = nullptr;
     unsigned long v = std::strtoul(h.c_str(), &end, 16);
     if (!end || *end != '\0') return fallback;
-    return phos_rgba(static_cast<float>((v >> 16) & 0xFF) / 255.0f,
+    return voams_rgba(static_cast<float>((v >> 16) & 0xFF) / 255.0f,
                    static_cast<float>((v >> 8) & 0xFF) / 255.0f,
                    static_cast<float>(v & 0xFF) / 255.0f, 1.0f);
 }
@@ -201,11 +201,11 @@ std::string resolve_config_path() {
         auto exe_p = exe.parent_path() / "configs/input_overlay.conf";
         if (std::filesystem::exists(exe_p, ec)) return exe_p.string();
     }
-    for (const char* p : {"phos-engine/configs/input_overlay.conf", "../phos-engine/configs/input_overlay.conf"}) {
+    for (const char* p : {"voams-engine/configs/input_overlay.conf", "../voams-engine/configs/input_overlay.conf"}) {
         if (std::filesystem::exists(p, ec)) return p;
     }
     if (const char* home = std::getenv("HOME")) {
-        auto hp = std::filesystem::path(home) / ".config/phos/input_overlay.conf";
+        auto hp = std::filesystem::path(home) / ".config/voams/input_overlay.conf";
         if (std::filesystem::exists(hp, ec)) return hp.string();
     }
     return "configs/input_overlay.conf";
@@ -456,9 +456,9 @@ void overlay_destroy(void* ptr) {
     delete st;
 }
 
-void overlay_render(void* ptr, const PhosContext* ctx) {
+void overlay_render(void* ptr, const VoamsContext* ctx) {
     auto* st = static_cast<InputState*>(ptr);
-    const PhosCanvasAPI* c = ctx->canvas;
+    const VoamsCanvasAPI* c = ctx->canvas;
     const float W = static_cast<float>(ctx->width);
     const float H = static_cast<float>(ctx->height);
 
@@ -471,7 +471,7 @@ void overlay_render(void* ptr, const PhosContext* ctx) {
 
     // Clean matte dark backdrop when opaque & not an overlay layer
     if (!ctx->transparent && !ctx->is_overlay) {
-        c->rect(0, 0, W, H, phos_rgba(0.055f, 0.058f, 0.072f, 1.0f));
+        c->rect(0, 0, W, H, voams_rgba(0.055f, 0.058f, 0.072f, 1.0f));
     }
 
     // Snapshot input state thread-safely
@@ -552,11 +552,11 @@ void overlay_render(void* ptr, const PhosContext* ctx) {
         std::snprintf(status, sizeof(status),
                       "Waiting for input devices  |  %s", CONFIG_PATH);
     }
-    PhosColor st_col = open_devs > 0 ? phos_rgba(0.62f, 0.66f, 0.72f, 0.92f) : phos_rgba(0.95f, 0.74f, 0.30f, 0.95f);
+    VoamsColor st_col = open_devs > 0 ? voams_rgba(0.62f, 0.66f, 0.72f, 0.92f) : voams_rgba(0.95f, 0.74f, 0.30f, 0.95f);
     float st_w = static_cast<float>(std::strlen(status)) * 8.0f * 1.1f + 22.0f;
     c->rect(W - st_w - 20.0f, H - 44.0f, st_w, 26.0f,
-            phos_rgba(0.08f, 0.085f, 0.105f, ctx->transparent ? 0.70f : 0.90f));
-    c->rect_outline(W - st_w - 20.0f, H - 44.0f, st_w, 26.0f, 1.0f, phos_rgba(0.20f, 0.22f, 0.26f, 0.9f));
+            voams_rgba(0.08f, 0.085f, 0.105f, ctx->transparent ? 0.70f : 0.90f));
+    c->rect_outline(W - st_w - 20.0f, H - 44.0f, st_w, 26.0f, 1.0f, voams_rgba(0.20f, 0.22f, 0.26f, 0.9f));
     c->draw_text(W - st_w - 9.0f, H - 35.0f, 1.1f, st_col, status);
 
     // Draw all widgets from configs/input_overlay.conf
@@ -585,59 +585,59 @@ void overlay_render(void* ptr, const PhosContext* ctx) {
 
             // Shadow / depth bevel
             if (!pressed) {
-                c->rect(x + 2, y + 4, wg.w, wg.h, phos_rgba(0.0f, 0.0f, 0.0f, 0.45f));
+                c->rect(x + 2, y + 4, wg.w, wg.h, voams_rgba(0.0f, 0.0f, 0.0f, 0.45f));
             }
             // Key body
-            PhosColor fill = phos_rgba(
+            VoamsColor fill = voams_rgba(
                 0.04f + wg.accent.r * g * 0.55f,
                 0.06f + wg.accent.g * g * 0.55f,
                 0.10f + wg.accent.b * g * 0.55f,
                 std::min(1.0f, bg_a + g * 0.32f));
             c->rect(x, y, wg.w, wg.h, fill);
 
-            PhosColor border = is_dragged
-                ? phos_rgba(1.0f, 0.9f, 0.25f, 1.0f)
-                : phos_rgba(wg.accent.r, wg.accent.g, wg.accent.b, 0.45f + 0.55f * g);
+            VoamsColor border = is_dragged
+                ? voams_rgba(1.0f, 0.9f, 0.25f, 1.0f)
+                : voams_rgba(wg.accent.r, wg.accent.g, wg.accent.b, 0.45f + 0.55f * g);
             c->rect_outline(x, y, wg.w, wg.h, pressed ? 2.5f : 1.5f, border);
 
             // Crisp centered key label
             float tscale = (wg.label.size() <= 2) ? 2.0f : 1.35f;
-            PhosColor tcol = pressed ? phos_rgba(1.0f, 1.0f, 1.0f, 1.0f) : phos_rgba(0.82f, 0.90f, 0.96f, 0.92f);
+            VoamsColor tcol = pressed ? voams_rgba(1.0f, 1.0f, 1.0f, 1.0f) : voams_rgba(0.82f, 0.90f, 0.96f, 0.92f);
             c->draw_text_centered(x + wg.w * 0.5f, y + (wg.h - 8.0f * tscale) * 0.5f, tscale, tcol, wg.label.c_str());
 
             // Subtle corner press counter if pressed at least once
             if (wg.press_count > 0 && wg.w >= 54.0f) {
                 char cnt[16];
                 std::snprintf(cnt, sizeof(cnt), "%u", wg.press_count);
-                c->draw_text(x + 5, y + wg.h - 13, 1.0f, phos_rgba(wg.accent.r, wg.accent.g, wg.accent.b, 0.75f), cnt);
+                c->draw_text(x + 5, y + wg.h - 13, 1.0f, voams_rgba(wg.accent.r, wg.accent.g, wg.accent.b, 0.75f), cnt);
             }
         } else if (wg.kind == WidgetKind::Stick) {
             float sx = (wg.code == 0) ? lx : rx;
             float sy = (wg.code == 0) ? ly : ry;
             bool click = (wg.code == 0) ? down[BTN_THUMBL] : down[BTN_THUMBR];
             float r = wg.w;
-            c->circle(wg.x, wg.y, r, phos_rgba(0.04f, 0.06f, 0.10f, bg_a), 48);
+            c->circle(wg.x, wg.y, r, voams_rgba(0.04f, 0.06f, 0.10f, bg_a), 48);
             c->arc(wg.x, wg.y, r, 2.0f, 0.0f, TAU_F,
-                   phos_rgba(wg.accent.r, wg.accent.g, wg.accent.b, click ? 1.0f : 0.65f), 48);
+                   voams_rgba(wg.accent.r, wg.accent.g, wg.accent.b, click ? 1.0f : 0.65f), 48);
             // Crosshair
-            c->draw_line(wg.x - r * 0.75f, wg.y, wg.x + r * 0.75f, wg.y, 1.0f, phos_rgba(0.4f, 0.6f, 0.8f, 0.25f));
-            c->draw_line(wg.x, wg.y - r * 0.75f, wg.x, wg.y + r * 0.75f, 1.0f, phos_rgba(0.4f, 0.6f, 0.8f, 0.25f));
+            c->draw_line(wg.x - r * 0.75f, wg.y, wg.x + r * 0.75f, wg.y, 1.0f, voams_rgba(0.4f, 0.6f, 0.8f, 0.25f));
+            c->draw_line(wg.x, wg.y - r * 0.75f, wg.x, wg.y + r * 0.75f, 1.0f, voams_rgba(0.4f, 0.6f, 0.8f, 0.25f));
             // Thumb knob
             float kx = wg.x + sx * (r * 0.68f);
             float ky = wg.y + sy * (r * 0.68f);
-            c->draw_line(wg.x, wg.y, kx, ky, 2.5f, phos_rgba(wg.accent.r, wg.accent.g, wg.accent.b, 0.65f));
+            c->draw_line(wg.x, wg.y, kx, ky, 2.5f, voams_rgba(wg.accent.r, wg.accent.g, wg.accent.b, 0.65f));
             c->circle(kx, ky, click ? 16.0f : 13.0f,
-                      phos_rgba(wg.accent.r, wg.accent.g, wg.accent.b, 0.90f), 28);
-            c->draw_text_centered(kx, ky - 5.0f, 1.25f, phos_rgba(0.02f, 0.04f, 0.08f, 1.0f), wg.label.c_str());
+                      voams_rgba(wg.accent.r, wg.accent.g, wg.accent.b, 0.90f), 28);
+            c->draw_text_centered(kx, ky - 5.0f, 1.25f, voams_rgba(0.02f, 0.04f, 0.08f, 1.0f), wg.label.c_str());
         } else if (wg.kind == WidgetKind::Trigger) {
             float val = (wg.code == 0) ? l2 : r2;
-            c->rect(wg.x, wg.y, wg.w, wg.h, phos_rgba(0.04f, 0.06f, 0.10f, bg_a));
+            c->rect(wg.x, wg.y, wg.w, wg.h, voams_rgba(0.04f, 0.06f, 0.10f, bg_a));
             c->rect(wg.x + 2, wg.y + 2, (wg.w - 4) * val, wg.h - 4,
-                    phos_rgba(wg.accent.r, wg.accent.g, wg.accent.b, 0.85f));
+                    voams_rgba(wg.accent.r, wg.accent.g, wg.accent.b, 0.85f));
             c->rect_outline(wg.x, wg.y, wg.w, wg.h, 1.5f,
-                            phos_rgba(wg.accent.r, wg.accent.g, wg.accent.b, 0.65f));
+                            voams_rgba(wg.accent.r, wg.accent.g, wg.accent.b, 0.65f));
             c->draw_text_centered(wg.x + wg.w * 0.5f, wg.y + (wg.h - 10.0f) * 0.5f, 1.25f,
-                                  phos_rgba(0.95f, 0.98f, 1.0f, 0.95f), wg.label.c_str());
+                                  voams_rgba(0.95f, 0.98f, 1.0f, 0.95f), wg.label.c_str());
         } else if (wg.kind == WidgetKind::Dpad) {
             float s = wg.w;
             bool du = (hat_y < 0) || down[BTN_DPAD_UP];
@@ -645,12 +645,12 @@ void overlay_render(void* ptr, const PhosContext* ctx) {
             bool dl = (hat_x < 0) || down[BTN_DPAD_LEFT];
             bool dr = (hat_x > 0) || down[BTN_DPAD_RIGHT];
             auto draw_arm = [&](float ax, float ay, bool on) {
-                PhosColor fc = on ? wg.accent : phos_rgba(0.05f, 0.08f, 0.13f, bg_a);
+                VoamsColor fc = on ? wg.accent : voams_rgba(0.05f, 0.08f, 0.13f, bg_a);
                 c->rect(ax - s * 0.5f, ay - s * 0.5f, s, s, fc);
                 c->rect_outline(ax - s * 0.5f, ay - s * 0.5f, s, s, 1.5f,
-                                phos_rgba(wg.accent.r, wg.accent.g, wg.accent.b, on ? 1.0f : 0.5f));
+                                voams_rgba(wg.accent.r, wg.accent.g, wg.accent.b, on ? 1.0f : 0.5f));
             };
-            c->rect(wg.x - s * 0.5f, wg.y - s * 0.5f, s, s, phos_rgba(0.04f, 0.06f, 0.10f, bg_a));
+            c->rect(wg.x - s * 0.5f, wg.y - s * 0.5f, s, s, voams_rgba(0.04f, 0.06f, 0.10f, bg_a));
             draw_arm(wg.x, wg.y - s, du);
             draw_arm(wg.x, wg.y + s, dd);
             draw_arm(wg.x - s, wg.y, dl);
@@ -660,10 +660,10 @@ void overlay_render(void* ptr, const PhosContext* ctx) {
 
     // Centered live mouse velocity radar below mouse buttons
     float mcx = 534.0f, mcy = 346.0f;
-    c->circle(mcx, mcy, 38.0f, phos_rgba(0.08f, 0.088f, 0.11f, bg_a), 36);
-    c->arc(mcx, mcy, 38.0f, 1.5f, 0.0f, TAU_F, phos_rgba(0.24f, 0.78f, 0.52f, 0.55f), 36);
-    c->draw_line(mcx, mcy, mcx + mdx * 0.75f, mcy + mdy * 0.75f, 2.5f, phos_rgba(0.26f, 0.86f, 0.58f, 0.9f));
-    c->circle(mcx + mdx * 0.75f, mcy + mdy * 0.75f, 5.0f, phos_rgba(0.92f, 0.96f, 0.98f, 1.0f), 16);
+    c->circle(mcx, mcy, 38.0f, voams_rgba(0.08f, 0.088f, 0.11f, bg_a), 36);
+    c->arc(mcx, mcy, 38.0f, 1.5f, 0.0f, TAU_F, voams_rgba(0.24f, 0.78f, 0.52f, 0.55f), 36);
+    c->draw_line(mcx, mcy, mcx + mdx * 0.75f, mcy + mdy * 0.75f, 2.5f, voams_rgba(0.26f, 0.86f, 0.58f, 0.9f));
+    c->circle(mcx + mdx * 0.75f, mcy + mdy * 0.75f, 5.0f, voams_rgba(0.92f, 0.96f, 0.98f, 1.0f), 16);
 
     // Drag coordinate helper badge
     if (st->drag_idx >= 0 && st->drag_idx < static_cast<int>(st->widgets.size())) {
@@ -672,9 +672,9 @@ void overlay_render(void* ptr, const PhosContext* ctx) {
         std::snprintf(pos_buf, sizeof(pos_buf), "Moving [%s]  x=%.0f  y=%.0f",
                       wg.label.empty() ? "WIDGET" : wg.label.c_str(), wg.x, wg.y);
         float bw = static_cast<float>(std::strlen(pos_buf)) * 8.0f * 1.25f + 24.0f;
-        c->rect(56, 446, bw, 30.0f, phos_rgba(0.10f, 0.11f, 0.14f, 0.94f));
-        c->rect_outline(56, 446, bw, 30.0f, 1.5f, phos_rgba(0.95f, 0.76f, 0.25f, 1.0f));
-        c->draw_text(68, 456, 1.25f, phos_rgba(0.96f, 0.86f, 0.45f, 1.0f), pos_buf);
+        c->rect(56, 446, bw, 30.0f, voams_rgba(0.10f, 0.11f, 0.14f, 0.94f));
+        c->rect_outline(56, 446, bw, 30.0f, 1.5f, voams_rgba(0.95f, 0.76f, 0.25f, 1.0f));
+        c->draw_text(68, 456, 1.25f, voams_rgba(0.96f, 0.86f, 0.45f, 1.0f), pos_buf);
     }
 
     // Clean recent keypress tape neatly aligned below the keyboard
@@ -682,14 +682,14 @@ void overlay_render(void* ptr, const PhosContext* ctx) {
         std::string tape = "Recent: ";
         for (const auto& r : recent) tape += r + "  ";
         float tw = std::min(W - 112.0f, static_cast<float>(tape.size()) * 8.0f * 1.15f + 24.0f);
-        c->rect(56, 408, tw, 28.0f, phos_rgba(0.08f, 0.088f, 0.11f, bg_a));
-        c->rect_outline(56, 408, tw, 28.0f, 1.0f, phos_rgba(0.20f, 0.22f, 0.26f, 0.85f));
-        c->draw_text(68, 417, 1.15f, phos_rgba(0.75f, 0.80f, 0.88f, 0.95f), tape.c_str());
+        c->rect(56, 408, tw, 28.0f, voams_rgba(0.08f, 0.088f, 0.11f, bg_a));
+        c->rect_outline(56, 408, tw, 28.0f, 1.0f, voams_rgba(0.20f, 0.22f, 0.26f, 0.85f));
+        c->draw_text(68, 417, 1.15f, voams_rgba(0.75f, 0.80f, 0.88f, 0.95f), tape.c_str());
     }
 }
 
-const PhosSceneDescriptor DESC = {
-    PHOS_SCENE_API_VERSION,
+const VoamsSceneDescriptor DESC = {
+    VOAMS_SCENE_API_VERSION,
     "Input Overlay (Keyboard/Mouse/Gamepad)",
     "Customizable evdev keyboard, mouse & gamepad stream overlay (configs/input_overlay.conf)",
     true,
@@ -704,6 +704,6 @@ const PhosSceneDescriptor DESC = {
 
 } // namespace
 
-extern "C" const PhosSceneDescriptor* phos_get_scene() {
+extern "C" const VoamsSceneDescriptor* voams_get_scene() {
     return &DESC;
 }

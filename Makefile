@@ -1,5 +1,5 @@
 CXX       := g++
-PHOS_INC  := $(shell if [ -f ../phos-engine/include/phos_scene.h ]; then echo ../phos-engine/include; else echo /usr/local/include; fi)
+VOAMS_INC  := $(shell if [ -f ../voams-engine/include/voams_scene.h ]; then echo ../voams-engine/include; else echo /usr/local/include; fi)
 SRCS      := $(wildcard native/*.cpp)
 SOS       := $(patsubst native/%.cpp,build/%.so,$(SRCS))
 
@@ -8,7 +8,7 @@ SOS       := $(patsubst native/%.cpp,build/%.so,$(SRCS))
 all: $(SOS)
 
 build/%.so: native/%.cpp | build
-	$(CXX) -std=c++20 -O2 -shared -fPIC -Wall -Wextra -Wno-unused-parameter -I$(PHOS_INC) $< -o $@ -lm -lpthread
+	$(CXX) -std=c++20 -O2 -shared -fPIC -Wall -Wextra -Wno-unused-parameter -I$(VOAMS_INC) $< -o $@ -lm -lpthread
 
 build:
 	mkdir -p build
@@ -18,7 +18,7 @@ registry:
 
 verify: all
 	@set -e; for so in $(SOS); do \
-		nm -D --defined-only "$$so" | grep -q ' phos_get_scene$$' || { echo "MISSING phos_get_scene in $$so"; exit 1; }; \
+		nm -D --defined-only "$$so" | grep -q ' voams_get_scene$$' || { echo "MISSING voams_get_scene in $$so"; exit 1; }; \
 	done
 	@python3 -c 'import ast, json; from pathlib import Path; \
 		ast.parse(Path("scripts/build_registry.py").read_text(encoding="utf-8")); \

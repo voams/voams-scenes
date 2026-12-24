@@ -1,6 +1,6 @@
-# Phos Scenes — Roadmap
+# Voams Scenes — Roadmap
 
-`phos-scenes` is the modular content repository for **Phos Engine**, containing **11 GLSL shader scenes**, **12 native C++ scenes**, `meta/*.json` settings schemas for **Phos Launcher**, and the static GitHub Pages gallery (`index.html` + `registry.json`).
+`voams-scenes` is the modular content repository for **Voams Engine**, containing **11 GLSL shader scenes**, **12 native C++ scenes**, `meta/*.json` settings schemas for **Voams Launcher**, and the static GitHub Pages gallery (`index.html` + `registry.json`).
 
 ---
 
@@ -31,7 +31,7 @@
 - [x] `synth_pad` — Playable 16-voice polyphonic SDL3 synth with zero-latency FFT loopback
 - [x] `timer_hud` — Speedrun splits, Pomodoro ring & countdown timer
 - [x] `video_player` — Local `.mp4`/`.mkv`/`.webm`/`.gif` player with live Color/B&W/ASCII/Edge FX & luma-key
-- [x] `voxel_world` — Walkable chunk-meshed 3D voxel sandbox (`phos_world.h` demo)
+- [x] `voxel_world` — Walkable chunk-meshed 3D voxel sandbox (`voams_world.h` demo)
 
 ---
 
@@ -39,8 +39,8 @@
 *Goal: Minimize or eliminate external subprocess calls so scenes stay self-contained and portable.*
 
 - [x] **Subprocess audit completed** — Verified `video_player` is the only scene spawning external processes (`ffmpeg` for raw `rgb24` video frames and `ffplay` for optional audio playback). All other scenes are pure C++/GLSL.
-- [ ] **Optional in-process `video_player` backend:** Evaluate replacing the `ffmpeg`/`ffplay` fork/pipe with an optional `libavcodec`/`libavformat` plugin (or a tiny built-in animated GIF / raw frame decoder) feeding audio directly into `PhosAudioOutAPI` instead of `ffplay`.
-- [ ] **Cross-platform `input_overlay` adapter:** Keep Linux `evdev` as the default backend on Wayland, and document/add optional fallback adapters for non-Linux targets when `phos-engine` expands cross-platform support.
+- [ ] **Optional in-process `video_player` backend:** Evaluate replacing the `ffmpeg`/`ffplay` fork/pipe with an optional `libavcodec`/`libavformat` plugin (or a tiny built-in animated GIF / raw frame decoder) feeding audio directly into `VoamsAudioOutAPI` instead of `ffplay`.
+- [ ] **Cross-platform `input_overlay` adapter:** Keep Linux `evdev` as the default backend on Wayland, and document/add optional fallback adapters for non-Linux targets when `voams-engine` expands cross-platform support.
 
 ---
 
@@ -53,6 +53,6 @@
 ---
 
 ## Shader-as-Texture & Multi-Pass Ideas
-- [ ] **Shader Surface / Render-to-Texture demos:** Showcase using live GLSL shaders (`fluid_sim`, `plasma_waves`, `synthwave_terrain`) as animated albedo/emissive textures mapped onto 3D meshes in `pbr_studio` and `phos-editor` worlds.
-- [ ] **Reusable post-processing pass examples:** HDR bloom, CRT scanlines, and chromatic aberration examples built on `phos-engine`'s `@buffer`/`@pass` graph.
+- [ ] **Shader Surface / Render-to-Texture demos:** Showcase using live GLSL shaders (`fluid_sim`, `plasma_waves`, `synthwave_terrain`) as animated albedo/emissive textures mapped onto 3D meshes in `pbr_studio` and `voams-editor` worlds.
+- [ ] **Reusable post-processing pass examples:** HDR bloom, CRT scanlines, and chromatic aberration examples built on `voams-engine`'s `@buffer`/`@pass` graph.
 - [ ] **Interactive audio-reactive 3D scenes:** Combine `synth_pad` audio loopback with `gpu_particles` / `pbr_studio` materials for live music visuals.

@@ -1,4 +1,4 @@
-name: Deploy Phos Scenes Gallery to GitHub Pages
+name: Deploy Voams Scenes Gallery to GitHub Pages
 
 on:
   push:

@@ -1,4 +1,4 @@
-#include "phos_scene.h"
+#include "voams_scene.h"
 
 #include <algorithm>
 #include <cmath>
@@ -156,7 +156,7 @@ struct DroneState {
     bool gpu_ready = false;
     bool failed = false;
     uint32_t prog = 0;
-    const PhosComputeAPI* compute = nullptr;
+    const VoamsComputeAPI* compute = nullptr;
 
     int mode = 0; // 0 = Apollonian Sponge, 1 = Mandelbox
     float pos[3] = {0.0f, 0.28f, -1.2f};
@@ -251,7 +251,7 @@ bool fd_on_mouse(void* state, int button, bool pressed, float /*x*/, float /*y*/
     return false;
 }
 
-void fd_render(void* state, const PhosContext* ctx) {
+void fd_render(void* state, const VoamsContext* ctx) {
     auto* s = static_cast<DroneState*>(state);
     if (!s || !ctx || !ctx->canvas || !ctx->compute) return;
 
@@ -330,13 +330,13 @@ void fd_render(void* state, const PhosContext* ctx) {
                   s->thrust, look_hint, s->mode == 1 ? "Mandelbox" : "Apollonian");
     float tw = static_cast<float>(std::strlen(buf)) * 8.0f * 1.1f;
     ctx->canvas->rect(static_cast<float>(ctx->width) - tw - 28.0f, static_cast<float>(ctx->height) - 34.0f,
-                      tw + 16.0f, 22.0f, phos_rgba(0.02f, 0.03f, 0.06f, 0.72f));
+                      tw + 16.0f, 22.0f, voams_rgba(0.02f, 0.03f, 0.06f, 0.72f));
     ctx->canvas->draw_text(static_cast<float>(ctx->width) - tw - 20.0f, static_cast<float>(ctx->height) - 27.0f,
-                           1.1f, phos_rgba(0.84f, 0.92f, 1.0f, 0.92f), buf);
+                           1.1f, voams_rgba(0.84f, 0.92f, 1.0f, 0.92f), buf);
 }
 
-const PhosSceneDescriptor DESC = {
-    PHOS_SCENE_API_VERSION,
+const VoamsSceneDescriptor DESC = {
+    VOAMS_SCENE_API_VERSION,
     "Fractal Drone (Apollonian / Mandelbox)",
     "First-person 3D fractal drone fly-through — drag to look, W/S thrust, scroll speed, G cruise, M switch world",
     false,
@@ -354,6 +354,6 @@ const PhosSceneDescriptor DESC = {
 
 } // namespace
 
-extern "C" const PhosSceneDescriptor* phos_get_scene() {
+extern "C" const VoamsSceneDescriptor* voams_get_scene() {
     return &DESC;
 }

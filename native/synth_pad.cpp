@@ -1,4 +1,4 @@
-#include "phos_scene.h"
+#include "voams_scene.h"
 
 #include <algorithm>
 #include <array>
@@ -46,7 +46,7 @@ struct RingPulse {
     float x, y;
     float age;
     float max_age;
-    PhosColor col;
+    VoamsColor col;
 };
 
 struct KeyRect {
@@ -59,17 +59,17 @@ struct UiPill {
 
 struct SynthPadState {
     // Cached audio output handle from render() so on_key/on_mouse can trigger low-latency audio immediately!
-    const PhosAudioOutAPI* audio = nullptr;
+    const VoamsAudioOutAPI* audio = nullptr;
     int last_w = 1280;
     int last_h = 720;
 
     // Settings
-    int waveform = PHOS_WAVE_SAW;
+    int waveform = VOAMS_WAVE_SAW;
     int octave = 4;
     float volume = 0.72f;
     bool arp_enabled = false;
     float bpm = 122.0f;
-    PhosColor accent = phos_rgba(0.26f, 0.78f, 1.0f, 1.0f);
+    VoamsColor accent = voams_rgba(0.26f, 0.78f, 1.0f, 1.0f);
     std::string wav_path;
     bool wav_loaded = false;
 
@@ -96,22 +96,22 @@ float midi_to_hz(int midi) {
     return 440.0f * std::pow(2.0f, (static_cast<float>(midi) - 69.0f) / 12.0f);
 }
 
-PhosColor note_color(int semitone, PhosColor accent) {
+VoamsColor note_color(int semitone, VoamsColor accent) {
     float t = static_cast<float>(semitone) / 14.0f;
     // Crisp cyan -> electric azure -> violet -> neon magenta gradient blended with user accent
     float r = std::clamp(0.16f + 0.78f * std::pow(t, 1.35f) * 0.85f + accent.r * 0.25f, 0.12f, 1.0f);
     float g = std::clamp(0.82f * (1.0f - 0.72f * t) + 0.18f * std::sin(t * PI_F) + accent.g * 0.18f, 0.22f, 1.0f);
     float b = std::clamp(0.95f - 0.10f * t + accent.b * 0.15f, 0.55f, 1.0f);
-    return phos_rgba(r, g, b, 1.0f);
+    return voams_rgba(r, g, b, 1.0f);
 }
 
-PhosColor parse_hex(const std::string& v, PhosColor fb) {
+VoamsColor parse_hex(const std::string& v, VoamsColor fb) {
     std::string h = v;
     if (!h.empty() && h[0] == '#') h = h.substr(1);
     if (h.size() != 6) return fb;
     unsigned int rgb = 0;
     if (std::sscanf(h.c_str(), "%x", &rgb) != 1) return fb;
-    return phos_rgba(((rgb >> 16) & 0xFF) / 255.0f,
+    return voams_rgba(((rgb >> 16) & 0xFF) / 255.0f,
                      ((rgb >> 8) & 0xFF) / 255.0f,
                      (rgb & 0xFF) / 255.0f, 1.0f);
 }
@@ -379,7 +379,7 @@ bool synth_on_mouse(void* state, int button, bool pressed, float x, float y, flo
     return false;
 }
 
-void synth_render(void* state, const PhosContext* ctx) {
+void synth_render(void* state, const VoamsContext* ctx) {
     auto* s = static_cast<SynthPadState*>(state);
     if (!s || !ctx || !ctx->canvas) return;
     const auto* c = ctx->canvas;
@@ -458,9 +458,9 @@ void synth_render(void* state, const PhosContext* ctx) {
 
     // 1. Background stage
     if (!ctx->transparent) {
-        c->clear_screen(phos_rgba(0.032f, 0.038f, 0.056f, 1.0f));
+        c->clear_screen(voams_rgba(0.032f, 0.038f, 0.056f, 1.0f));
         // Subtle studio grid
-        PhosColor grid = phos_rgba(0.14f, 0.20f, 0.30f, 0.14f);
+        VoamsColor grid = voams_rgba(0.14f, 0.20f, 0.30f, 0.14f);
         for (float gx = 0.0f; gx < w; gx += 48.0f) c->draw_line(gx, 0.0f, gx, h, 1.0f, grid);
         for (float gy = 0.0f; gy < h; gy += 48.0f) c->draw_line(0.0f, gy, w, gy, 1.0f, grid);
     }
@@ -477,7 +477,7 @@ void synth_render(void* state, const PhosContext* ctx) {
         float t = std::clamp(rp.age / rp.max_age, 0.0f, 1.0f);
         float rad = 18.0f + t * stage_h * 0.95f;
         float a = (1.0f - t) * (1.0f - t) * 0.55f;
-        c->arc(rp.x, rp.y, rad, 2.2f, 0.0f, 2.0f * PI_F, phos_rgba(rp.col.r, rp.col.g, rp.col.b, a), 56);
+        c->arc(rp.x, rp.y, rad, 2.2f, 0.0f, 2.0f * PI_F, voams_rgba(rp.col.r, rp.col.g, rp.col.b, a), 56);
     }
 
     // 3. Direct Audio-to-FFT Loopback Spectrum Bars
@@ -497,9 +497,9 @@ void synth_render(void* state, const PhosContext* ctx) {
                         + 0.24f * std::exp(-std::pow((f - 0.72f) * 14.0f, 2.0f));
         }
         float bh = std::max(3.0f, mag * stage_h * 0.78f);
-        PhosColor bc = note_color((i * 14) / BARS, s->accent);
+        VoamsColor bc = note_color((i * 14) / BARS, s->accent);
         float bx = bar_x0 + static_cast<float>(i) * bar_step + (bar_step - bar_w) * 0.5f;
-        c->rect(bx, stage_bot - bh, bar_w, bh, phos_rgba(bc.r, bc.g, bc.b, 0.34f + mag * 0.45f));
+        c->rect(bx, stage_bot - bh, bar_w, bh, voams_rgba(bc.r, bc.g, bc.b, 0.34f + mag * 0.45f));
     }
 
     // 4. Live Dual-Glow Oscilloscope Ribbon (zero-latency PCM from SDL_AudioStream!)
@@ -517,8 +517,8 @@ void synth_render(void* state, const PhosContext* ctx) {
         pts[i * 2 + 0] = bar_x0 + u * bar_area_w;
         pts[i * 2 + 1] = stage_mid - sample * (stage_h * 0.38f);
     }
-    c->draw_polyline(pts, WAVE_PTS, 5.5f, phos_rgba(s->accent.r, s->accent.g, s->accent.b, 0.26f), false);
-    c->draw_polyline(pts, WAVE_PTS, 2.2f, phos_rgba(0.92f, 0.97f, 1.0f, 0.94f), false);
+    c->draw_polyline(pts, WAVE_PTS, 5.5f, voams_rgba(s->accent.r, s->accent.g, s->accent.b, 0.26f), false);
+    c->draw_polyline(pts, WAVE_PTS, 2.2f, voams_rgba(0.92f, 0.97f, 1.0f, 0.94f), false);
     c->additive(false);
 
     // 5. Top Studio Control Bar
@@ -527,40 +527,40 @@ void synth_render(void* state, const PhosContext* ctx) {
         bool act = (s->waveform == i);
         const auto& p = s->wave_pills[i];
         c->rect(p.x, p.y, p.w, p.h, act
-            ? phos_rgba(s->accent.r, s->accent.g, s->accent.b, 0.26f)
-            : phos_rgba(0.08f, 0.10f, 0.14f, 0.85f));
+            ? voams_rgba(s->accent.r, s->accent.g, s->accent.b, 0.26f)
+            : voams_rgba(0.08f, 0.10f, 0.14f, 0.85f));
         c->rect_outline(p.x, p.y, p.w, p.h, 1.0f, act
-            ? phos_rgba(s->accent.r, s->accent.g, s->accent.b, 0.95f)
-            : phos_rgba(0.24f, 0.28f, 0.36f, 0.75f));
+            ? voams_rgba(s->accent.r, s->accent.g, s->accent.b, 0.95f)
+            : voams_rgba(0.24f, 0.28f, 0.36f, 0.75f));
         c->draw_text_centered(p.x + p.w * 0.5f, p.y + 9.0f, 1.15f,
-                              act ? phos_rgba(0.96f, 0.99f, 1.0f, 1.0f) : phos_rgba(0.62f, 0.68f, 0.78f, 1.0f),
+                              act ? voams_rgba(0.96f, 0.99f, 1.0f, 1.0f) : voams_rgba(0.62f, 0.68f, 0.78f, 1.0f),
                               WAVE_NAMES[i]);
     }
 
     // Octave selector [- OCT 4 +]
     auto draw_small_btn = [&](const UiPill& p, const char* lbl) {
-        c->rect(p.x, p.y, p.w, p.h, phos_rgba(0.08f, 0.10f, 0.14f, 0.85f));
-        c->rect_outline(p.x, p.y, p.w, p.h, 1.0f, phos_rgba(0.24f, 0.28f, 0.36f, 0.75f));
-        c->draw_text_centered(p.x + p.w * 0.5f, p.y + 9.0f, 1.25f, phos_rgba(0.86f, 0.90f, 0.96f, 1.0f), lbl);
+        c->rect(p.x, p.y, p.w, p.h, voams_rgba(0.08f, 0.10f, 0.14f, 0.85f));
+        c->rect_outline(p.x, p.y, p.w, p.h, 1.0f, voams_rgba(0.24f, 0.28f, 0.36f, 0.75f));
+        c->draw_text_centered(p.x + p.w * 0.5f, p.y + 9.0f, 1.25f, voams_rgba(0.86f, 0.90f, 0.96f, 1.0f), lbl);
     };
     draw_small_btn(s->oct_down_pill, "-");
     draw_small_btn(s->oct_up_pill, "+");
     char oct_buf[24];
     std::snprintf(oct_buf, sizeof(oct_buf), "OCT %d", s->octave);
     c->draw_text_centered(s->oct_down_pill.x + 61.0f, s->oct_down_pill.y + 9.0f, 1.15f,
-                          phos_rgba(0.84f, 0.90f, 0.96f, 1.0f), oct_buf);
+                          voams_rgba(0.84f, 0.90f, 0.96f, 1.0f), oct_buf);
 
     // ARP toggle pill
     {
         const auto& p = s->arp_pill;
         c->rect(p.x, p.y, p.w, p.h, s->arp_enabled
-            ? phos_rgba(0.24f, 0.85f, 0.54f, 0.24f)
-            : phos_rgba(0.08f, 0.10f, 0.14f, 0.85f));
+            ? voams_rgba(0.24f, 0.85f, 0.54f, 0.24f)
+            : voams_rgba(0.08f, 0.10f, 0.14f, 0.85f));
         c->rect_outline(p.x, p.y, p.w, p.h, 1.0f, s->arp_enabled
-            ? phos_rgba(0.32f, 0.94f, 0.62f, 0.95f)
-            : phos_rgba(0.24f, 0.28f, 0.36f, 0.75f));
+            ? voams_rgba(0.32f, 0.94f, 0.62f, 0.95f)
+            : voams_rgba(0.24f, 0.28f, 0.36f, 0.75f));
         c->draw_text_centered(p.x + p.w * 0.5f, p.y + 9.0f, 1.15f,
-                              s->arp_enabled ? phos_rgba(0.76f, 1.0f, 0.86f, 1.0f) : phos_rgba(0.62f, 0.68f, 0.78f, 1.0f),
+                              s->arp_enabled ? voams_rgba(0.76f, 1.0f, 0.86f, 1.0f) : voams_rgba(0.62f, 0.68f, 0.78f, 1.0f),
                               s->arp_enabled ? "ARP: ON" : "ARP: OFF");
     }
 
@@ -568,7 +568,7 @@ void synth_render(void* state, const PhosContext* ctx) {
     const char* hint = "Play: A-L / Click Keys   Octave: Up/Down   Arp: Enter";
     float hint_w = static_cast<float>(std::strlen(hint)) * 8.0f * 1.05f;
     if (w - hint_w - 24.0f > s->arp_pill.x + s->arp_pill.w + 18.0f) {
-        c->draw_text(w - hint_w - 24.0f, 26.0f, 1.05f, phos_rgba(0.50f, 0.56f, 0.66f, 0.90f), hint);
+        c->draw_text(w - hint_w - 24.0f, 26.0f, 1.05f, voams_rgba(0.50f, 0.56f, 0.66f, 0.90f), hint);
     }
 
     // 6. Draw White Piano Keys first, then Black Piano Keys on top
@@ -578,50 +578,50 @@ void synth_render(void* state, const PhosContext* ctx) {
             if (KEYS[i].is_black != want_black) continue;
             const auto& r = s->key_rects[i];
             float g = s->key_glow[i];
-            PhosColor nc = note_color(KEYS[i].semitone, s->accent);
+            VoamsColor nc = note_color(KEYS[i].semitone, s->accent);
 
             if (!want_black) {
-                PhosColor fill = phos_rgba(
+                VoamsColor fill = voams_rgba(
                     0.09f + g * (nc.r * 0.55f),
                     0.11f + g * (nc.g * 0.55f),
                     0.15f + g * (nc.b * 0.55f),
                     0.92f);
                 c->rect(r.x, r.y, r.w, r.h, fill);
                 // Top glowing accent strip
-                c->rect(r.x, r.y, r.w, 4.0f, phos_rgba(nc.r, nc.g, nc.b, 0.35f + g * 0.65f));
+                c->rect(r.x, r.y, r.w, 4.0f, voams_rgba(nc.r, nc.g, nc.b, 0.35f + g * 0.65f));
                 c->rect_outline(r.x, r.y, r.w, r.h, g > 0.2f ? 2.0f : 1.0f,
-                                g > 0.2f ? phos_rgba(nc.r, nc.g, nc.b, 0.95f) : phos_rgba(0.24f, 0.30f, 0.40f, 0.85f));
+                                g > 0.2f ? voams_rgba(nc.r, nc.g, nc.b, 0.95f) : voams_rgba(0.24f, 0.30f, 0.40f, 0.85f));
 
                 char nbuf[16];
                 int note_oct = s->octave + (KEYS[i].semitone >= 12 ? 1 : 0);
                 std::snprintf(nbuf, sizeof(nbuf), "%s%d", KEYS[i].note, note_oct);
                 c->draw_text_centered(r.x + r.w * 0.5f, r.y + r.h - 46.0f, 1.35f,
-                                      g > 0.3f ? phos_rgba(1.0f, 1.0f, 1.0f, 1.0f) : phos_rgba(0.78f, 0.84f, 0.92f, 0.92f),
+                                      g > 0.3f ? voams_rgba(1.0f, 1.0f, 1.0f, 1.0f) : voams_rgba(0.78f, 0.84f, 0.92f, 0.92f),
                                       nbuf);
                 c->draw_text_centered(r.x + r.w * 0.5f, r.y + r.h - 22.0f, 1.1f,
-                                      phos_rgba(0.46f, 0.54f, 0.66f, 0.90f), KEYS[i].hint);
+                                      voams_rgba(0.46f, 0.54f, 0.66f, 0.90f), KEYS[i].hint);
             } else {
-                PhosColor fill = phos_rgba(
+                VoamsColor fill = voams_rgba(
                     0.04f + g * (nc.r * 0.65f),
                     0.05f + g * (nc.g * 0.65f),
                     0.07f + g * (nc.b * 0.65f),
                     0.98f);
                 c->rect(r.x, r.y, r.w, r.h, fill);
-                c->rect(r.x, r.y, r.w, 3.0f, phos_rgba(nc.r, nc.g, nc.b, 0.45f + g * 0.55f));
+                c->rect(r.x, r.y, r.w, 3.0f, voams_rgba(nc.r, nc.g, nc.b, 0.45f + g * 0.55f));
                 c->rect_outline(r.x, r.y, r.w, r.h, g > 0.2f ? 2.0f : 1.0f,
-                                g > 0.2f ? phos_rgba(nc.r, nc.g, nc.b, 1.0f) : phos_rgba(0.20f, 0.25f, 0.34f, 0.90f));
+                                g > 0.2f ? voams_rgba(nc.r, nc.g, nc.b, 1.0f) : voams_rgba(0.20f, 0.25f, 0.34f, 0.90f));
                 c->draw_text_centered(r.x + r.w * 0.5f, r.y + r.h - 38.0f, 1.05f,
-                                      g > 0.3f ? phos_rgba(1.0f, 1.0f, 1.0f, 1.0f) : phos_rgba(0.72f, 0.78f, 0.88f, 0.92f),
+                                      g > 0.3f ? voams_rgba(1.0f, 1.0f, 1.0f, 1.0f) : voams_rgba(0.72f, 0.78f, 0.88f, 0.92f),
                                       KEYS[i].note);
                 c->draw_text_centered(r.x + r.w * 0.5f, r.y + r.h - 19.0f, 1.0f,
-                                      phos_rgba(0.46f, 0.54f, 0.66f, 0.90f), KEYS[i].hint);
+                                      voams_rgba(0.46f, 0.54f, 0.66f, 0.90f), KEYS[i].hint);
             }
         }
     }
 }
 
-const PhosSceneDescriptor DESCRIPTOR = {
-    PHOS_SCENE_API_VERSION,
+const VoamsSceneDescriptor DESCRIPTOR = {
+    VOAMS_SCENE_API_VERSION,
     "Neon Synth Pad (SDL3 Polyphonic Audio)",
     "Interactive 16-voice polyphonic synthesizer keyboard & clickable pads with direct audio-to-FFT loopback",
     false, // prefers_transparent
@@ -639,6 +639,6 @@ const PhosSceneDescriptor DESCRIPTOR = {
 
 } // namespace
 
-extern "C" const PhosSceneDescriptor* phos_get_scene() {
+extern "C" const VoamsSceneDescriptor* voams_get_scene() {
     return &DESCRIPTOR;
 }

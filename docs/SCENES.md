@@ -1,8 +1,8 @@
 # Built-In Scenes Catalog (23 Scenes)
 
-Phos lazily discovers all GLSL shader scenes in `shaders/` (11 shaders) and compiled native C++ scenes in `build/` (`native/*.cpp`, 12 tracked scenes). Only the active scene (and any stacked overlay layers) is loaded into GPU/memory.
+Voams lazily discovers all GLSL shader scenes in `shaders/` (11 shaders) and compiled native C++ scenes in `build/` (`native/*.cpp`, 12 tracked scenes). Only the active scene (and any stacked overlay layers) is loaded into GPU/memory.
 
-Run `phos --list` to list all scenes on your machine, or press **`Tab`** / **`K`** inside `phos` to browse and search them.
+Run `voams --list` to list all scenes on your machine, or press **`Tab`** / **`K`** inside `voams` to browse and search them.
 
 ## Complete Scene Table
 
@@ -30,17 +30,17 @@ Run `phos --list` to list all scenes on your machine, or press **`Tab`** / **`K`
 | 20 | `synth_pad` | C++ (SDL3 Audio Synth) | **Neon Synth Pad (Polyphonic Audio)** | Playable 16-voice polyphonic keyboard (`A`–`L` / `W E T Y U O`) + clickable piano pads, zero-latency audio-to-FFT loopback, Arpeggiator (`Enter`), optional `.wav` loop |
 | 21 | `timer_hud` | C++ | **Timer HUD** | Speedrun splits, Pomodoro focus/break ring & custom Countdown (`M` mode, `Enter` split, `Bksp` reset) |
 | 22 | `video_player` | C++ | **Video Player & FX** | Local `.mp4`/`.mkv`/`.webm`/`.gif` playback with Color, 1-Bit B&W, ASCII Art, Edge Outline (`M` style) & OBS Luma-Key transparency (uses optional `ffmpeg`/`ffplay`) |
-| 23 | `voxel_world` | C++ (`phos_world.h`) | **Voxel World (3D Sandbox)** | Walkable chunk-meshed 3D voxel world with gravity, AABB collision, jumping & block place/break |
+| 23 | `voxel_world` | C++ (`voams_world.h`) | **Voxel World (3D Sandbox)** | Walkable chunk-meshed 3D voxel world with gravity, AABB collision, jumping & block place/break |
 
 ## External Dependencies Audit
 
-Most scenes are **zero extra runtime dependencies** beyond `phos-engine` itself (OpenGL, SDL3, C++20 stdlib). The only scenes with external tools, OS devices, or higher GL requirements are:
+Most scenes are **zero extra runtime dependencies** beyond `voams-engine` itself (OpenGL, SDL3, C++20 stdlib). The only scenes with external tools, OS devices, or higher GL requirements are:
 
 | Scene | Dependency | Required? | Notes & Future Removal Path |
 |---|---|---|---|
-| `video_player` | `ffmpeg` (video decode pipe) & `ffplay` (optional audio playback) | Optional (only when playing a file) | Currently forks `ffmpeg` to pipe raw `rgb24` frames (`640x360@30`) and `ffplay` for audio. To remove both in the future, integrate an optional in-process decoder (`libavcodec`/`libavformat`, or a tiny single-format/GIF decoder) and route decoded PCM into `phos-engine`'s `PhosAudioOutAPI`. |
-| `input_overlay` | Linux `evdev` (`/dev/input/event*`), `configs/input_overlay.conf` | Optional (Wayland global capture) | Requires membership in the `input` group on Linux. Falls back to focused SDL / UDP input when unreadable. Checks `configs/input_overlay.conf`, `<exe_dir>/configs/input_overlay.conf`, `../phos-engine/configs/input_overlay.conf`, and `~/.config/phos/input_overlay.conf`. |
-| `gpu_particles`, `fractal_gpu` | OpenGL 4.3 Core (Compute Shaders / SSBO) | Required for GPU path | Automatic fallback/context handled by `phos-engine`. |
+| `video_player` | `ffmpeg` (video decode pipe) & `ffplay` (optional audio playback) | Optional (only when playing a file) | Currently forks `ffmpeg` to pipe raw `rgb24` frames (`640x360@30`) and `ffplay` for audio. To remove both in the future, integrate an optional in-process decoder (`libavcodec`/`libavformat`, or a tiny single-format/GIF decoder) and route decoded PCM into `voams-engine`'s `VoamsAudioOutAPI`. |
+| `input_overlay` | Linux `evdev` (`/dev/input/event*`), `configs/input_overlay.conf` | Optional (Wayland global capture) | Requires membership in the `input` group on Linux. Falls back to focused SDL / UDP input when unreadable. Checks `configs/input_overlay.conf`, `<exe_dir>/configs/input_overlay.conf`, `../voams-engine/configs/input_overlay.conf`, and `~/.config/voams/input_overlay.conf`. |
+| `gpu_particles`, `fractal_gpu` | OpenGL 4.3 Core (Compute Shaders / SSBO) | Required for GPU path | Automatic fallback/context handled by `voams-engine`. |
 | `cyber_hud`, `stream_alerts` | Linux `/proc` telemetry, UDP socket (engine-hosted) | Built-in / OS | Uses engine-provided telemetry/UDP feeds; no external subprocesses. |
 | `pbr_studio`, `synth_pad` | User-supplied `.obj` / `.wav` files | Optional | Built-in procedural meshes and 16-voice synth work with zero external files. |
 

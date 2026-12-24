@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "name": "Phos Official Scenes",
+  "name": "Voams Official Scenes",
   "count": 23,
   "scenes": [
     {
@@ -304,7 +304,7 @@
       "id": "voxel_world",
       "kind": "cpp",
       "title": "Voxel World (3D Sandbox)",
-      "description": "Walkable chunk-meshed 3D voxel world with gravity, AABB collision, jumping & block place/break (phos_world.h demo)",
+      "description": "Walkable chunk-meshed 3D voxel world with gravity, AABB collision, jumping & block place/break (voams_world.h demo)",
       "file": "native/voxel_world.cpp",
       "screenshot": "screenshots/21_voxel_world.png",
       "tags": [

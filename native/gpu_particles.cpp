@@ -1,4 +1,4 @@
-#include "phos_scene.h"
+#include "voams_scene.h"
 
 #include <algorithm>
 #include <cmath>
@@ -265,7 +265,7 @@ void parse_hex_rgb(const std::string& raw, float out[3]) {
 }
 
 struct GpuParticlesState {
-    const PhosComputeAPI* api = nullptr;
+    const VoamsComputeAPI* api = nullptr;
     uint32_t cs_prog = 0;
     uint32_t gfx_prog = 0;
     uint32_t ssbo = 0;
@@ -290,7 +290,7 @@ struct GpuParticlesState {
         }
     }
 
-    bool ensure_init(const PhosComputeAPI* comp) {
+    bool ensure_init(const VoamsComputeAPI* comp) {
         if (initialized) return true;
         if (init_failed || !comp) return false;
         api = comp;
@@ -393,24 +393,24 @@ void gp_command(void* ptr, const char* cmd, const char* arg) {
     }
 }
 
-void gp_render(void* ptr, const PhosContext* ctx) {
+void gp_render(void* ptr, const VoamsContext* ctx) {
     auto* st = static_cast<GpuParticlesState*>(ptr);
-    const PhosCanvasAPI* c = ctx->canvas;
+    const VoamsCanvasAPI* c = ctx->canvas;
     const float W = static_cast<float>(ctx->width);
     const float H = static_cast<float>(ctx->height);
 
     if (!ctx->transparent && !ctx->is_overlay) {
-        c->rect(0, 0, W, H, phos_rgba(0.012f, 0.014f, 0.024f, 1.0f));
+        c->rect(0, 0, W, H, voams_rgba(0.012f, 0.014f, 0.024f, 1.0f));
     }
 
     if (!st->ensure_init(ctx->compute)) {
         c->draw_text_centered(W * 0.5f, H * 0.5f - 8.0f, 1.3f,
-                              phos_rgba(0.95f, 0.45f, 0.48f, 1.0f),
+                              voams_rgba(0.95f, 0.45f, 0.48f, 1.0f),
                               st->err_msg.empty() ? "Compute API unavailable" : st->err_msg.c_str());
         return;
     }
 
-    const PhosComputeAPI* g = ctx->compute;
+    const VoamsComputeAPI* g = ctx->compute;
     void* ud = g->userdata;
     g->bind_ssbo(ud, 0, st->ssbo);
 
@@ -447,8 +447,8 @@ void gp_render(void* ptr, const PhosContext* ctx) {
     g->draw_points(ud, st->particle_count, true);
 }
 
-const PhosSceneDescriptor DESC = {
-    PHOS_SCENE_API_VERSION,
+const VoamsSceneDescriptor DESC = {
+    VOAMS_SCENE_API_VERSION,
     "GPU Compute Particles (200k-500k SSBO)",
     "OpenGL 4.3 Compute Shader 3D particle physics (Curl Swarm, Spiral Galaxy, Strange Attractor, Harmonic Sphere) — drag orbit, scroll zoom, M mode, Space freeze",
     false, // prefers_transparent
@@ -466,6 +466,6 @@ const PhosSceneDescriptor DESC = {
 
 } // namespace
 
-extern "C" const PhosSceneDescriptor* phos_get_scene() {
+extern "C" const VoamsSceneDescriptor* voams_get_scene() {
     return &DESC;
 }
