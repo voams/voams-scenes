@@ -348,8 +348,7 @@ const VoamsSceneDescriptor DESC = {
     fd_render,
     fd_command,
     fd_on_key,
-    fd_on_mouse,
-    "Apollonian Sponge | Mandelbox"
+    fd_on_mouse
 };
 
 } // namespace

@@ -460,8 +460,7 @@ const VoamsSceneDescriptor DESC = {
     gp_render,
     gp_command,
     nullptr,
-    nullptr,
-    "Curl Liquid Swarm | Spiral Galaxy | Strange Attractor | Harmonic Sphere"
+    nullptr
 };
 
 } // namespace

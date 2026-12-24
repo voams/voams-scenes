@@ -34,7 +34,7 @@
       "id": "fluid_sim",
       "kind": "glsl",
       "title": "GPU Navier-Stokes Liquid Simulator",
-      "description": "Real-time incompressible GPU fluid physics (click/touch-drag to stir, M lighting/physics view, C clear)",
+      "description": "Real-time incompressible GPU fluid physics (click/touch-drag to stir, C clear)",
       "file": "shaders/fluid_sim.glsl",
       "screenshot": "screenshots/10_fluid_sim.png",
       "tags": [
@@ -64,7 +64,7 @@
       "id": "fractal_explorer",
       "kind": "glsl",
       "title": "Fractal Explorer (Fast GPU)",
-      "description": "Ultra-fast 120 FPS Mandelbrot, Julia & Burning Ship (1:1 drag, scroll zoom, G auto-dive, 0 reset, M mode)",
+      "description": "Ultra-fast 120 FPS Mandelbrot, Julia & Burning Ship (1:1 drag, scroll zoom, G auto-dive, 0 reset)",
       "file": "shaders/fractal_explorer.glsl",
       "screenshot": "screenshots/08_fractal_explorer.png",
       "tags": [

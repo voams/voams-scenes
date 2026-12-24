@@ -297,8 +297,7 @@ const VoamsSceneDescriptor DESC = {
     timer_render,
     timer_command,
     nullptr,
-    nullptr,
-    "Speedrun | Pomodoro | Countdown"
+    nullptr
 };
 
 } // namespace

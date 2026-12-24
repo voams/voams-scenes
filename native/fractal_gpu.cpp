@@ -369,8 +369,7 @@ const VoamsSceneDescriptor DESC = {
     fg_render,
     fg_command,
     fg_on_key,
-    fg_on_mouse,
-    "Scepter Spiral | Double Spiral | Elephant Mini-Spiral"
+    fg_on_mouse
 };
 
 } // namespace

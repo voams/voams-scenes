@@ -1,12 +1,12 @@
 // @title Fractal Explorer (Fast GPU)
-// @desc Ultra-fast 120 FPS Mandelbrot, Julia & Burning Ship (1:1 drag, scroll zoom, G auto-dive, 0 reset, M mode)
+// @desc Ultra-fast 120 FPS Mandelbrot, Julia & Burning Ship (1:1 drag, scroll zoom, G auto-dive, 0 reset)
 // @transparent false
 // @feedback false
 // @zoom true
 // @deep_zoom true
 // @pan true
-// @modes Mandelbrot | Julia | Burning Ship
 // @audio true
+// @param uFractal float 0.0 0.0 2.0 "Fractal (0=Mandelbrot 1=Julia 2=Ship)"
 
 vec4 effect(vec2 uv) {
     vec2 p = (gl_FragCoord.xy - 0.5 * uResolution) / max(1.0, uResolution.y);
@@ -14,15 +14,16 @@ vec4 effect(vec2 uv) {
     // Native FP32 stays silky 120 FPS and 100% razor sharp up to 30,000x!
     float totalZoom = clamp(uZoom, 0.85, 30000.0);
     float scale = 2.0 / totalZoom;
+    int frac = int(floor(uFractal + 0.5));
 
-    vec2 target = (uSceneMode == 0) ? vec2(-0.743643887,  0.131825904)
-                : (uSceneMode == 1) ? vec2( 0.118000000,  0.562000000)
-                                    : vec2(-1.755000000, -0.025000000);
+    vec2 target = (frac == 0) ? vec2(-0.743643887,  0.131825904)
+                : (frac == 1) ? vec2( 0.118000000,  0.562000000)
+                              : vec2(-1.755000000, -0.025000000);
 
     vec2 c_coord = target + uPan + p * scale;
 
     vec2 z, c;
-    if (uSceneMode == 1) {
+    if (frac == 1) {
         z = c_coord;
         c = vec2(-0.74543, 0.11301);
     } else {
@@ -37,7 +38,7 @@ vec4 effect(vec2 uv) {
 
     for (int i = 0; i < 290; ++i) {
         if (i >= maxIter) break;
-        if (uSceneMode == 2) z = abs(z);
+        if (frac == 2) z = abs(z);
         float x2 = z.x * z.x;
         float y2 = z.y * z.y;
         float r2 = x2 + y2;
@@ -58,7 +59,7 @@ vec4 effect(vec2 uv) {
         col = vec3(0.010, 0.016, 0.032) + vec3(0.14, 0.42, 0.78) * inner * (0.28 + 0.28 * uBeat);
     } else {
         float t = log(1.0 + iter) * 0.55 + uTime * 0.025 + uMid * 0.03;
-        vec3 pal = (uSceneMode == 2)
+        vec3 pal = (frac == 2)
             ? palette(t, vec3(0.45, 0.24, 0.16), vec3(0.48, 0.36, 0.26), vec3(1.0, 0.9, 0.8), vec3(0.02, 0.18, 0.38))
             : palette(t, vec3(0.28, 0.38, 0.54), vec3(0.46, 0.42, 0.38), vec3(1.0, 1.0, 1.0), vec3(0.06, 0.30, 0.58));
 

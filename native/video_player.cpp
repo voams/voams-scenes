@@ -546,8 +546,7 @@ const VoamsSceneDescriptor DESC = {
     video_render,
     video_command,
     nullptr,
-    nullptr,
-    "Original Color | Monochrome B&W | ASCII Art | Edge Outline"
+    nullptr
 };
 
 } // namespace

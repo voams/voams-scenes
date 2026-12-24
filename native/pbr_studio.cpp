@@ -285,8 +285,7 @@ const VoamsSceneDescriptor DESC = {
     pbr_render,
     pbr_command,
     nullptr,
-    nullptr,
-    "Torus Knot | Faceted Gem | Smooth Sphere | Torus | Custom .OBJ"
+    nullptr
 };
 
 } // namespace

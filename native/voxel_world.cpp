@@ -433,8 +433,7 @@ const VoamsSceneDescriptor DESC = {
     vw_render,
     vw_command,
     vw_on_key,
-    vw_on_mouse,
-    "Grass | Stone | Sand | Crystal"
+    vw_on_mouse
 };
 
 } // namespace

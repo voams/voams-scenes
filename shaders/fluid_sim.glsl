@@ -1,9 +1,8 @@
 // @title GPU Navier-Stokes Liquid Simulator
-// @desc Real-time incompressible GPU fluid physics (click/touch-drag to stir, M lighting/physics view, C clear)
+// @desc Real-time incompressible GPU fluid physics (click/touch-drag to stir, C clear)
 // @transparent false
 // @feedback false
 // @zoom false
-// @modes 3D Glossy Liquid | Silk Ink | Velocity & Curl
 // @audio true
 //
 // @buffer velocity   rg16f   scale=0.35 pingpong
@@ -28,6 +27,7 @@
 // @param uVelDissipation float 0.988 0.94  0.999 "Fluid Momentum"
 // @param uDyeDissipation float 0.986 0.94  0.998 "Liquid Persistence"
 // @param uBrushSize      float 0.022 0.008 0.06  "Brush Size"
+// @param uViewMode       float 0.0   0.0   2.0   "View Mode (0=Liquid 1=Silk 2=Curl)"
 // @param uGloss          float 1.25  0.0   2.5   "3D Liquid Gloss"
 // @param uAutoSwirl      bool  true              "Ambient Vortex Jets"
 // @param uHoverStir      bool  true              "Stir on Mouse Hover"
@@ -251,7 +251,8 @@ vec4 pass_display(vec2 uv) {
     vec3 c  = texture(uBuf_dye, uv).rgb;
     vec3 col;
 
-    if (uSceneMode == 2) {
+    int viewMode = int(floor(uViewMode + 0.5));
+    if (viewMode == 2) {
         // Physics view: divergence-free velocity field + vorticity glow
         vec2 vel = texture(uBuf_velocity, uv).xy;
         float curl = texture(uBuf_curl, uv).x;
@@ -260,7 +261,7 @@ vec4 pass_display(vec2 uv) {
         vec3 vcol = hsv2rgb(vec3(ang, 0.85, clamp(spd * 0.45, 0.0, 1.0)));
         vec3 curlCol = curl >= 0.0 ? vec3(0.25, 0.78, 1.0) : vec3(1.0, 0.32, 0.55);
         col = vcol * 0.85 + curlCol * clamp(abs(curl) * 1.6, 0.0, 1.2) + c * 0.12;
-    } else if (uSceneMode == 1) {
+    } else if (viewMode == 1) {
         // Silky HDR volumetric neon ink
         vec3 bg = uParams.z > 0.5 ? vec3(0.0) : vec3(0.015, 0.018, 0.028);
         col = bg + c * 1.15;

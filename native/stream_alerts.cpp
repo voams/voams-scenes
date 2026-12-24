@@ -320,8 +320,7 @@ const VoamsSceneDescriptor DESC = {
     alert_render,
     alert_command,
     nullptr,
-    nullptr,
-    "Trigger Demo Alert"
+    nullptr
 };
 
 } // namespace
